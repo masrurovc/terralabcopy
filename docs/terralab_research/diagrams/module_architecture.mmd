@@ -1,0 +1,54 @@
+%% 2. Modul arxitekturasi: taklif qilingan domen chegaralari va TerraLab ekvivalenti
+%% Ko'k = TerraLab'da shu imkoniyat bor [V]; qizil = TerraLab'da topilmagan, taklif [P]
+flowchart LR
+  classDef real fill:#e8f3ff,stroke:#1b6ec2,color:#0b2540
+  classDef prop fill:#fdeef0,stroke:#b3203a,color:#3d0a14,stroke-dasharray:5 3
+  subgraph PLATFORM["Platforma"]
+    IAM[Foydalanuvchi va huquq]:::real
+    AUD[Audit]:::real
+    NUM[Numerator]:::real
+    REP[Hisobot va shablon]:::real
+    NOT[Bildirishnoma]:::real
+    CFG[Feature flag / litsenziya]:::real
+    OBS[Integratsiya monitoringi UI]:::prop
+  end
+  subgraph CATALOG["Katalog"]
+    TST[Test va paket]:::real
+    REF[Me'yor]:::real
+    PRC[Narx ro'yxati]:::real
+    COD[LOINC / UCUM moslash]:::prop
+    VER[Katalog versiyalash]:::prop
+  end
+  subgraph LABX["Laboratoriya"]
+    ORD[Buyurtma]:::real
+    SMP[Namuna]:::real
+    RUN[Run / ish ro'yxati]:::real
+    RES[Natija dvigateli]:::real
+    VAL[Validatsiya]:::real
+    QCX[Sifat nazorati]:::real
+    MIC[Mikrobiologiya]:::real
+    DLT[Delta check va refleks]:::prop
+  end
+  subgraph BIZ["Biznes"]
+    FIN[Kassa va hisob-kitob]:::real
+    INV[Ombor]:::real
+    CRM[Kontragent]:::real
+    HRX[Xodim va tabel]:::real
+  end
+  subgraph EDGE["Chekka"]
+    ANL[Analizator drayverlari]:::real
+    QUE[Offline navbat va dedup]:::prop
+    PRT[Yorliq chop etish agenti]:::prop
+  end
+  ORD --> SMP --> RUN --> RES --> VAL --> REP --> NOT
+  TST --> ORD
+  REF --> RES
+  PRC --> FIN
+  ORD --> FIN
+  RES --> INV
+  ANL --> QUE --> RES
+  ANL --> QCX
+  QCX -.-> VAL
+  DLT -.-> VAL
+  MIC --> RES
+  CRM --> PRC

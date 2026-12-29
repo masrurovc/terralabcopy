@@ -1,0 +1,43 @@
+%% 1. Yuqori darajali arxitektura
+%% Ko'k = TerraLab'da dalillangan [V: S30-S34, S01-S05]; qizil = bizning taklif [P]
+flowchart TB
+  classDef real fill:#e8f3ff,stroke:#1b6ec2,color:#0b2540
+  classDef prop fill:#fdeef0,stroke:#b3203a,color:#3d0a14,stroke-dasharray:5 3
+  classDef ext fill:#f4f4f4,stroke:#777,color:#222
+  subgraph REAL["TERRALAB — dalillangan (2020-2026)"]
+    direction TB
+    R1["Terra.exe — Win32 qalin klient"]:::real
+    R2[("Firebird SQL<br/>saqlangan protseduralar")]:::real
+    R3["Analyzer Manager — Win32"]:::real
+    R4["Integratsiya shinasi — Java"]:::real
+    R5["Sender / Fiscal / Replicator"]:::real
+    R6["TerraLab Pro — veb"]:::real
+    R7["MyLab REST + webhook"]:::real
+    R1 --> R2
+    R3 --> R2
+    R4 --> R2
+    R5 --> R2
+    R4 <--> R7
+    R6 <-->|kanal noma'lum| R4
+  end
+  subgraph PROP["TAKLIF — mustaqil yangi tizim"]
+    direction TB
+    P1["Veb klient + PWA"]:::prop
+    P2["API gateway + OIDC"]:::prop
+    P3["Modulli monolit<br/>Order · Sample · Result · QC · Stock · Finance"]:::prop
+    P4[("PostgreSQL + RLS")]:::prop
+    P5["Outbox + workerlar"]:::prop
+    P6[("Fayl ombori S3")]:::prop
+    P7["Edge Agent<br/>analizator, yorliq, offline navbat"]:::prop
+    P8["Integratsiya adapterlari<br/>FHIR, HL7, eHealth, fiskal"]:::prop
+    P1 --> P2 --> P3 --> P4
+    P3 --> P5 --> P8
+    P3 --> P6
+    P7 <-->|mTLS| P2
+  end
+  DEV[Analizatorlar]:::ext
+  MIS[MIS / HIS]:::ext
+  DEV <--> R3
+  DEV <--> P7
+  MIS <--> R7
+  MIS <--> P8

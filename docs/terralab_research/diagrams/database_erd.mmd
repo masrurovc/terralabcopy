@@ -1,0 +1,171 @@
+%% KONSEPTUAL ERD — mustaqil taklif [PROPOSAL]. TerraLab'ning haqiqiy jadval sxemasi OCHIQ EMAS.
+%% Entity mavjudligi TerraLab formalaridan [V: S33], maydonlar bizniki.
+erDiagram
+  TENANT ||--o{ ORGANIZATION : "ega"
+  ORGANIZATION ||--o{ BRANCH : "filiallar"
+  BRANCH ||--o{ DEPARTMENT : "bo'limlar"
+  DEPARTMENT |o--o{ DEPARTMENT : "hisobdan chiqarish bo'limi"
+  ORGANIZATION ||--o{ DOCTOR : "ishlaydi"
+
+  APP_USER ||--o{ USER_ROLE : ""
+  ROLE ||--o{ USER_ROLE : ""
+  ROLE ||--o{ ROLE_PERMISSION : ""
+  PERMISSION ||--o{ ROLE_PERMISSION : ""
+  USER_ROLE }o--o| BRANCH : "qamrov"
+  USER_ROLE }o--o| DEPARTMENT : "qamrov"
+
+  PATIENT ||--o{ LAB_ORDER : "beradi"
+  DOCTOR |o--o{ LAB_ORDER : "yo'naltiradi"
+  ORGANIZATION |o--o{ LAB_ORDER : "to'laydi"
+  BRANCH ||--o{ LAB_ORDER : "qabul qiladi"
+  LAB_ORDER ||--|{ ORDER_ITEM : "qatorlar"
+  ORDER_ITEM |o--o{ ORDER_ITEM : "paket bolalari"
+
+  TEST_CATEGORY |o--o{ TEST_CATEGORY : "daraxt"
+  TEST_CATEGORY ||--o{ TEST : "guruhlaydi"
+  TEST ||--o{ TEST_VERSION : "versiyalar"
+  TEST_VERSION ||--o{ ORDER_ITEM : "buyurtiladi"
+  TEST_PACKAGE ||--|{ TEST_PACKAGE_ITEM : "tarkib"
+  TEST ||--o{ TEST_PACKAGE_ITEM : ""
+  TEST_VERSION ||--|{ PARAMETER : "ko'rsatkichlar"
+  PARAMETER |o--o{ PARAMETER : "2-daraja"
+  PARAMETER ||--o{ REFERENCE_RANGE : "me'yorlar"
+  METHOD |o--o{ REFERENCE_RANGE : "metodika bo'yicha"
+  UNIT ||--o{ PARAMETER : "birlik"
+  SPECIMEN_TYPE ||--o{ TEST_VERSION : "biomaterial"
+  CONTAINER_TYPE ||--o{ TEST_VERSION : "probirka"
+  STOCK_ITEM |o--o{ CONTAINER_TYPE : "ombor pozitsiyasi"
+
+  LAB_ORDER ||--o{ SAMPLE : "namunalar"
+  SAMPLE |o--o{ SAMPLE : "alikvot"
+  CONTAINER_TYPE ||--o{ SAMPLE : ""
+  SAMPLE ||--|{ SAMPLE_EVENT : "tarix"
+  SAMPLE ||--o{ SAMPLE_TEST : ""
+  ORDER_ITEM ||--o{ SAMPLE_TEST : ""
+  REJECTION_REASON |o--o{ SAMPLE_TEST : "rad etish"
+  SHIPMENT ||--o{ SAMPLE : "jo'natma"
+  STORAGE_LOCATION |o--o{ SAMPLE : "saqlash"
+
+  ANALYZER_MODEL ||--o{ ANALYZER : ""
+  DEPARTMENT ||--o{ ANALYZER : "joylashgan"
+  ANALYZER ||--|{ ANALYZER_CONNECTION : "ulanish"
+  ANALYZER ||--o{ ANALYZER_CODE_MAP : "kod moslash"
+  PARAMETER ||--o{ ANALYZER_CODE_MAP : ""
+  ANALYZER ||--o{ INSTRUMENT_MESSAGE : "xom xabarlar"
+  DEPARTMENT ||--o{ ANALYSIS_RUN : "Постановка"
+  ANALYZER |o--o{ ANALYSIS_RUN : ""
+  ANALYSIS_RUN ||--o{ RUN_POSITION : ""
+  SAMPLE ||--o{ RUN_POSITION : ""
+
+  ORDER_ITEM ||--o{ RESULT : "urinishlar"
+  RESULT ||--|{ RESULT_VALUE : "qiymatlar"
+  PARAMETER ||--o{ RESULT_VALUE : ""
+  INSTRUMENT_MESSAGE |o--o{ RESULT_VALUE : "manba"
+  RESULT ||--o{ RESULT_VALIDATION : "tasdiqlar"
+  APP_USER ||--o{ RESULT_VALIDATION : ""
+  RESULT_VALUE ||--o{ CRITICAL_NOTIFICATION : "ogohlantirish"
+  RESULT ||--o{ RESULT_AMENDMENT : "tuzatish"
+
+  QC_MATERIAL ||--o{ QC_LOT : ""
+  QC_LOT ||--o{ QC_LEVEL : ""
+  QC_LEVEL ||--o{ QC_CHART : ""
+  ANALYZER ||--o{ QC_CHART : ""
+  PARAMETER ||--o{ QC_CHART : ""
+  QC_CHART ||--o{ QC_RESULT : "o'lchovlar"
+  QC_RESULT ||--o{ QC_VIOLATION : "qoida buzilishi"
+  ANALYZER ||--o{ ANALYZER_EVENT : "kalibrlash, servis"
+
+  STOCK_ITEM ||--o{ STOCK_LOT : "lotlar"
+  STOCK_LOT ||--o{ STOCK_MOVEMENT : "ledger"
+  STOCK_DOCUMENT ||--|{ STOCK_MOVEMENT : "hujjat"
+  DEPARTMENT ||--o{ STOCK_MOVEMENT : "ombor"
+  TEST_VERSION ||--o{ CONSUMPTION_NORM : "sarf me'yori"
+  METHOD |o--o{ CONSUMPTION_NORM : ""
+  STOCK_ITEM ||--o{ CONSUMPTION_NORM : ""
+
+  LAB_ORDER ||--o{ PAYMENT : "to'lovlar"
+  CASH_DESK ||--o{ PAYMENT : ""
+  ORGANIZATION ||--o{ INVOICE : "hisob-faktura"
+  INVOICE ||--|{ INVOICE_LINE : ""
+  ORDER_ITEM |o--o| INVOICE_LINE : ""
+  PRICE_LIST ||--o{ PRICE_LIST_ITEM : ""
+  TEST ||--o{ PRICE_LIST_ITEM : ""
+
+  LAB_ORDER ||--o{ REPORT : "blanklar"
+  REPORT_TEMPLATE ||--o{ REPORT : ""
+  REPORT ||--o{ DELIVERY_JOB : "yetkazish"
+  APP_USER ||--o{ AUDIT_LOG : "amal"
+
+  PATIENT {
+    uuid id PK
+    string mrn UK
+    string full_name
+    string sex
+    date birth_date
+    bytes national_id_enc
+  }
+  LAB_ORDER {
+    uuid id PK
+    string number UK
+    uuid patient_id FK
+    string priority
+    string status
+    jsonb clinical_context
+    timestamptz created_at
+  }
+  ORDER_ITEM {
+    uuid id PK
+    uuid order_id FK
+    uuid test_version_id FK
+    uuid parent_item_id FK
+    numeric price
+    timestamptz due_at
+    boolean urgent
+    timestamptz canceled_at
+  }
+  SAMPLE {
+    uuid id PK
+    string barcode UK
+    uuid parent_sample_id FK
+    string status
+    timestamptz collected_at
+    timestamptz received_at
+    timestamptz dispose_after
+  }
+  RESULT {
+    uuid id PK
+    uuid order_item_id FK
+    int attempt
+    boolean is_current
+    string status
+    string source
+    uuid method_id FK
+  }
+  RESULT_VALUE {
+    uuid id PK
+    uuid result_id FK
+    uuid parameter_id FK
+    string value_text
+    numeric value_num
+    string comparator
+    string unit
+    string flag
+    jsonb range_snapshot
+  }
+  REFERENCE_RANGE {
+    uuid id PK
+    uuid parameter_id FK
+    string sex
+    int age_days_min
+    int age_days_max
+    int preg_week_min
+    int preg_week_max
+    string cycle_phase
+    numeric low
+    numeric high
+    numeric crit_low
+    numeric crit_high
+    string text_range
+    date valid_from
+    date valid_to
+  }

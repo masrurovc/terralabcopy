@@ -1,0 +1,31 @@
+%% 5. Namuna hayotiy sikli
+%% Holat NOMLARI bizniki [P]. TerraLab'da har qadam sanasi va harakati qayd etilishi dalillangan [V: S01, S16, S33],
+%% lekin rasmiy holat mashinasi e'lon qilinmagan [U].
+stateDiagram-v2
+  [*] --> EXPECTED: buyurtma saqlandi
+  [*] --> PRE_LABELED: oldindan yorliq (PCR oqimi)
+  PRE_LABELED --> RECEIVED: buyurtma keyin bog'lanadi
+  EXPECTED --> COLLECTED: manipulyatsiya belgilandi
+  EXPECTED --> NOT_COLLECTED: olinmadi
+  COLLECTED --> IN_TRANSIT: jo'natmaga qo'shildi
+  COLLECTED --> RECEIVED: joyida qabul
+  IN_TRANSIT --> RECEIVED: qabul skaneri
+  IN_TRANSIT --> LOST: keldi/kutilgan farqi
+  RECEIVED --> REJECTED: ФНПД
+  RECEIVED --> ALIQUOTED: qayta yorliqlash
+  RECEIVED --> IN_PROCESS: bo'limga kelish
+  ALIQUOTED --> IN_PROCESS
+  RECEIVED --> SENT_OUT: tashqi laboratoriya
+  SENT_OUT --> COMPLETED: natija keldi
+  IN_PROCESS --> COMPLETED: barcha testlar tugadi
+  IN_PROCESS --> REJECTED: hajm yetmadi, quyqa (clot)
+  COMPLETED --> STORED: shtativ pozitsiyasi
+  STORED --> RETRIEVED: add-on yoki rerun
+  RETRIEVED --> IN_PROCESS
+  RETRIEVED --> STORED
+  STORED --> DISPOSED: muddat tugadi
+  REJECTED --> RECOLLECTION: qayta olish so'rovi
+  NOT_COLLECTED --> RECOLLECTION
+  LOST --> RECOLLECTION
+  RECOLLECTION --> [*]: yangi namuna, asl buyurtma
+  DISPOSED --> [*]

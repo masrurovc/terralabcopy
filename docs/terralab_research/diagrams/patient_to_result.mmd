@@ -1,0 +1,40 @@
+%% 4. Bemordan natijagacha
+%% Asosiy qadamlar TerraLab hujjatlaridan [V: S01, S32, S33, S35]. "[P]" belgili qatorlar taklif.
+sequenceDiagram
+  autonumber
+  actor P as Bemor
+  participant R as Registrator
+  participant L as LIS
+  participant H as Hamshira
+  participant S as Saralash
+  participant AM as Analyzer Manager
+  participant A as Analizator
+  participant T as Laborant
+  participant V as Validator
+  P->>R: Murojaat yoki yo'llanma
+  R->>L: Bemorni topish yoki yaratish
+  R->>L: Testlar, shoshilinchlik, klinik kontekst
+  L-->>R: Narx, reja sanasi, probirkalar
+  P->>R: To'lov
+  L-->>R: Kvitansiya va yorliqlar
+  P->>H: Namuna topshirish
+  H->>L: Skaner, manipulyatsiyani belgilash
+  H->>S: Jo'natma
+  S->>L: Qabul skaneri
+  alt Yaroqsiz namuna
+    S->>L: Sabab (ФНПД)
+    L-->>P: SMS, qayta olish
+  else Yaroqli
+    S->>L: Alikvot, qayta yorliqlash
+    A->>AM: Shtrix-kod so'rovi
+    AM->>L: Vazifani olish
+    L-->>AM: Testlar, suyultirish
+    AM-->>A: Buyurtma
+    A->>AM: Natija, bayroq, grafik
+    AM->>L: Natijani yozish
+    L->>L: Me'yor, bayroq, formula
+    T->>L: Texnik validatsiya yoki rerun
+    V->>L: Klinik validatsiya
+    L->>L: Blank PDF, [P] QR va hash
+    L-->>P: Telegram, portal, SMS, e-mail, qog'oz
+  end
