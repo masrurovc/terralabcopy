@@ -7,7 +7,7 @@ public static class Scen
     static void Must(bool c, string t) { Console.WriteLine((c ? "  OK " : "  !! ") + t); if (!c) Shell.OnSay?.Invoke("sinov: " + t, true); }
     public static async Task Run(string k, Shell s, Func<int, Task> settle, Action<Window, string> shot)
     {
-        async Task Dl(string name, Func<Task> open, Func<Dlg, Task>? act = null, bool close = true) { var t = U.Run(open); await settle(420); int n = 0; if (Dlg.TopDlg is { } d) { shot(d, name); if (act != null) { await act(d); await settle(300); } while (close && Dlg.TopDlg is { } q && n++ < 6) { q.Close(); await settle(80); } } else { Must(false, name + ": oyna ochilmadi"); } await Task.WhenAny(t, Task.Delay(1500)); }
+        async Task Dl(string name, Func<Task> open, Func<Dlg, Task>? act = null, bool close = true) { var t = U.Run(open); await settle(420); for (int w = 0; w < 25 && Dlg.TopDlg == null; w++) await settle(150); int n = 0; if (Dlg.TopDlg is { } d) { shot(d, name); if (act != null) { await act(d); await settle(300); } while (close && Dlg.TopDlg is { } q && n++ < 6) { q.Close(); await settle(80); } } else { Must(false, name + ": oyna ochilmadi"); } await Task.WhenAny(t, Task.Delay(1500)); }
         static async Task Type(TopLevel w, string t) { foreach (var ch in t) w.KeyTextInput(ch.ToString()); await Task.Delay(20); } static void Press(TopLevel w, Key key, RawInputModifiers m = RawInputModifiers.None) { w.KeyPress(key, m, PhysicalKey.None, null); w.KeyRelease(key, m, PhysicalKey.None, null); }
         switch (k)
         {
@@ -124,6 +124,14 @@ public static class Scen
                 // ---- laborant ----
                 await As("otabek", "Doimiy2026"); var rs = (Results)Shell.Go("results")!; await settle(700); shot(s, "x-oqim10-lab"); foreach (var ch in tubes[0].S("barcode")) s.KeyTextInput(ch.ToString()); Press(s, Key.Enter); await settle(1300); shot(s, "x-oqim11-skaner"); var so = await Net.R("smp.scan", "code", tubes[0].S("barcode")); Must(so.R("sample")!.I("status") == 3, "skanerlangan probirka qabul qilindi"); Must(Snd.Last == "ok", "ovoz: ok"); var sheet = F<Sheet>(rs, "sheet"); Must(sheet.Data.Rs("sections").Count > 0 && sheet.OrderId == o.L("id"), "shu probirkaning tahlillari ochildi"); var fe = TopLevel.GetTopLevel(s)!.FocusManager!.GetFocusedElement(); Must(fe is TextBox, "kursor natija maydonida: " + fe);
                 if (fe is TextBox tb && tubes.Count > 1) { await Type(s, "7"); var was = tb.Text; foreach (var ch in tubes[1].S("barcode")) s.KeyTextInput(ch.ToString()); Press(s, Key.Enter); await settle(1300); shot(s, "x-oqim12-skaner"); var s2 = await Net.R("smp.scan", "code", tubes[1].S("barcode")); Must(s2.R("sample")!.I("status") == 3, "yozib turganda skanerlash ham ishladi (" + was + ")"); } Shell.Go("results", q => q.Scan("9999999999")); await settle(600); Must(Snd.Last == "bad", "noma'lum kod: xato ovozi"); shot(s, "x-oqim13-xato"); break;
+            }
+            case "x-pc":
+            {
+                var v = (StationsPage)Shell.Go("stations")!; await settle(900); var st = F<List<Rec>>(v, "st"); var me = st.First(q => q.L("id") == Station.Id); await Net.Call("pc.save", Rec.Of("id", me.L("id"), "name", "Registratura 1", "place", "reg")); await settle(500); var tc = F<TabControl>(v, "tc"); shot(s, "x-pc1"); await Dl("x-pc2-kassa", async () => { me = F<List<Rec>>(v, "st").First(q => q.L("id") == Station.Id); await (Task)typeof(StationsPage).GetMethod("Edit", BindingFlags.NonPublic | BindingFlags.Instance)!.Invoke(v, new object?[] { new Rec(me) { ["place"] = "cash" } })!; }); tc.SelectedIndex = 1; await settle(400); shot(s, "x-pc3-qoida"); tc.SelectedIndex = 2; await settle(400); shot(s, "x-pc4-ulash"); await Dl("x-pc5-godex", () => PrinterProps.Edit(0, "Godex G500", null)); await Dl("x-pc6-menim", () => MyPrinters.Open("")); break;
+            }
+            case "x-pdf":
+            {
+                var L = await Net.L("ord.list", "from", 0, "sts", "3"); var o = L.First(q => q.S("tests").Contains("CBC") || q.S("codes").Contains("CBC")); await Dl("x-pdf1", () => Orders.Blank(o.L("id"), o.S("no")), async d => { await settle(500); shot(d, "x-pdf1"); var pv = d.GetVisualDescendants().OfType<PdfView>().First(); F<TextBox>(pv, "q").Text = "gemo"; await settle(700); shot(d, "x-pdf2-qidiruv"); _ = U.Run(pv.PrintAsk); await settle(600); shot(Dlg.TopDlg!, "x-pdf3-chop"); }); await Dl("x-pdf4-chek", () => Orders.Receipt(o.L("id"))); break;
             }
             // har lavozim: menyusida nima bor, har oynasi ochiladimi
             case var rk when rk.StartsWith("x-rol-"):

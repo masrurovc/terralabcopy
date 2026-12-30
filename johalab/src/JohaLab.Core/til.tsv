@@ -3806,3 +3806,256 @@ Zona, mm	Зона, мм	Zone, mm
 — muddati o'tgan	— срок истёк	— expired
 — sababi	— причина	— reason
 −chegara	−предел	−limit
+Katta	Большой	Large
+Kichik	Маленький	Small
+Nima qila oladi	Что может делать	What they can do
+Logotip o'lchami	Размер логотипа	Logo size
+Kassir beradigan chek	Чек, который выдаёт кассир	Receipt from the cashier
+Registrator beradigan chek	Чек, который выдаёт регистратор	Receipt from the registrar
+Menyuda ko'rinadigan oynalar	Окна, видимые в меню	Windows shown in the menu
+To'lanmagan chekda ham QR kod	QR-код и на неоплаченном чеке	QR code on unpaid receipts too
+To'langan chekda Telegram QR kodi	QR-код Telegram на оплаченном чеке	Telegram QR code on paid receipts
+To'lanmagan bo'lsa ham natija berilsin	Выдавать результат, даже если не оплачено	Release results even if unpaid
+Oyna ko'rinib, ichidagi amalga huquq berilmasa, tugmasi chiqmaydi va server ham rad etadi.	Если окно видно, а права на действие нет, кнопка не появится и сервер тоже откажет.	If a window is visible but an action is not allowed, its button is hidden and the server refuses it too.
+Shu lavozim ishlaydigan oynalarni belgilang. Hech biri belgilanmasa, huquqi yetadigan hamma oyna ko'rinadi.	Отметьте окна, с которыми работает эта должность. Если не отмечено ни одно, видны все окна, на которые хватает прав.	Tick the windows this position works with. If none are ticked, every window the permissions allow is shown.
+Tasdiqda	На подтверждении	In approval
+Qarzga	В долг	On credit
+To'laydi	К оплате	To pay
+Qarzga ruxsat	Разрешить в долг	Allow on credit
+Ruxsat berish	Разрешить	Allow
+Aralash to'lov	Смешанная оплата	Split payment
+Oldingi smenalar	Прошлые смены	Previous shifts
+{0} ta, {1} so'm	{0} шт., {1} сум	{0} items, {1} UZS
+Smena ochilmagan	Смена не открыта	Shift is not open
+{0}, {1}, {2} dan	{0}, {1}, с {2}	{0}, {1}, since {2}
+Tahlil yoki xizmat	Анализ или услуга	Test or service
+Yetmayapti: {0} so'm	Не хватает: {0} сум	Short by: {0} UZS
+Qarzga ruxsat berilgan:	Разрешено в долг:	Allowed on credit:
+Bu davrda smena bo'lmagan	За этот период смен не было	No shifts in this period
+To'laydigan bemorni tanlang	Выберите пациента для оплаты	Select the paying patient
+Pul olinmaydi, lekin natija beriladi	Деньги не принимаются, но результат выдаётся	No money is taken, but results are released
+Chekdagi shtrix-kod, raqam yoki familiya	Штрихкод с чека, номер или фамилия	Receipt barcode, number or surname
+Tashkilot to'laydi, bemordan pul olinmaydi	Платит организация, с пациента деньги не берутся	The organisation pays, nothing is taken from the patient
+Qarzga ruxsat berildi, natija berilaveradi	Разрешено в долг, результат будет выдан	Allowed on credit, results will be released
+Bemor bergan pul (qaytimni hisoblash uchun)	Получено от пациента (для расчёта сдачи)	Cash received (to work out the change)
+{0}, {1} so'm. Kim ruxsat berdi va qachon to'laydi?	{0}, {1} сум. Кто разрешил и когда оплатит?	{0}, {1} UZS. Who allowed it and when will it be paid?
+Bir qismi naqd, bir qismi karta, valyuta yoki keshbek	Часть наличными, часть картой, валюта или кешбэк	Part cash, part card, foreign currency or cashback
+Bekor qilingan tahlil uchun {0} so'm qaytarilishi kerak	Нужно вернуть {0} сум за отменённый анализ	{0} UZS must be refunded for a cancelled test
+Chapdan bemorni tanlang yoki chekidagi shtrix-kodni skanerlang	Выберите пациента слева или отсканируйте штрихкод с чека	Select a patient on the left or scan the receipt barcode
+Pul qabul qilishdan oldin kassadagi naqdni sanab, smenani oching.	Перед приёмом денег пересчитайте наличные в кассе и откройте смену.	Before taking money, count the cash in the drawer and open the shift.
+Berilgan pul yetmayapti. Bir qismini to'lasa, «Aralash to'lov»ni tanlang.	Денег не хватает. Если платят часть, выберите «Смешанная оплата».	Not enough cash. For a partial payment choose “Split payment”.
+To'lov kutayotgan bemor yo'q. Registratura yangi buyurtma yozsa, shu yerda darhol chiqadi.	Нет пациентов, ожидающих оплаты. Новый заказ из регистратуры сразу появится здесь.	No patients waiting to pay. New orders from registration appear here at once.
+Yopiq tarmoqlar tekshirilmoqda	Проверяются закрытые сети	Checking restricted networks
+Simli va Wi-Fi tarmoqda qidirilmoqda	Поиск в проводной сети и Wi-Fi	Searching wired and Wi-Fi networks
+VPN va boshqa tarmoqlarda har kompyuter so'ralmoqda	Опрос компьютеров в VPN и других сетях	Asking each computer on VPN and other networks
+Blank tili	Язык бланка	Report language
+Nusxa	Копии	Copies
+Kerak emas	Не нужно	Not needed
+Yorliq tanlanmagan	Этикетки не выбраны	No labels selected
+Probirka yorliqlari	Этикетки пробирок	Tube labels
+{0} ta yorliq chiqadi	Будет напечатано этикеток: {0}	{0} labels will print
+Yorliq printeri tanlanmagan	Принтер этикеток не выбран	No label printer selected
+Birorta probirka belgilanmagan	Не отмечена ни одна пробирка	No tubes are ticked
+Kerak bo'lmagan probirkadan belgini oling. Probel belgilaydi, Enter chop etadi.	Снимите отметку с ненужных пробирок. Пробел отмечает, Enter печатает.	Untick the tubes you do not need. Space ticks, Enter prints.
+izi:	отпечаток:	fingerprint:
+Ulash	Подключить	Connect
+Kompyuter nomi:	Имя компьютера:	Computer name:
+Server topilmadi	Сервер не найден	Server not found
+Tarmoqdan qidirish	Искать в сети	Search the network
+Server qidirilmoqda	Идёт поиск сервера	Looking for the server
+Server shu kompyuterda	Сервер на этом компьютере	The server is on this computer
+Boshqa serverga ulanish	Подключение к другому серверу	Connect to another server
+Boshqa kompyuterlarni ulash uchun manzil	Адрес для подключения других компьютеров	Address for connecting other computers
+Server manzilini yozing, masalan 192.168.1.10	Введите адрес сервера, например 192.168.1.10	Enter the server address, for example 192.168.1.10
+Shu kompyuter va avvalgi manzillar tekshirilmoqda	Проверяются этот компьютер и прежние адреса	Checking this computer and previous addresses
+Bir nechta server topildi, o'zingiznikini tanlang	Найдено несколько серверов, выберите свой	Several servers found, choose yours
+Avval server topilishi kerak: qidiruv tugashini kuting yoki manzilni yozing	Сначала нужно найти сервер: дождитесь конца поиска или введите адрес	The server must be found first: wait for the search or enter the address
+Server kompyuterida JohaLAB'ni oching: kirish oynasining chap pastida manzil ko'rinib turadi. O'shani yozing.	Откройте JohaLAB на компьютере-сервере: адрес виден слева внизу в окне входа. Введите его.	Open JohaLAB on the server computer: the address is shown at the bottom left of the sign-in window. Enter it here.
+{0}: bu manzilda JohaLAB serveri javob bermadi. Server yoqilganini, ikkala kompyuter bitta tarmoq yoki VPN'da ekanini tekshiring.	{0}: по этому адресу сервер JohaLAB не ответил. Проверьте, что сервер включён и оба компьютера в одной сети или VPN.	{0}: no JohaLAB server answered at this address. Check that the server is on and both computers are on the same network or VPN.
+To'lov kerak emas	Оплата не требуется	No payment needed
+Tekshirish va saqlash	Проверка и сохранение	Check and save
+Bemor kassada to'laydi	Пациент платит в кассе	The patient pays at the cash desk
+Saqlash va chek chiqarish	Сохранить и напечатать чек	Save and print receipt
+Pasport, manzil, allergiya	Паспорт, адрес, аллергия	Passport, address, allergy
+Tashkilot hisobiga yoziladi	Записывается на счёт организации	Charged to the organisation
+Bosib tanlang, Probel belgilaydi	Щелчок выбирает строку, пробел отмечает	Click to select, Space to tick
+Bemorni kassaga yuboring: {0} so'm	Направьте пациента в кассу: {0} сум	Send the patient to the cash desk: {0} UZS
+Izoh: dori ichgan, och qoringa emas	Примечание: принимал лекарство, не натощак	Note: took medicine, not fasting
+Tashkilot to'laydi, bemor kassaga bormaydi	Платит организация, пациент в кассу не идёт	The organisation pays, no cash desk visit
+Chegirma kartasi: raqami yoki telefoni bo'yicha	Скидочная карта: по номеру или телефону	Discount card: by number or phone
+CITO (F8): hamma tahlil birinchi navbatda bajariladi	CITO (F8): все анализы выполняются в первую очередь	CITO (F8): all tests are done first
+Bu buyurtmada probirka yo'q	В этом заказе нет пробирок	This order has no tubes
+{0}: {1} so'm qabul qilindi	{0}: принято {1} сум	{0}: {1} UZS received
+Uzish	Отключить	Disconnect
+Telegram uzildi	Telegram отключён	Telegram disconnected
+Telegramdan uzish	Отключить Telegram	Disconnect Telegram
+Natijalar bu Telegram hisobiga boshqa bormaydi. Bemor yangi chekidagi QR kodni skanerlab qayta ulanadi.	Результаты больше не будут приходить в этот Telegram. Пациент подключится снова, отсканировав QR-код с нового чека.	Results will no longer go to this Telegram account. The patient reconnects by scanning the QR code on a new receipt.
+topilmadi	не найдено	not found
+Sahifalar	Страницы	Pages
+Hammasi ({0})	Все ({0})	All ({0})
+Sahifa raqamlari	Номера страниц	Page numbers
+Tanlangan sahifalar	Выбранные страницы	Selected pages
+Faqat shu sahifa ({0})	Только эта страница ({0})	This page only ({0})
+Chop etishga yuborildi	Отправлено на печать	Sent to print
+Sahifa matni nusxalandi	Текст страницы скопирован	Page text copied
+Telegram, SMS yoki pochta	Telegram, SMS или почта	Telegram, SMS or e-mail
+Bu sahifada matn yo'q, faqat rasm	На этой странице нет текста, только изображение	This page has no text, only an image
+Sahifa raqami 1 dan {0} gacha bo'lsin	Номер страницы должен быть от 1 до {0}	The page number must be from 1 to {0}
+Shu printerni bu qog'oz uchun eslab qol	Запомнить этот принтер для такой бумаги	Remember this printer for this paper
+Sahifa raqamlarini yozing, masalan: 1-2, 4	Введите номера страниц, например: 1-2, 4	Enter page numbers, for example: 1-2, 4
+Printer, nusxa va sahifalarni tanlab chop etish	Печать с выбором принтера, копий и страниц	Print with a choice of printer, copies and pages
+Bu kompyuterda printer o'rnatilmagan. Windows sozlamasida printerni qo'shing yoki PDF saqlang.	На этом компьютере нет принтера. Добавьте его в настройках Windows или сохраните PDF.	No printer is installed on this computer. Add one in Windows settings or save a PDF.
+PDF parol bilan himoyalangan	PDF защищён паролем	The PDF is password protected
+PDF fayl buzilgan yoki bo'sh	Файл PDF повреждён или пуст	The PDF file is damaged or empty
+o'qiladi	читается	readable
+Tekshiruv	Проверка	Check
+Sinov Bemor	Тестовый Пациент	Test Patient
+Ro'yxat cheki	Чек регистрации	Registration receipt
+Navbat taloni	Талон очереди	Queue ticket
+JohaLAB sinov	Тест JohaLAB	JohaLAB test
+Probirka yorlig'i	Этикетка пробирки	Tube label
+Hisobot va ro'yxatlar	Отчёты и списки	Reports and lists
+JohaLAB: printer sinovi	JohaLAB: проверка принтера	JohaLAB: printer test
+{0} yuborgan qog'oz chop etildi: {1}	Напечатан документ от {0}: {1}	Printed a document from {0}: {1}
+«{0}» kompyuteridagi printerga yuborildi	Отправлено на принтер компьютера «{0}»	Sent to the printer on “{0}”
+Boshqa kompyuterdan kelgan qog'oz chiqmadi:	Документ с другого компьютера не напечатан:	A document from another computer did not print:
+Hisobotlar	Отчёты	Reports
+Shifokorlar	Врачи	Doctors
+Kub tahlili	Анализ куба	Cube analysis
+Solishtirish	Сравнение	Comparison
+Ish ro'yxatlari	Рабочие списки	Worklists
+Xarajat va foyda	Расходы и прибыль	Costs and profit
+Blank va yorliqlar	Бланки и этикетки	Forms and labels
+Hamkor probirkalari	Пробирки партнёров	Partner tubes
+Analizator va sifat	Анализаторы и качество	Analysers and quality
+Qo'shimcha so'rovlar	Доп. запросы	Extra queries
+Kompyuter va printerlar	Компьютеры и принтеры	Computers and printers
+Shifokor va xonalarga yozish	Запись к врачам и в кабинеты	Book doctors and rooms
+Saqlanayotgan namunalar joyi	Где хранятся пробы	Where stored samples are
+Tahlillar, narxi, me'yorlari	Анализы, цены, нормы	Tests, prices, reference ranges
+Kelgan va javobsiz qo'ng'iroqlar	Входящие и пропущенные звонки	Incoming and missed calls
+UZI, MSKT, EKG: navbat va xulosa	УЗИ, МСКТ, ЭКГ: очередь и заключение	Ultrasound, CT, ECG: queue and report
+Analizatorlar ulanishi va sozlamasi	Подключение и настройка анализаторов	Analyser connections and settings
+Xodim qo'shish, lavozim va huquqlari	Сотрудники, должности и права	Staff, positions and permissions
+Kunlik nazorat o'lchovlari va grafigi	Ежедневные контрольные измерения и график	Daily control runs and chart
+Bugungi muolajalar: kim, nima, qaysi joyda	Процедуры на сегодня: кому, что, где	Today's procedures: who, what, where
+Ekma natijasi: mikroorganizm va antibiotiklar	Результат посева: микроорганизмы и антибиотики	Culture results: organisms and antibiotics
+Bugungi ish va e'tibor talab qiladigan narsalar	Работа на сегодня и что требует внимания	Today's work and what needs attention
+Yozilgan buyurtmalar: holati, cheki va yorlig'i	Заказы: состояние, чек и этикетки	Orders: status, receipt and labels
+Xavfli natijalar: kimga va qachon xabar berildi	Опасные результаты: кому и когда сообщили	Critical results: who was told and when
+Planshet va qo'lda bajariladigan ishlar ro'yxati	Списки для планшета и ручных методик	Lists for plates and manual work
+Analizatordan kelib, bemorga bog'lanmagan natijalar	Результаты с анализатора, не привязанные к пациенту	Analyser results not linked to a patient
+Namunalarni boshqa punkt yoki laboratoriyaga yuborish	Отправка проб в другой пункт или лабораторию	Send samples to another site or laboratory
+Laboratoriya nomi, logotip, chek, Telegram va qoidalar	Название лаборатории, логотип, чек, Telegram и правила	Laboratory name, logo, receipt, Telegram and rules
+Bemorni toping: tarixi, natijalari, ma'lumotini tuzatish	Найдите пациента: история, результаты, правка данных	Find a patient: history, results, edit details
+Navbatdagi bemorni chaqiring, ko'rik va tashxisni yozing	Вызовите следующего пациента, запишите осмотр и диагноз	Call the next patient, record the exam and diagnosis
+Tayyor natijani tanlang, ko'ring, chop eting yoki yuboring	Выберите готовый результат, посмотрите, напечатайте или отправьте	Pick a finished result, view it, print or send it
+Probirkani skanerlang: olindi yoki laboratoriyaga qabul qilindi	Отсканируйте пробирку: взята или принята в лабораторию	Scan a tube: collected or received in the lab
+Qaysi kompyuter nima uchun, qaysi qog'oz qaysi printerdan chiqadi	Какой компьютер для чего, что на каком принтере печатается	What each computer is for and which printer each paper uses
+Probirkani skanerlang yoki ro'yxatdan tanlang, natijani yozing va tasdiqlang	Отсканируйте пробирку или выберите из списка, введите и подтвердите результат	Scan a tube or pick from the list, enter and approve the result
+Bemorni toping yoki yozing, tahlillarni belgilang va saqlang. Chek o'zi chiqadi	Найдите или запишите пациента, отметьте анализы и сохраните. Чек напечатается сам	Find or add the patient, tick the tests and save. The receipt prints itself
+Bemorni tanlang yoki chekini skanerlang, pulni qabul qiling. To'landi cheki o'zi chiqadi	Выберите пациента или отсканируйте чек, примите оплату. Чек «Оплачено» напечатается сам	Select the patient or scan the receipt, take the payment. The paid receipt prints itself
+Natijani yozing	Введите результат	Enter the result
+Faqat shular ko'rinsin	Показывать только	Show only
+Bunday shtrix-kod topilmadi	Такой штрихкод не найден	Barcode not found
+Natijasi tayyor va tasdiqlangan	Результат готов и подтверждён	Result is ready and approved
+Belgilanganlar bilan boshqa amallar	Другие действия с отмеченными	More actions for ticked rows
+Laboratoriyaga qabul qilindi, natijani yozing	Принято в лабораторию, введите результат	Received in the lab, enter the result
+PDF va rasm shu yerda ochiladi, boshqa fayl saqlanadi	PDF и изображения открываются здесь, другие файлы сохраняются	PDFs and images open here, other files are saved
+Kassa xodimlari	Сотрудники кассы	Cash desk staff
+Kassani tanlang	Выберите кассу	Choose a cash desk
+Fayl juda katta	Файл слишком большой	The file is too large
+Kimga tegishli ekanini tanlang	Выберите, к кому это относится	Choose who this applies to
+Kompyuter ro'yxatda yo'q, dasturga qayta kiring	Компьютера нет в списке, войдите в программу заново	This computer is not listed, sign in again
+To'lanmagan: {0} so'm. Natija to'lovdan keyin yuboriladi.	Не оплачено: {0} сум. Результат отправится после оплаты.	Unpaid: {0} UZS. The result is sent after payment.
+Bemor {0} so'm to'lagan. Avval kassir pulni qaytarsin, keyin bekor qilasiz.	Пациент заплатил {0} сум. Сначала кассир возвращает деньги, затем можно отменить.	The patient paid {0} UZS. The cashier must refund it first, then you can cancel.
+To'lanmagan: {0} so'm. Bemor avval kassaga borsin, natija to'lovdan keyin beriladi.	Не оплачено: {0} сум. Сначала пациент идёт в кассу, результат выдаётся после оплаты.	Unpaid: {0} UZS. The patient goes to the cash desk first; results are released after payment.
+Siz bu kassaga biriktirilmagansiz. Administrator «Kompyuter va printerlar» oynasida biriktiradi.	Вы не закреплены за этой кассой. Администратор закрепляет в окне «Компьютеры и принтеры».	You are not assigned to this cash desk. The administrator assigns it in “Computers and printers”.
+«{0}» raqamlari band. Sozlash, Ma'lumotnomalar, Raqamlagichlar oynasida keyingi raqamni kattaroq qiling.	Номера «{0}» заняты. Увеличьте следующий номер: Настройка, Справочники, Нумераторы.	Numbers for “{0}” are taken. Raise the next number in Setup, Directories, Numbering.
+«{0}» kompyuterida JohaLAB ochiq emas, qog'oz u yerdan chiqmaydi. O'sha kompyuterda dasturga kirilsin yoki boshqa printer tanlansin.	На компьютере «{0}» JohaLAB не открыт, печать оттуда невозможна. Войдите в программу на том компьютере или выберите другой принтер.	JohaLAB is not open on “{0}”, so nothing can print there. Sign in on that computer or choose another printer.
+Yana	Ещё	More
+Yordam	Помощь	Help
+Aloqa yo'q, ulanmoqda	Нет связи, подключение	No connection, reconnecting
+Alohida oynada ochish	Открыть в отдельном окне	Open in a separate window
+Hozirgi oyna yonida ochish	Открыть рядом с текущим окном	Open beside the current window
+Topish: shtrix-kod, raqam, bemor	Найти: штрихкод, номер, пациент	Find: barcode, number, patient
+Server yangi manzilda topildi: {0}	Сервер найден по новому адресу: {0}	Server found at a new address: {0}
+Shu oynada nima qilish va klavishlar (F1)	Что делать в этом окне и клавиши (F1)	What to do in this window and shortcuts (F1)
+So'rov yo'q. «Tizim» bo'limidagi «Qo'shimcha so'rovlar» oynasida qo'shing.	Запросов нет. Добавьте их в окне «Доп. запросы» раздела «Система».	No queries. Add them in “Extra queries” under “System”.
+chek	чек	receipt
+Sinov	Тест	Test
+ochiq	открыт	open
+Hamma	Все	Everyone
+Xodim:	Сотрудник:	Employee:
+yorliq	этикетка	label
+Zichlik	Плотность	Resolution
+Printer	Принтер	Printer
+Hammaga	Для всех	Everyone
+Xodimga	Сотруднику	Employee
+Lavozim:	Должность:	Position:
+Chiqmasin	Не печатать	Do not print
+Lavozimga	Должности	Position
+Nima uchun	Назначение	Purpose
+Kompyuter:	Компьютер:	Computer:
+Xususiyati	Свойства	Properties
+Odatdagidek	Как обычно	As usual
+Yorliq tili	Язык этикетки	Label language
+Printerlari	Принтеры	Printers
+Kompyuterga	Компьютеру	Computer
+Qaysi kassa	Какая касса	Which cash desk
+Registratura	Регистратура	Registration
+Printerlarim	Мои принтеры	My printers
+Printer turi	Тип принтера	Printer type
+oddiy qog'oz	обычная бумага	plain paper
+Qanday chiqadi	Как печатать	How it prints
+Kim ishlayapti	Кто работает	Who is working
+Shifokor xonasi	Кабинет врача	Doctor's room
+Avval ko'rsatsin	Сначала показать	Show first
+Qaysi printerdan	Каким принтером	Which printer
+Chek qog'ozi eni	Ширина чековой ленты	Receipt paper width
+Sinov chop etish	Пробная печать	Test print
+printer topilmadi	принтер не найден	no printer found
+Amaldagi qoidalar	Действующие правила	Active rules
+Kompyuter sozlandi	Компьютер настроен	Computer saved
+O'zi darhol chiqsin	Печатать сразу	Print at once
+Namuna olish xonasi	Кабинет забора проб	Sample collection room
+Printerlar saqlandi	Принтеры сохранены	Printers saved
+Yorliqlar orasi, mm	Зазор между этикетками, мм	Gap between labels, mm
+Umumiy qoidadagidek	Как в общем правиле	As in the general rule
+Hozir shunday chiqadi	Сейчас печатается так	Currently prints to
+Oddiy qog'oz (A4, A5)	Обычная бумага (A4, A5)	Plain paper (A4, A5)
+Administrator tanlagani	Выбор администратора	Chosen by the administrator
+Masalan: Registratura 1	Например: Регистратура 1	For example: Registration 1
+Bu kompyuter nima uchun	Для чего этот компьютер	What this computer is for
+Yangi kompyuterni ulash	Подключить новый компьютер	Connect a new computer
+Boshqa kompyuterni ulash	Подключить другой компьютер	Connect another computer
+Ro'yxatdan olib tashlash	Убрать из списка	Remove from the list
+Qoralik (0 = printerniki)	Насыщенность (0 = как в принтере)	Darkness (0 = printer default)
+Kompyuterni olib tashlash	Убрать компьютер	Remove computer
+Yorliq printeri (probirka)	Принтер этикеток (пробирки)	Label printer (tubes)
+Kompyuterning o'z printeri	Собственный принтер компьютера	The computer's own printer
+Server kompyuterining nomi	Имя компьютера-сервера	Server computer name
+Shu kompyuterdagi printerlar	Принтеры этого компьютера	Printers on this computer
+Qaysi qog'oz qayerdan chiqadi	Что где печатается	What prints where
+Bu kompyuterda printer topilmadi.	На этом компьютере принтеры не найдены.	No printers found on this computer.
+Shu kompyuterda ishlagan har bir xodimga.	Каждому, кто работает за этим компьютером.	For everyone who works on this computer.
+«{0}» kompyuteriga sinov qog'ozi yuborildi	На компьютер «{0}» отправлена пробная страница	A test page was sent to “{0}”
+Xodim o'z printerini o'zi almashtira olmasin	Запретить сотрудникам менять свои принтеры	Employees may not change their own printers
+Ulanish izi (kirish oynasida ham shu ko'rinadi)	Отпечаток подключения (такой же виден в окне входа)	Connection fingerprint (the sign-in window shows the same)
+Faqat shu xodimga, qaysi kompyuterda ishlasa ham.	Только этому сотруднику, за любым компьютером.	Only for this employee, on any computer.
+Qoidalar saqlandi, hamma kompyuterda darhol ishlaydi	Правила сохранены и сразу действуют на всех компьютерах	Rules saved and active on every computer
+Qog'oz enini printerga qo'yilgan rulonga qarab tanlang.	Выберите ширину по рулону, вставленному в принтер.	Choose the width that matches the roll in the printer.
+Shu kassada kim ishlaydi (belgilanmasa, har qanday kassir)	Кто работает в этой кассе (если не отмечено, любой кассир)	Who works at this cash desk (if none ticked, any cashier)
+Qoida yo'q: har kompyuter o'z printeridan avtomatik chiqaradi	Правил нет: каждый компьютер сам печатает на своём принтере	No rules: each computer prints to its own printer automatically
+Shu lavozimdagi hamma xodimga, qaysi kompyuterda ishlasa ham.	Всем сотрудникам этой должности, за любым компьютером.	For everyone in this position, on any computer.
+Printerlarni administrator belgilagan, bu yerda faqat ko'rish mumkin.	Принтеры назначил администратор, здесь можно только посмотреть.	The administrator set the printers; you can only view them here.
+U qayta ulansa, ro'yxatga yana qo'shiladi. Printer qoidalari o'chadi.	При новом подключении он снова появится в списке. Правила печати удалятся.	It reappears when it connects again. Its print rules are deleted.
+Aniqrog'i ustun: xodim, keyin kompyuter, keyin lavozim, keyin hammaga.	Важнее более точное: сотрудник, затем компьютер, затем должность, затем все.	The more specific rule wins: employee, then computer, then position, then everyone.
+Siz shu kompyuterda chiqaradigan qog'ozlar. Tanlovingiz faqat sizga va shu kompyuterga tegishli.	Документы, которые вы печатаете на этом компьютере. Выбор действует только для вас и этого компьютера.	The papers you print on this computer. Your choice applies only to you and this computer.
+Bu kompyuterda printer o'rnatilmagan. Windows sozlamasida printerni qo'shib, shu oynani qayta oching.	На этом компьютере нет принтера. Добавьте его в настройках Windows и откройте это окно снова.	No printer is installed on this computer. Add one in Windows settings and open this window again.
+Boshqa qoida bo'lmaganda ishlaydi. Bo'sh qoldirilsa, har kompyuter o'zidagi mos printerni o'zi topadi.	Действует, если нет других правил. Если пусто, каждый компьютер сам находит подходящий принтер.	Used when no other rule applies. If empty, each computer finds a suitable printer itself.
+Kompyuterni ikki marta bosing: nima uchun ishlatilishini, kassasini, kassirini va printerlarini tanlaysiz.	Дважды щёлкните компьютер: выберите назначение, кассу, кассира и принтеры.	Double-click a computer to choose its purpose, cash desk, cashier and printers.
+Hali birorta kompyuter ulanmagan. Xodim o'z kompyuterida JohaLAB'ga kirsa, u shu ro'yxatda o'zi paydo bo'ladi.	Пока нет подключённых компьютеров. Когда сотрудник войдёт в JohaLAB на своём компьютере, он сам появится в списке.	No computers connected yet. A computer appears here by itself when someone signs in to JohaLAB on it.
+Kompyuter topilmasa: ikkalasi bitta tarmoqda ekanini, server yoqilganini va antivirus 47100-portni to'smayotganini tekshiring.	Если сервер не находится: проверьте, что компьютеры в одной сети, сервер включён и антивирус не блокирует порт 47100.	If it is not found: check that both are on one network, the server is on and the antivirus does not block port 47100.
+GoDEX printerida «GoDEX (EZPL)» tanlang. Yorliq o'lchami «Blank va yorliqlar» oynasida belgilanadi. Printerni yangi rulonga birinchi marta qo'yganda uning o'z tugmasi bilan qog'ozni moslang (kalibrlash).	Для принтера GoDEX выберите «GoDEX (EZPL)». Размер этикетки задаётся в окне «Бланки и этикетки». При первой установке нового рулона откалибруйте бумагу кнопкой на принтере.	For a GoDEX printer choose “GoDEX (EZPL)”. The label size is set in “Forms and labels”. When you first load a new roll, calibrate the paper with the button on the printer.
+O'sha kompyuterga JohaLAB o'rnatgichini ishga tushirib, «Ishlash kompyuteri»ni tanlang. Dastur serverni simli, Wi-Fi va VPN tarmoqlardan o'zi qidirib topadi. Topmasa, kirish oynasiga shu manzillardan birini yozing:	Запустите установщик JohaLAB на том компьютере и выберите «Рабочий компьютер». Программа сама найдёт сервер в проводной сети, Wi-Fi и VPN. Если не найдёт, введите в окне входа один из этих адресов:	Run the JohaLAB installer on that computer and choose “Work computer”. The program finds the server itself on wired, Wi-Fi and VPN networks. If not, enter one of these addresses in the sign-in window:

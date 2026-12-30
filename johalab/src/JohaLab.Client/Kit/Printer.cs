@@ -13,7 +13,8 @@ public sealed record Route(string Kind, string Printer, long St, string StName, 
 /// <summary>Shu kompyuter: serverga o'zini va printerlarini tanitadi, qoidalarni oladi, boshqa kompyuterdan kelgan chop etish topshirig'ini bajaradi.</summary>
 public static class Station
 {
-    public static Rec Conf = new(); public static string Uid { get { var u = Cfg.S("uid"); if (u == "") { u = Guid.NewGuid().ToString("N"); Cfg.Put("uid", u); } return u; } } public static long Id => Conf.L("id"); public static string Name => Conf.S("name", Environment.MachineName); public static long Cash => Conf.L("cash_id");
+    public static Rec Conf = new(); /// <summary>Kompyuterning doimiy belgisi: Windows'ning o'z raqamidan olinadi, shuning uchun bitta kompyuterda bir necha kishi kirsa ham ro'yxatda bitta bo'lib turadi.</summary>
+    public static string Uid { get { var u = Cfg.S("uid"); if (u != "") return u; string m = ""; try { if (OperatingSystem.IsWindows()) { using var b = Microsoft.Win32.RegistryKey.OpenBaseKey(Microsoft.Win32.RegistryHive.LocalMachine, Microsoft.Win32.RegistryView.Registry64); using var k = b.OpenSubKey(@"SOFTWARE\Microsoft\Cryptography"); m = k?.GetValue("MachineGuid") as string ?? ""; } else if (Environment.GetEnvironmentVariable("JOHA_UID") is { Length: > 0 } e) m = e; } catch { } u = m == "" ? Guid.NewGuid().ToString("N") : Convert.ToHexString(System.Security.Cryptography.SHA256.HashData(System.Text.Encoding.UTF8.GetBytes(m + "|" + Environment.MachineName)))[..32].ToLowerInvariant(); Cfg.Put("uid", u); return u; } } public static long Id => Conf.L("id"); public static string Name => Conf.S("name", Environment.MachineName); public static long Cash => Conf.L("cash_id");
     public static async Task Hello()
     {
         if (Net.Me.S("kind") != "" || Net.Me.B("standby")) return; try { var old = Cfg.R("printer"); var o = new Rec(); if (Cfg.S("uid") == "") foreach (var (a, b) in new[] { ("reg", "receipt"), ("paid", "receipt"), ("queue", "receipt"), ("label", "label"), ("blank", "blank"), ("report", "blank") }) if (old.S(b) != "") o[a] = old.S(b); Conf = await Net.R("pc.hello", "uid", Uid, "host", Environment.MachineName, "ver", typeof(Net).Assembly.GetName().Version!.ToString(3), "found", Printer.Found().Select(f => (object?)f).ToList(), "old", o); } catch (NetError) { }
@@ -109,6 +110,8 @@ public static class Printer
     {
         d.End(); var v = new PdfView { Kind = Norm(kind), Name_ = title, Printed = printed, Lang = lang == null ? null : async k => { var x = await lang(k); return x.Pdf(title); }, SendTo = send }; await v.Load(d.Pdf(title)); var w = new Dlg(title, v, Norm(kind) is "blank" or "report" ? 980 : 620, 860, 0, "file-text"); v.Host = w; await w.Open();
     }
+    /// <summary>Rasmni bitta sahifali hujjatga aylantiradi: ko'rish va chop etish uchun.</summary>
+    public static Doc? OfImage(byte[] b) { using var i = SkiaSharp.SKBitmap.Decode(b); if (i == null) return null; double k = Math.Min(190.0 / i.Width, 277.0 / i.Height), w = Math.Min(k, 25.4 / 96); var d = new Doc(i.Width * w + 10, i.Height * w + 10); d.Begin(); d.C.DrawBitmap(i, new SkiaSharp.SKRect((float)(5 * Doc.Mm), (float)(5 * Doc.Mm), (float)(d.W - 5 * Doc.Mm), (float)(d.H - 5 * Doc.Mm)), new SkiaSharp.SKPaint { FilterQuality = SkiaSharp.SKFilterQuality.High }); d.End(); return d; }
     /// <summary>Tayyor PDF faylni ochadi (biriktirilgan hujjat, eski natija).</summary>
     public static async Task Open(byte[] pdf, string title, string kind = "blank") { var v = new PdfView { Kind = Norm(kind), Name_ = title }; await v.Load(pdf); var w = new Dlg(title, v, 980, 860, 0, "file-text"); v.Host = w; await w.Open(); }
     static ScrollViewer Bgs(this ScrollViewer s, string k) => s.Res(ScrollViewer.BackgroundProperty, k);

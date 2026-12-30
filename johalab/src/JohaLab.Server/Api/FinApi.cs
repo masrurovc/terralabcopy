@@ -8,7 +8,7 @@ public static class FinApi
     static (long cash, long shift) Need(Ctx c, Rec a) { long k = CashOf(c, a); if (c.X.L("SELECT kind FROM cashes WHERE id=?", k) != 0) return (k, 0); Mine(c, k); var s = Shift(c.X, k) ?? throw new JohaException("Smena ochilmagan. Avval kassa smenasini oching.", "shift"); if (Dt.Loc(s.L("at")).Date < DateTime.Today.AddDays(-1)) throw new JohaException("Smena " + Dt.Day(s.L("at")) + " dan beri ochiq. Uni yopib, yangisini oching.", "shift"); return (k, s.L("id")); }
 
     /// <summary>Kassaga kassir biriktirilgan bo'lsa, undan boshqa xodim (rahbardan tashqari) shu kassada ishlay olmaydi.</summary>
-    static void Mine(Ctx c, long cash) { var L = c.X.Ids("SELECT user_id FROM cash_staff WHERE cash_id=?", cash); if (L.Count > 0 && !L.Contains(c.Uid) && !c.Can("fin.all")) throw new JohaException("Siz bu kassaga biriktirilmagansiz. Administrator «Kompyuterlar va printerlar» oynasida biriktiradi.", "deny"); }
+    static void Mine(Ctx c, long cash) { var L = c.X.Ids("SELECT user_id FROM cash_staff WHERE cash_id=?", cash); if (L.Count > 0 && !L.Contains(c.Uid) && !c.Can("fin.all")) throw new JohaException("Siz bu kassaga biriktirilmagansiz. Administrator «Kompyuter va printerlar» oynasida biriktiradi.", "deny"); }
     /// <summary>Qarzga ruxsat: pul olinmaydi, lekin natija beriladi. Kim va nima uchun ruxsat bergani jurnalda qoladi.</summary>
     [Rpc("fin.debt", "fin.pay", true, Topics = "orders finance dash")]
     public static object DebtOk(Ctx c, Rec a)
@@ -29,7 +29,7 @@ public static class FinApi
     [Rpc("fin.refund", "fin.refund", true, Topics = "orders finance dash")]
     public static object Refund(Ctx c, Rec a) { var o = c.X.Must("orders", a.L("order_id")); var (cash, sh) = Need(c, a); long v = a.L("amount"), paid = c.X.L("SELECT COALESCE(SUM(amount),0) FROM payments WHERE order_id=? AND kind IN(0,1)", o.L("id")); if (v <= 0 || v > paid) throw new JohaException($"Qaytariladigan summa 1 dan {Fmt.Money(paid)} gacha bo'lsin"); if (a.S("note").Trim() == "") throw new JohaException("Qaytarish sababini yozing"); int m = a.I("method"); if (m == 0 && c.X.L("SELECT kind FROM cashes WHERE id=?", cash) == 0 && CashSum(c.X, sh) < v) throw new JohaException("Kassada yetarli naqd pul yo'q"); if (m == 4) c.X.X("UPDATE cards SET balance=balance+? WHERE id=?", v, o.L("card_id")); c.X.Ins("payments", Rec.Of("at", c.Now, "shift_id", sh, "cash_id", cash, "order_id", o.L("id"), "kind", 1, "method", m, "amount", -v, "by", c.Uid, "note", a.S("note"))); c.X.X("UPDATE orders SET paid=? WHERE id=?", paid - v, o.L("id")); c.Audit("orders", o.L("id"), "refund", Rec.Of("amount", v, "note", a.S("note"))); return paid - v; }
     /// <summary>Qarzdan kechish: sabab bilan, kim va qachon qilgani yoziladi. Pul harakati bo'lmaydi, faqat qarz yopiladi.</summary>
-    [Rpc("fin.writeoff", "fin.refund", true, Topics = "orders finance dash")]
+    [Rpc("fin.writeoff", "fin.manage", true, Topics = "orders finance dash")]
     public static object WriteOff(Ctx c, Rec a)
     {
         var o = c.X.Must("orders", a.L("order_id"), "Buyurtma"); OrderApi.BranchOk(c, o); if (a.B("undo")) { if (o.L("wo") == 0) throw new JohaException("Bu buyurtmada kechilgan qarz yo'q"); c.X.X("UPDATE orders SET disc=disc-wo,wo=0,wo_at=NULL,wo_by=NULL,wo_note=NULL WHERE id=?", o.L("id")); c.Audit("orders", o.L("id"), "writeoff.undo", Rec.Of("sum", o.L("wo"))); return 0L; }
