@@ -48,7 +48,10 @@ public sealed class Db : IDisposable
         readers.Wait(); if (!pool.TryTake(out var x)) x = new Cx(Open(true), false);
         try { x.X("BEGIN"); try { return f(x); } finally { x.X("COMMIT"); } } finally { pool.Add(x); readers.Release(); }
     }
-    public T Write<T>(Func<Cx, T> f)
+    /// <summary>Zaxira serverda foydalanuvchi yozuvi yopiq, faqat asosiy serverdan kelgan o'zgarish yoziladi.</summary>
+    public volatile bool ReadOnly;
+    public T Write<T>(Func<Cx, T> f) => ReadOnly ? throw new JohaException("Bu zaxira server, unda faqat ko'rish mumkin", "readonly") : Force(f);
+    public T Force<T>(Func<Cx, T> f)
     {
         lock (wl) { writer.X("BEGIN IMMEDIATE"); try { var r = f(writer); writer.X("COMMIT"); var a = writer.After.ToArray(); writer.After.Clear(); foreach (var k in a) k(); return r; } catch { writer.After.Clear(); try { writer.X("ROLLBACK"); } catch { } throw; } }
     }

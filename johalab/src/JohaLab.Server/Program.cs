@@ -21,8 +21,10 @@ if (cl.TryGetValue("restore", out var rf)) { try { Backup.Restore(rf, cl.GetValu
 // Agent kaliti xizmat buyruq satrida emas, himoyalangan papkadagi faylda turadi
 var af = Path.Combine(root, "agent.json"); if (cl.TryGetValue("agent-setup", out var ast)) { File.WriteAllText(af, Rec.Of("server", ast, "name", cl.GetValueOrDefault("name") is { Length: > 0 } an ? an : Environment.MachineName, "key", cl.GetValueOrDefault("key") ?? "").Json()); Console.WriteLine("Agent sozlandi"); return; }
 if (cl.TryGetValue("agent", out var agentTo)) { var ac = File.Exists(af) ? Rec.Parse(File.ReadAllText(af)) : new Rec(); if (agentTo is "1" or "") agentTo = ac.S("server"); if (agentTo == "") { Log("Agent sozlanmagan: JohaLAB.Server.exe --agent-setup=SERVER --name=NOM --key=KALIT"); Environment.Exit(3); } await Agent.Run(agentTo, root, cl.GetValueOrDefault("name") ?? ac.S("name", Environment.MachineName), cl.GetValueOrDefault("key") ?? ac.S("key"), Log, cl.ContainsKey("console")); return; }
+if (cl.TryGetValue("replica-setup", out var rst)) { File.WriteAllText(Replica.File_(root), Rec.Of("main", rst, "key", cl.GetValueOrDefault("key") ?? "", "name", cl.GetValueOrDefault("name") is { Length: > 0 } rn ? rn : Environment.MachineName).Json()); Console.WriteLine("Zaxira server sozlandi. Xizmatni qayta ishga tushiring."); return; }
 if (cl.ContainsKey("port-save")) { File.WriteAllText(Path.Combine(root, "port.txt"), port.ToString()); return; }
 
+var rcf = Replica.Conf(root); if (rcf != null) Replica.Seed(root, rcf, Log);
 var srv = new Server(root, Log);
 if (cl.TryGetValue("reset-admin", out var np)) { srv.Db.Write(x => { var (s, h) = Server.HashPass(np); x.X("UPDATE users SET salt=?,hash=?,must=1,active=1,locked=NULL,fails=0 WHERE login='admin'", s, h); x.Audit(0, "users", 0, "reset-admin"); return 0; }); Console.WriteLine("admin paroli almashtirildi"); return; }
 var cert = Tls.Load(root); srv.Fingerprint = Convert.ToHexString(SHA256.HashData(cert.RawData));
@@ -37,6 +39,7 @@ app.MapPost("/rpc", async (HttpContext h) =>
 {
     h.Response.ContentType = "application/octet-stream"; Rec q; string ip = h.Connection.RemoteIpAddress?.MapToIPv4().ToString() ?? "";
     try { Stream body = h.Request.Body; if (h.Request.Headers["X-Z"] == "1") body = new BrotliStream(body, CompressionMode.Decompress); q = (await JsonSerializer.DeserializeAsync<Rec>(body, J.Opt, h.RequestAborted))!; } catch { h.Response.StatusCode = 400; return; }
+    if (!Net_.Allowed(srv.Cached("net_allow"), h.Connection.RemoteIpAddress)) { h.Response.StatusCode = 403; return; }
     var m = q.S("m"); var a = q.R("a") ?? new Rec(); object? res; Rec outp;
     try
     {
@@ -52,12 +55,18 @@ app.MapPost("/rpc", async (HttpContext h) =>
     var bytes = JsonSerializer.SerializeToUtf8Bytes(outp, J.Opt); if (bytes.Length > 1400) { using var ms = new MemoryStream(); using (var z = new BrotliStream(ms, CompressionLevel.Fastest, true)) z.Write(bytes); bytes = ms.ToArray(); h.Response.Headers["X-Z"] = "1"; }
     h.Response.ContentLength = bytes.Length; await h.Response.Body.WriteAsync(bytes, h.RequestAborted);
 });
-Integration.Map(app, srv);
-srv.Start();
+Integration.Map(app, srv); Replica.Map(app, srv);
+if (rcf != null) srv.Replica.StartStandby(port); else srv.Start();
 var udp = Task.Run(async () => { try { using var u = new UdpClient(new IPEndPoint(IPAddress.Any, port + 1)); while (true) { var r = await u.ReceiveAsync(); if (Encoding.ASCII.GetString(r.Buffer) == "JOHALAB?") await u.SendAsync(Encoding.UTF8.GetBytes(Rec.Of("name", Environment.MachineName, "port", port, "fp", srv.Fingerprint, "lab", srv.Cached("clinic_name", "JohaLAB")).Json()), r.RemoteEndPoint); } } catch (Exception e) { Log("Tarmoqda topish xizmati ishlamadi: " + e.Message); } });
 Log($"JohaLAB server {typeof(Server).Assembly.GetName().Version?.ToString(3)} ishga tushdi: port {port}, ma'lumot {root}, ulanish izi {srv.Fingerprint[..16]}");
 app.Lifetime.ApplicationStopping.Register(() => { Log("Server to'xtayapti"); srv.Stop(); });
 try { app.Run(); } catch (IOException e) { Log("Port " + port + " band: " + e.Message); Environment.Exit(2); }
+
+public static class Net_
+{
+    /// <summary>Ruxsat etilgan manzillar: «203.0.113.5, 10.0.0.0/8». Bo'sh bo'lsa hammaga ochiq. Shu kompyuterning o'zi doim ruxsatli.</summary>
+    public static bool Allowed(string list, IPAddress? ip) { if (list.Trim() == "" || ip == null || IPAddress.IsLoopback(ip)) return true; if (ip.IsIPv4MappedToIPv6) ip = ip.MapToIPv4(); foreach (var q in list.Split(',', ';', ' ', '\n')) { var t = q.Trim(); if (t == "") continue; if (t.Contains('/') ? IPNetwork.TryParse(t, out var n) && n.Contains(ip) : IPAddress.TryParse(t, out var a) && a.Equals(ip)) return true; } return false; }
+}
 
 public static class Tls
 {

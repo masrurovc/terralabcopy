@@ -60,7 +60,7 @@ public sealed partial class Server
         {
             var c = Sys(x); x.X("DELETE FROM analyzer_msgs WHERE at<?", c.Now - msg * 86400L); x.X("UPDATE analyzer_msgs SET raw=NULL WHERE at<? AND raw IS NOT NULL", c.Now - 60 * 86400L); x.X("DELETE FROM outbox WHERE at<? AND status>0", c.Now - 90 * 86400L); x.X("DELETE FROM link_log WHERE at<?", c.Now - 60 * 86400L); x.X("DELETE FROM an_out WHERE at<?", c.Now - 60 * 86400L); x.X("DELETE FROM notices WHERE at<?", c.Now - 60 * 86400L); x.X("DELETE FROM crit_log WHERE status=0 AND item_id NOT IN(SELECT id FROM order_items)");
             foreach (var l in x.Q("SELECT i.name,l.lot,l.exp FROM lots l JOIN stock s ON s.lot_id=l.id JOIN inv_items i ON i.id=l.item_id WHERE s.qty>0 AND l.exp=?", Dt.Ymd(DateTime.Today.AddDays(30)))) SysApi.NoticePerm(c, "inv.manage", "stock", $"30 kundan keyin muddati tugaydi: {l.S("name")}, partiya {l.S("lot")}", "stock"); foreach (var q in x.Q("SELECT name,till FROM qc_events WHERE till=? AND done IS NULL", Dt.Ymd(DateTime.Today.AddDays(7)))) SysApi.NoticePerm(c, "qc.manage", "qc", "7 kundan keyin: " + q.S("name"), "qc"); return 0;
-        }); Db.Maintain(); Log("Kunlik tartiblash bajarildi");
+        }); Replica.Trim(); Db.Maintain(); Log("Kunlik tartiblash bajarildi");
     }
-    public void Stop() { stop.Cancel(); Connect.Stop(); EPay.Stop(); Phone.Stop(); Analyzers.Stop(); Notifier.Stop(); try { Db.Maintain(); } catch { } }
+    public void Stop() { stop.Cancel(); Connect.Stop(); EPay.Stop(); Phone.Stop(); Analyzers.Stop(); Notifier.Stop(); Replica.Stop(); try { Db.Maintain(); } catch { } }
 }

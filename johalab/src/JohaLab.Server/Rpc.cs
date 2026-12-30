@@ -36,14 +36,14 @@ public sealed class Bus
 public sealed partial class Server
 {
     public readonly Db Db; public readonly Bus Bus = new(); public readonly string Dir; public readonly ConcurrentDictionary<string, Session> Sessions = new(); readonly Dictionary<string, (RpcAttribute a, MethodInfo m)> map = new(); public readonly DateTime Started = DateTime.Now; public Action<string> Log;
-    public AnalyzerHost Analyzers; public Notifier Notifier; public Connect Connect; public EPay EPay; public Phone Phone; public Backup Backups; public Raws Raws;
+    public AnalyzerHost Analyzers; public Notifier Notifier; public Connect Connect; public EPay EPay; public Phone Phone; public Replica Replica; public Backup Backups; public Raws Raws;
     readonly ConcurrentDictionary<string, (int n, DateTime until)> ipFails = new();
 
     public Server(string dir, Action<string>? log = null)
     {
         Dir = dir; Directory.CreateDirectory(dir); Log = log ?? (_ => { }); Db = new Db(Path.Combine(dir, "baza", "johalab.db"));
         foreach (var m in typeof(Server).Assembly.GetTypes().Where(t => t.IsAbstract && t.IsSealed).SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public))) if (m.GetCustomAttribute<RpcAttribute>() is { } a) { if (!map.TryAdd(a.Name, (a, m))) throw new Exception("Takror RPC: " + a.Name); }
-        Seeder.Run(this); Upgrade.Run(this, Environment.GetEnvironmentVariable("JOHALAB_HISOBSIZ") == null); Raws = new Raws(this); Analyzers = new AnalyzerHost(this); Connect = new Connect(this); EPay = new EPay(this); Phone = new Phone(this); Notifier = new Notifier(this); Backups = new Backup(this);
+        Seeder.Run(this); Upgrade.Run(this, Environment.GetEnvironmentVariable("JOHALAB_HISOBSIZ") == null); Raws = new Raws(this); Analyzers = new AnalyzerHost(this); Connect = new Connect(this); EPay = new EPay(this); Phone = new Phone(this); Replica = new Replica(this); Notifier = new Notifier(this); Backups = new Backup(this);
     }
     public IEnumerable<string> Methods => map.Keys;
 
@@ -91,10 +91,11 @@ public sealed partial class Server
         if (!ok)
         {
             var n = (f.n) + 1; ipFails[ip] = (n, n >= 8 ? DateTime.UtcNow.AddSeconds(Math.Min(900, 15 * Math.Pow(2, n - 8))) : DateTime.MinValue);
-            if (u != null) Db.Write(x => { long k = u.L("fails") + 1; x.X("UPDATE users SET fails=?, locked=? WHERE id=?", k, k >= 6 ? Dt.Now + 300 * (k - 5) : null, u.L("id")); x.Audit(u.L("id"), "auth", u.L("id"), "login.fail", Rec.Of("ip", ip, "host", a.S("host"))); return 0; });
+            if (u != null && !Db.ReadOnly) Db.Write(x => { long k = u.L("fails") + 1; x.X("UPDATE users SET fails=?, locked=? WHERE id=?", k, k >= 6 ? Dt.Now + 300 * (k - 5) : null, u.L("id")); x.Audit(u.L("id"), "auth", u.L("id"), "login.fail", Rec.Of("ip", ip, "host", a.S("host"))); return 0; });
             throw new JohaException("Login yoki parol noto'g'ri", "bad");
         }
         ipFails.TryRemove(ip, out _); var s = new Session { Token = NewToken(), Host = a.S("host"), Ip = ip, Ver = a.S("ver") }; if (Val.B(Cached("one_device", "0"))) foreach (var o in Sessions.Values.Where(o => o.User == u!.L("id") && o.Host != s.Host).ToList()) Sessions.TryRemove(o.Token, out _);
+        if (Db.ReadOnly) { Db.Read(x => { LoadPerms(x, s, u!); return 0; }); s.Must = false; Sessions[s.Token] = s; return Me(s); }
         Db.Write(x =>
         {
             LoadPerms(x, s, u!); s.Soft = 0; if (u!.I("must") == 2) { int left = 7 - (int)((Dt.Now - u.L("pass_at")) / 86400); if (left <= 0) { x.X("UPDATE users SET must=1 WHERE id=?", s.User); s.Must = true; } else { s.Must = false; s.Soft = left; } } int days = (int)Val.L(x.Set("password_days", "0")); if (days > 0 && Dt.Now - u!.L("pass_at") > days * 86400L) { x.X("UPDATE users SET must=1 WHERE id=?", s.User); s.Must = true; }
@@ -102,5 +103,5 @@ public sealed partial class Server
         });
         Sessions[s.Token] = s; return Me(s);
     }
-    public Rec Me(Session s) => Rec.Of("token", s.Token, "id", s.User, "name", s.Name, "role", s.RoleName, "role_code", s.RoleCode, "perms", s.Perms.ToList(), "branch", s.Branch, "allBranches", s.AllBranches, "depts", s.Depts.ToList(), "must", s.Must, "soft", s.Soft, "ext", Db.Read(x => x.S("SELECT ext FROM users WHERE id=?", s.User)), "server", Environment.MachineName, "server_ver", typeof(Server).Assembly.GetName().Version!.ToString(3));
+    public Rec Me(Session s) => Rec.Of("token", s.Token, "id", s.User, "name", s.Name, "role", s.RoleName, "role_code", s.RoleCode, "perms", s.Perms.ToList(), "branch", s.Branch, "allBranches", s.AllBranches, "depts", s.Depts.ToList(), "must", s.Must, "soft", s.Soft, "ext", Db.Read(x => x.S("SELECT ext FROM users WHERE id=?", s.User)), "standby", Db.ReadOnly, "server", Environment.MachineName, "server_ver", typeof(Server).Assembly.GetName().Version!.ToString(3));
 }
