@@ -51,7 +51,7 @@ public static class Registry
             new("oper", "Operatsiya bloki", "slice", "cl.oper", "Reja, xavfsizlik ro'yxati, bayon, sterilizatsiya", () => new OperPage()),
             new("er", "Qabul bo'limi", "ambulance", "cl.er", "Shoshilinch murojaat, triaj va qaror", () => new ErPage()),
             new("inpat", "Kunduzgi statsionar", "bed", "cl.inpat", "Koyka xaritasi, hamshira posti, epikriz", () => new InpatPage()) }),
-        new("Analizator va sifat", "cpu", new Item[] {
+        new("Analizator", "cpu", new Item[] {
             new("analyzers", "Analizatorlar", "cpu", "an.view", "Analizatorlar ulanishi va sozlamasi", () => new Analyzers()),
             new("anmsgs", "Kelgan xabarlar", "message-square", "an.view", "Analizatordan kelib, bemorga bog'lanmagan natijalar", () => new AnalyzerMsgs()),
             new("qc", "Ichki nazorat", "chart-line", "qc.view", "Kunlik nazorat o'lchovlari va grafigi", () => new QcPage()),

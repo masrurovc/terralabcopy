@@ -4059,3 +4059,24 @@ Hali birorta kompyuter ulanmagan. Xodim o'z kompyuterida JohaLAB'ga kirsa, u shu
 Kompyuter topilmasa: ikkalasi bitta tarmoqda ekanini, server yoqilganini va antivirus 47100-portni to'smayotganini tekshiring.	Если сервер не находится: проверьте, что компьютеры в одной сети, сервер включён и антивирус не блокирует порт 47100.	If it is not found: check that both are on one network, the server is on and the antivirus does not block port 47100.
 GoDEX printerida «GoDEX (EZPL)» tanlang. Yorliq o'lchami «Blank va yorliqlar» oynasida belgilanadi. Printerni yangi rulonga birinchi marta qo'yganda uning o'z tugmasi bilan qog'ozni moslang (kalibrlash).	Для принтера GoDEX выберите «GoDEX (EZPL)». Размер этикетки задаётся в окне «Бланки и этикетки». При первой установке нового рулона откалибруйте бумагу кнопкой на принтере.	For a GoDEX printer choose “GoDEX (EZPL)”. The label size is set in “Forms and labels”. When you first load a new roll, calibrate the paper with the button on the printer.
 O'sha kompyuterga JohaLAB o'rnatgichini ishga tushirib, «Ishlash kompyuteri»ni tanlang. Dastur serverni simli, Wi-Fi va VPN tarmoqlardan o'zi qidirib topadi. Topmasa, kirish oynasiga shu manzillardan birini yozing:	Запустите установщик JohaLAB на том компьютере и выберите «Рабочий компьютер». Программа сама найдёт сервер в проводной сети, Wi-Fi и VPN. Если не найдёт, введите в окне входа один из этих адресов:	Run the JohaLAB installer on that computer and choose “Work computer”. The program finds the server itself on wired, Wi-Fi and VPN networks. If not, enter one of these addresses in the sign-in window:
+Oynalarni joylash	Расположить окна	Arrange windows
+Yonma-yon joylash	Рядом	Tile
+Ustma-ust joylash	Каскадом	Cascade
+Hammasini kattalashtirish	Развернуть все	Maximise all
+Hammasini yig'ish	Свернуть все	Minimise all
+Hammasini yopish	Закрыть все	Close all
+Tepadagi menyudan ishlaydigan oynani tanlang	Выберите окно в меню сверху	Choose a window from the menu above
+Kattalashtirish	Развернуть	Maximise
+Oldingi o'lchamga qaytarish	Вернуть прежний размер	Restore size
+Yopish (Ctrl+W)	Закрыть (Ctrl+W)	Close (Ctrl+W)
+Chap yarmiga	На левую половину	Snap left
+O'ng yarmiga	На правую половину	Snap right
+oynani chap yoki o'ng yarmiga qo'yish	поставить окно на левую или правую половину	put the window on the left or right half
+oynani to'liq ochish, kichraytirish va yig'ish	развернуть, уменьшить и свернуть окно	maximise, restore and minimise the window
+to'lovni qabul qilish	принять оплату	take the payment
+naqd: bemor bergan pulni yozish	наличные: ввести полученную сумму	cash: enter the amount received
+blankda matn qidirish	поиск текста в бланке	find text in the report
+kattalashtirish va kichraytirish	увеличить и уменьшить	zoom in and out
+Pistolet	Сканер	Scanner
+probirkani qabul qiladi va natijasini ochadi	принимает пробирку и открывает результат	receives the tube and opens its results
+Yig'ish	Свернуть	Minimise
