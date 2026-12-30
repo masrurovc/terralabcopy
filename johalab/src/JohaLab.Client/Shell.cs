@@ -82,7 +82,7 @@ public sealed class Shell : Window
     }
     void Activate(View v)
     {
-        cur = v; foreach (var (o, t) in open) { bool on = o == v; o.IsVisible = on; if (on) { t.BringIntoView(); t.Bg("Bench"); Avalonia.Controls.Documents.TextElement.SetForeground(t, this.Br("Ink")); t.Res(Avalonia.Controls.Documents.TextElement.ForegroundProperty, "Ink"); } else { t.Background = Brushes.Transparent; Avalonia.Controls.Documents.TextElement.SetForeground(t, new SolidColorBrush(Color.Parse("#B9C6EE"))); } } if (!v.Loaded_ || v.Stale) { v.Stale = false; U.Go(v.Reload, v); }
+        cur = v; foreach (var (o, t) in open) { bool on = o == v; o.IsVisible = on; if (on) { U.Later(() => t.BringIntoView(), 40); t.Bg("Bench"); Avalonia.Controls.Documents.TextElement.SetForeground(t, this.Br("Ink")); t.Res(Avalonia.Controls.Documents.TextElement.ForegroundProperty, "Ink"); } else { t.Background = Brushes.Transparent; Avalonia.Controls.Documents.TextElement.SetForeground(t, new SolidColorBrush(Color.Parse("#B9C6EE"))); } } if (!v.Loaded_ || v.Stale) { v.Stale = false; U.Go(v.Reload, v); }
     }
     public static void Shut(View v) { var s = Me!; if (v.Vid == "dash") return; U.Go(async () => { if (v.Holding && !await Dlg.Ask("Oynani yopish", "Saqlanmagan ma'lumot bor. Yopilsinmi?", "Yopish", true)) return; int i = s.open.FindIndex(o => o.v == v); if (i < 0) return; s.tabs.Children.Remove(s.open[i].tab); s.host.Children.Remove(v); s.open.RemoveAt(i); (v as IDisposable)?.Dispose(); if (s.cur == v) s.Activate(s.open[Math.Max(0, i - 1)].v); }); }
     void OnChanged(HashSet<string> t) { foreach (var (v, _) in open.ToList()) v.Signal(t); if (t.Contains("notices")) U.Go(BellCount); NetSt(); }

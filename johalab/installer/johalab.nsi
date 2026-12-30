@@ -176,6 +176,7 @@ Section "Ishchi o'rin" S2
   SetShellVarContext all
   CreateDirectory "$SMPROGRAMS\JohaLAB"
   CreateShortcut "$SMPROGRAMS\JohaLAB\JohaLAB.lnk" "$INSTDIR\JohaLAB.exe"
+  CreateShortcut "$SMPROGRAMS\JohaLAB\Qo'llanma.lnk" "$INSTDIR\QOLLANMA.txt"
   CreateShortcut "$DESKTOP\JohaLAB.lnk" "$INSTDIR\JohaLAB.exe"
   ${If} $SRVADDR != ""
     FileOpen $0 "$INSTDIR\server.txt" w

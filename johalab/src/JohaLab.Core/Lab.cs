@@ -17,6 +17,7 @@ public static class Flag
 
 public static class Lab
 {
+    public static double? Interp(List<(double x, double y)> p, double v) { if (p.Count == 0 || v < p[0].x || v > p[^1].x) return null; for (int i = 0; i < p.Count; i++) { if (p[i].x == v) return p[i].y; if (p[i].x > v) { var (a, b) = (p[i - 1], p[i]); return a.y + (b.y - a.y) * (v - a.x) / (b.x - a.x); } } return null; }
     /// <summary>Eng mos me'yor: shartlar ko'proq mos kelgani, keyin yosh oralig'i tor bo'lgani ustun.</summary>
     public static Rec? PickRef(IEnumerable<Rec> refs, Subject s)
     {

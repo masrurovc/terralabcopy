@@ -1,0 +1,108 @@
+﻿JohaLAB: O'RNATISH VA BIRINCHI KUNLAR
+Muallif: Jahonbek Murodullayev
+
+
+1. NIMA KERAK
+
+  Server kompyuteri: Windows 10, 11 yoki Windows Server 2016 va yangisi (64 bit),
+    8 GB xotira, SSD disk. Doim yoqiq turadi. Uzluksiz quvvat manbai (UPS) kerak.
+  Ishchi o'rin: Windows 10 yoki 11 (64 bit), 4 GB xotira.
+  Hamma kompyuter bitta tarmoqda bo'ladi. Internet shart emas
+    (faqat Telegram, SMS va pochta uchun kerak).
+  Windows 7 va 8 da ishlamaydi.
+
+
+2. SERVERNI O'RNATISH
+
+  1) JohaLAB-Setup ni ishga tushiring. "Server" va "Ishchi o'rin" belgilangan qoladi.
+  2) Windows "noma'lum nashriyot" deb ogohlantirsa: "Batafsil", so'ng "Baribir ishga tushirish".
+     Bu o'rnatgichda pullik raqamli imzo yo'qligi uchun chiqadi.
+  3) Tugagach JohaLAB ochiladi. Login: admin, parol: admin.
+     Dastur darhol yangi parol so'raydi. Uni yozib, xavfsiz joyda saqlang.
+  4) Server kompyuterining IP manzilini o'zgarmas qilib qo'ying (tarmoq sozlamasida).
+
+
+3. XODIMLAR KOMPYUTERI
+
+  Shu o'rnatgichni ishga tushirib, faqat "Ishchi o'rin"ni qoldiring va server IP manzilini yozing.
+  Manzil bo'sh qolsa, dastur serverni tarmoqdan o'zi qidiradi.
+
+  Ko'p kompyuterga jim o'rnatish (administrator buyruq satrida):
+    JohaLAB-Setup-1.0.0.exe /S /TUR=mijoz /SERVER=192.168.1.10
+
+
+4. ISHNI BOSHLASHDAN OLDIN (TARTIB BILAN)
+
+  1) Boshqaruv > Sozlamalar: laboratoriya nomi, manzili, logotipi, muhri.
+  2) Boshqaruv > Xodimlar va huquqlar: har xodimga alohida login va lavozim.
+     Bitta loginni bir necha kishi ishlatmasin: jurnalda kim nima qilgani ko'rinadi.
+  3) Moliya > Narxlar: narxlarni tekshiring. Excel'dan ikki ustun (kod, narx) qo'yish mumkin.
+  4) Boshqaruv > Tahlillar katalogi: ME'YOR, KRITIK CHEGARA VA FORMULALARNI
+     SHIFOKOR-LABORANT TEKSHIRIB TASDIQLASIN. Dastur bilan kelgan qiymatlar boshlang'ich to'plam.
+  5) O'ng yuqoridagi ism > Printerlar: blank, chek va yorliq printerini tanlang.
+  6) Sozlamalar > Baza va saqlash: zaxira papkasini BOSHQA diskka yoki tarmoq papkasiga qo'ying.
+  7) Bir necha kun eski usul bilan yonma-yon ishlab, natijalarni solishtiring.
+
+
+5. KUNDALIK ISH
+
+  Qabul > Yangi buyurtma (F2): bemor, tahlil, to'lov bitta oynada. F10 saqlaydi, yorliq chiqadi.
+  Namuna: shtrix-kodni skanerlang, "Olindi" yoki "Qabul qilish".
+  Natija > Natijalar: qiymatni yozing, Enter keyingisiga o'tadi. F10 saqlaydi, F9 tasdiqlaydi.
+  Kritik qiymat chiqsa, shifokorga xabar bering va "Kritik natijalar"da belgilang.
+  Tasdiqlangan natija blankda chiqadi. Tuzatish uchun "Qayta ochish" va sababi kerak.
+  Skaner qaysi oynada bo'lsangiz ham ishlaydi: kod o'qilganda mos buyurtma ochiladi.
+
+  Klavishlar: F2 yangi buyurtma, F3 qidiruv, F5 yangilash, F9 tasdiqlash, F10 saqlash,
+  Ctrl+Tab keyingi oyna, Ctrl+W oynani yopish, Probel qatorni belgilash.
+
+
+6. ANALIZATOR ULASH
+
+  Analizator > Analizatorlar > Analizator qo'shish. Modelni ro'yxatdan tanlang.
+  Tarmoqli analizatorga server IP manzilini va shu oynadagi portni yozing.
+  COM-portli analizator serverga ulanmagan bo'lsa, uning yonidagi kompyuterga o'rnatgichdan
+  "Analizator agenti"ni o'rnating (kalit: "Boshqa kompyuterdagi analizator" tugmasida).
+  Avval "Sinov xabari" bilan tekshiring, keyin bitta namunani qo'lda solishtiring.
+  Tanilmagan namunalar "Kelgan xabarlar"da kutib turadi, yo'qolmaydi.
+
+
+7. ZAXIRA
+
+  Har kuni soat 03:00 da (sozlanadi) siqilgan nusxa olinadi: 5 kunlik, 4 haftalik, 6 oylik.
+  Joy tugab qolmasligi uchun eskilari o'zi o'chadi. Hozir olish: Boshqaruv > Baza va zaxira.
+  Nusxa yilda bir necha marta boshqa kompyuterda tiklab tekshirilsin.
+
+  Tiklash (administrator buyruq satrida):
+    net stop "JohaLAB Server"
+    "C:\Program Files\JohaLAB\JohaLAB.Server.exe" --restore="D:\zaxira\NUSXA_NOMI" --pass=PAROL
+    net start "JohaLAB Server"
+  Parol qo'yilmagan bo'lsa, --pass kerak emas.
+
+
+8. YANGILASH
+
+  Yangi o'rnatgichni avval serverda, keyin ishchi o'rinlarda ishga tushiring.
+  Baza saqlanadi. Tuzilma o'zgarsa, oldin to'liq nusxa olinadi (baza papkasida).
+
+
+9. MUAMMO BO'LSA
+
+  "Serverga ulanib bo'lmadi": server yoqilganmi, tarmoq bitta-mi, manzil to'g'rimi.
+     Serverda "Xizmatlar" oynasida "JohaLAB Server" ishlab turgan bo'lsin.
+  Port band (47100): administrator buyruq satrida
+     "C:\Program Files\JohaLAB\JohaLAB.Server.exe" --port-save=47200
+     so'ng xizmatni qayta ishga tushiring. Ishchi o'rinda manzil: 192.168.1.10:47200
+  admin paroli unutildi (serverda, administrator buyruq satrida):
+     net stop "JohaLAB Server"
+     "C:\Program Files\JohaLAB\JohaLAB.Server.exe" --reset-admin=YANGIPAROL
+     net start "JohaLAB Server"
+  Server jurnali: C:\ProgramData\JohaLAB\jurnal
+  Ishchi o'rin xatolari: %AppData%\JohaLAB\xato.log
+
+
+10. XAVFSIZLIK
+
+  Serverni internetga to'g'ridan ochmang. Filiallar VPN orqali ulansin.
+  Baza papkasini (C:\ProgramData\JohaLAB) faqat administrator ko'ra oladi. Disk uchun BitLocker yoqing.
+  Ishdan ketgan xodim profilini o'sha kuni nofaol qiling.
