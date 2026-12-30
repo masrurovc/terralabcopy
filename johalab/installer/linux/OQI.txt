@@ -1,0 +1,16 @@
+JohaLAB SERVERI BULUTDA (LINUX)
+
+Kerak: Ubuntu 22.04+ yoki Debian 12+, 2 yadro, 4 GB xotira, SSD. Xodimlar kompyuterida odatdagi Windows dasturi ishlaydi.
+
+1. Faylni serverga ko'chiring va oching:
+     tar xzf JohaLAB-Server-linux-x64.tar.gz && cd johalab-server
+2. O'rnating (ofis IP manzilini yozing, faqat shu yerdan ulaniladi):
+     sudo ./ornat.sh --ruxsat="203.0.113.5"
+3. Windows dasturida "Server sozlamasi"ga serverning manzilini yozing.
+4. Birinchi kirish: admin / admin. Tayyor hisoblarni darhol o'chiring yoki parolini almashtiring.
+
+Yangilash: yangi faylni ochib, ornat.sh ni qayta ishga tushiring. Ma'lumot saqlanadi.
+Jurnal: journalctl -u johalab -f       Holat: systemctl status johalab
+Zaxira: Boshqaruv > Baza va zaxira. Nusxani boshqa joyga ham ko'chiring.
+O'z sertifikatingiz bo'lsa: /var/lib/johalab/server.pfx (parolsiz) o'rniga qo'ying va qayta ishga tushiring.
+Bemor ma'lumotini saqlash joyi bo'yicha qonun talabini (O'zbekistonda shaxsiy ma'lumotlar mamlakat ichida saqlanishi) avval yuristdan aniqlang.
