@@ -36,14 +36,14 @@ public sealed class Bus
 public sealed partial class Server
 {
     public readonly Db Db; public readonly Bus Bus = new(); public readonly string Dir; public readonly ConcurrentDictionary<string, Session> Sessions = new(); readonly Dictionary<string, (RpcAttribute a, MethodInfo m)> map = new(); public readonly DateTime Started = DateTime.Now; public Action<string> Log;
-    public AnalyzerHost Analyzers; public Notifier Notifier; public Backup Backups; public Raws Raws;
+    public AnalyzerHost Analyzers; public Notifier Notifier; public Connect Connect; public Backup Backups; public Raws Raws;
     readonly ConcurrentDictionary<string, (int n, DateTime until)> ipFails = new();
 
     public Server(string dir, Action<string>? log = null)
     {
         Dir = dir; Directory.CreateDirectory(dir); Log = log ?? (_ => { }); Db = new Db(Path.Combine(dir, "baza", "johalab.db"));
         foreach (var m in typeof(Server).Assembly.GetTypes().Where(t => t.IsAbstract && t.IsSealed).SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public))) if (m.GetCustomAttribute<RpcAttribute>() is { } a) { if (!map.TryAdd(a.Name, (a, m))) throw new Exception("Takror RPC: " + a.Name); }
-        Seeder.Run(this); Upgrade.Run(this, Environment.GetEnvironmentVariable("JOHALAB_HISOBSIZ") == null); Raws = new Raws(this); Analyzers = new AnalyzerHost(this); Notifier = new Notifier(this); Backups = new Backup(this);
+        Seeder.Run(this); Upgrade.Run(this, Environment.GetEnvironmentVariable("JOHALAB_HISOBSIZ") == null); Raws = new Raws(this); Analyzers = new AnalyzerHost(this); Connect = new Connect(this); Notifier = new Notifier(this); Backups = new Backup(this);
     }
     public IEnumerable<string> Methods => map.Keys;
 

@@ -12,6 +12,7 @@ public static class Flag
     public const int None = 0, Low = 1, High = 2, CritLow = 3, CritHigh = 4, Abn = 5, Norm = 6, CritAbn = 7;
     public static bool IsCrit(int f) => f is CritLow or CritHigh or CritAbn;
     public static bool IsAbn(int f) => f is Low or High or Abn || IsCrit(f);
+    public static bool IsLow(int f) => f is Low or CritLow; public static bool IsHigh(int f) => f is High or CritHigh;
     public static string Mark(int f) => f switch { Low => "↓", High => "↑", CritLow => "↓↓", CritHigh => "↑↑", Abn => "*", CritAbn => "!!", _ => "" };
 }
 

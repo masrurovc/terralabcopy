@@ -67,6 +67,7 @@ public static class Registry
             new("blanks", "Blank va yorliq dizayni", "layout-template", "dir.blanks", "Natija blanki va probirka yorlig'i", () => new Designer()),
             new("users", "Xodimlar va huquqlar", "user-cog", "sys.users", "Profillar, lavozimlar, faol seanslar", () => new Users()),
             new("settings", "Sozlamalar", "settings", "sys.settings", "Laboratoriya, qoidalar, xabar kanallari", () => new SettingsPage()),
+            new("links", "Tashqi ulanishlar", "plug", "sys.api", "Klinika dasturi, 1C, davlat tizimi, CRM, oraliq baza", () => new LinksPage()),
             new("health", "Tizim holati", "heart-pulse", "sys.settings|sys.backup", "Server, analizator, xavfsizlik va ma'lumot tekshiruvi", () => new HealthPage()),
             new("db", "Baza va zaxira", "database", "sys.backup|sys.settings", "Hajm, prognoz, zaxira nusxalar", () => new DbPage()),
             new("audit", "O'zgarishlar jurnali", "history", "sys.audit", "Kim, nimani, qachon o'zgartirgan", () => new AuditPage()),

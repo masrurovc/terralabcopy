@@ -20,7 +20,7 @@ public static class SampleApi
     [Rpc("smp.collect", "smp.collect", true, Topics = "samples orders dash")]
     public static object Collect(Ctx c, Rec a)
     {
-        int n = 0; foreach (var id in a.Ids("ids")) { var s = c.X.Must("samples", id, "Namuna"); if (s.I("status") is not (0 or 6)) continue; c.X.X("UPDATE samples SET status=1,col_at=?,col_by=?,volume=?,note=COALESCE(?,note),how=COALESCE(?,how),reject_id=NULL,reject_note=NULL WHERE id=?", c.Now, c.Uid, a.Dn("volume"), a.S("note") == "" ? null : a.S("note"), a.S("how") == "" ? null : a.S("how"), id); Sync(c, id, 1); InvApi.Tube(c, s.L("container_id")); c.S.Analyzers.Queue(c, id, "collect"); c.Audit("samples", id, "collect"); n++; }
+        int n = 0; foreach (var id in a.Ids("ids")) { var s = c.X.Must("samples", id, "Namuna"); if (s.I("status") is not (0 or 6)) continue; c.X.X("UPDATE samples SET status=1,col_at=?,col_by=?,volume=?,note=COALESCE(?,note),how=COALESCE(?,how),reject_id=NULL,reject_note=NULL WHERE id=?", c.Now, c.Uid, a.Dn("volume"), a.S("note") == "" ? null : a.S("note"), a.S("how") == "" ? null : a.S("how"), id); Sync(c, id, 1); InvApi.Tube(c, s.L("container_id")); c.S.Analyzers.Queue(c, id, "collect"); Connect.Fire(c.X, "sample.collected", s.L("order_id")); c.Audit("samples", id, "collect"); n++; }
         if (n == 0) throw new JohaException("Bu namuna allaqachon olingan"); if (c.X.Set("auto_receive", "0") == "1") Receive(c, Rec.Of("ids", a["ids"], "quiet", true)); return n;
     }
     public static void CollectAll(Ctx c, long order) { c.Need("smp.collect"); Collect(c, Rec.Of("ids", c.X.Ids("SELECT id FROM samples WHERE order_id=? AND status=0", order).Cast<object?>().ToList())); }

@@ -153,6 +153,9 @@ public static class Schema
         T("settings", "Sozlamalar", "val:T").Pk("key");
         T("translations", "Tarjimalar", "src:T", "ru:T", "en:T").Ix("u:src");
         T("saved", "Saqlangan ko'rinishlar", "user_id:I", "kind:T", "name:T", "data:J").Ix("kind");
+        T("links", "Tashqi ulanishlar", "name*", "engine:T", "preset:T", "events:T", "org_id:I", "cfg:J", "map:X", "mark:T", "state:T", "err:T", "last:S", "n=0:I", "active=1:B");
+        T("ext_refs", "Tashqi yozuv raqamlari", "link_id:I", "ent:T", "ent_id:I", "ext:T", "data:J", "at:S").Ix("link_id,ext", "ent,ent_id");
+        T("link_log", "Ulanishlar jurnali", "at:S", "link_id:I", "dir:T", "ok=1:B", "ref:T", "text:X").Ix("link_id,at");
         T("api_keys", "Integratsiya kalitlari", "name*", "hash:T", "tail:T", "org_id:I", "hook:T", "hook_key:T", "scope:T", "last:S", "active=1:B");
         T("audit", "O'zgarishlar jurnali", "at:S", "by:I", "ent:T", "ent_id:I", "act:T", "data:Z", "h:Z").Ix("ent,ent_id", "at");
         By["settings"].Cols.Insert(0, new Col { Name = "key", Type = "T" });
