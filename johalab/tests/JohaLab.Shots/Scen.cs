@@ -160,6 +160,11 @@ public static class Scen
             {
                 foreach (var key in new[] { "neworder", "cash", "results", "issue", "samples", "blanks", "stations", "orders" }) { s.Width = 1500; s.Height = 940; await settle(150); Shell.Go(key); await settle(700); s.Width = 1366; s.Height = 768; await settle(300); var w = s.GetVisualDescendants().OfType<Mdi>().First(x => x.V.Vid == key); var b = w.V.FindAncestorOfType<ScrollViewer>()!; bool Ok() => b.HorizontalScrollBarVisibility == Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled && b.VerticalScrollBarVisibility == Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled && Math.Abs(b.Viewport.Width - b.Bounds.Width) < 1; Must(Ok(), $"1366x768 da surish chizig'i yo'q: {key}"); shot(s, "x-ekran-" + key); s.Width = 1120; s.Height = 640; await settle(250); Must(Ok(), $"1120x640 da ham: {key}"); if (key is "neworder" or "cash" or "results") shot(s, "x-ekran-kichik-" + key); } break;
             }
+            // har oyna o'zining eng kichik o'lchamida: ustma-ust tushgan yoki yo'qolgan narsa qolmasin
+            case "x-kichik1" or "x-kichik2":
+            {
+                var least = (Dictionary<string, (double w, double h)>)typeof(Mdi).GetField("Least", BindingFlags.NonPublic | BindingFlags.Static)!.GetValue(null)!; var K = Shell.Modules.SelectMany(m => m.Items).Select(i => i.Key).Prepend("dash").Distinct().ToList(); int h = K.Count / 2; foreach (var key in k.EndsWith("1") ? K.Take(h) : K.Skip(h)) { Shell.Go(key); await settle(550); var w = s.GetVisualDescendants().OfType<Mdi>().First(q => q.V.Vid == key); var (lw, lh) = least.GetValueOrDefault(key, (700, 380)); w.R = new Rect(10, 10, lw + 4, lh + Mdi.Bar + 4); w.Set("n"); await settle(250); shot(s, "k-" + key); Shell.Shut(w.V); await settle(60); } break;
+            }
             // har lavozim: menyusida nima bor, har oynasi ochiladimi
             case var rk when rk.StartsWith("x-rol-"):
             {
