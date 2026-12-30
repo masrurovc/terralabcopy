@@ -61,8 +61,9 @@ public static class Net
 /// <summary>Interfeys tarjimasi: asl matn o'zbekcha, tarjimalar serverda saqlanadi va «Tarjimon» oynasida tahrirlanadi.</summary>
 public static class Tr
 {
-    static Dictionary<string, Rec> d = new(); public static readonly HashSet<string> Seen = new(); public static string Lang = Cfg.S("lang", "uz");
-    public static void Load(List<Rec> r) { var n = new Dictionary<string, Rec>(); foreach (var x in r) n[x.S("src")] = x; d = n; }
-    public static string T(string s) { if (s.Length > 1 && s.Any(char.IsLetter)) lock (Seen) Seen.Add(s); if (Lang == "cyr") return Cyr.To(s); return Lang == "uz" || !d.TryGetValue(s, out var r) ? s : r.S(Lang) is { Length: > 0 } t ? t : s; }
-    public static Rec? Get(string s) => d.GetValueOrDefault(s);
+    public static HashSet<string> Seen => Til.Seen; public static string Lang { get => Til.Lang; set => Til.Lang = value; }
+    public static void Load(List<Rec> r) { Til.Own = r.Where(x => x.S("src") != "").GroupBy(x => x.S("src")).ToDictionary(g => g.Key, g => (g.Last().S("ru"), g.Last().S("en"))); Til.Reset(); }
+    public static string T(string s) => Til.T(s); /// <summary>Server xabari.</summary>
+    public static string M(string s) => Til.M(s); public static string F(FormattableString f) => Til.F(f);
+    public static Rec? Get(string s) { var b = Til.Built(s); return Til.Own.TryGetValue(s, out var o) ? Rec.Of("ru", o.ru != "" ? o.ru : b.ru, "en", o.en != "" ? o.en : b.en) : b.ru != "" || b.en != "" ? Rec.Of("ru", b.ru, "en", b.en) : null; }
 }

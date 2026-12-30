@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:installLocation="auto">
+  <uses-permission android:name="android.permission.INTERNET" />
+  <uses-permission android:name="android.permission.VIBRATE" />
+  <uses-feature android:name="android.hardware.camera" android:required="false" />
+  <application android:label="JohaLAB" android:icon="@mipmap/icon" android:allowBackup="false" android:usesCleartextTraffic="false" android:supportsRtl="false">
+    <provider android:name="androidx.core.content.FileProvider" android:authorities="uz.johalab.mobil.fayl" android:exported="false" android:grantUriPermissions="true"><meta-data android:name="android.support.FILE_PROVIDER_PATHS" android:resource="@xml/yollar" /></provider>
+  </application>
+</manifest>

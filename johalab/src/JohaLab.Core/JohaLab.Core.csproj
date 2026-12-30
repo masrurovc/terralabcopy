@@ -7,5 +7,5 @@
     <EmbeddedResource Include="../../assets/fonts/*.ttf" LogicalName="font.%(Filename)%(Extension)" />
     <EmbeddedResource Include="../JohaLab.Client/Assets/mark.txt" LogicalName="mark.txt" />
   </ItemGroup>
-  <ItemGroup><EmbeddedResource Include="litsenziya.pub" LogicalName="litsenziya.pub" /></ItemGroup>
+  <ItemGroup><EmbeddedResource Include="litsenziya.pub" LogicalName="litsenziya.pub" /><EmbeddedResource Include="til.tsv" LogicalName="til.tsv" /></ItemGroup>
 </Project>

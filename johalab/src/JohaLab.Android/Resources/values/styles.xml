@@ -1,0 +1,3 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources><color name="nav">#0A1747</color>
+  <style name="Joha" parent="@style/Theme.AppCompat.DayNight.NoActionBar"><item name="android:windowBackground">@color/nav</item><item name="android:statusBarColor">@color/nav</item><item name="android:navigationBarColor">@color/nav</item></style></resources>

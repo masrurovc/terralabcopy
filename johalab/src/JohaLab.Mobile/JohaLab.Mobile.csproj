@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><AssemblyName>JohaLab.Mobile</AssemblyName><RootNamespace>JohaLab.Mobile</RootNamespace></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia" Version="11.3.24" /><PackageReference Include="Avalonia.Themes.Fluent" Version="11.3.24" /><PackageReference Include="ZXing.Net" Version="0.16.9" />
+    <ProjectReference Include="../JohaLab.Core/JohaLab.Core.csproj" />
+    <AvaloniaResource Include="../../assets/fonts/*.ttf" Link="Assets/Fonts/%(Filename)%(Extension)" /><AvaloniaResource Include="../JohaLab.Client/Assets/*.txt" Link="Assets/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>
