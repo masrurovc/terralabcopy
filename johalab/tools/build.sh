@@ -17,7 +17,7 @@ for d in ('dist/s','dist/c'):
             shutil.copy2(s,t)
 print('farqli umumiy fayllar:',bad)
 PY
-mkdir -p "$OUT/litsenziyalar"; find assets -name "*OFL*.txt" -exec cp {} "$OUT/litsenziyalar/" \;; cp assets/LICENSE-lucide.txt "$OUT/litsenziyalar/"; cp docs/QOLLANMA.txt "$OUT"/ 2>/dev/null || true
+mkdir -p "$OUT/litsenziyalar"; find assets -name "*OFL*.txt" -exec cp {} "$OUT/litsenziyalar/" \;; cp assets/LICENSE-lucide.txt assets/LICENSE-pdfium.txt "$OUT/litsenziyalar/"; cp docs/QOLLANMA.txt "$OUT"/ 2>/dev/null || true
 python3 - <<'PY'
 import os,io
 from PIL import Image,ImageDraw

@@ -27,13 +27,13 @@ Oldingi versiyada (1.1.0) 144 bor, 16 qisman, 15 yo'q edi.
 | COR-003 | Add-on test | bor |  |
 | COR-004 | Pozitsiyani bekor qilish | bor |  |
 | COR-005 | Klinik kontekst | bor |  |
-| COR-006 | Kvitansiya va yo'llanma blanki | bor | Chek (58 va 80 mm), bo'sh va to'ldirilgan yo'llanma, navbat taloni |
+| COR-006 | Kvitansiya va yo'llanma blanki | bor | Ro'yxat cheki registratorda, "To'landi" cheki QR kod bilan kassada (58 va 80 mm), bo'sh va to'ldirilgan yo'llanma, navbat taloni. Ko'rinishi muharrirda sozlanadi |
 | COR-007 | Bemor kartasi | bor |  |
 | COR-008 | Dublikat qidirish | bor |  |
 | COR-009 | Test katalogi | bor |  |
 | COR-010 | Paketlar (Калькуляція) | bor |  |
 | COR-011 | Metodikalar | bor |  |
-| COR-012 | Shtrix-kod yorliqlari | bor |  |
+| COR-012 | Shtrix-kod yorliqlari | bor | GoDEX (EZPL), Zebra (ZPL), Xprinter va TSC (TSPL). Qaysi probirkaga chiqishi tanlanadi |
 | COR-013 | Namuna olish ish joyi | bor |  |
 | COR-014 | Qisman namuna olish | bor |  |
 | COR-015 | Qabul vaqti | bor |  |
@@ -142,7 +142,7 @@ Oldingi versiyada (1.1.0) 144 bor, 16 qisman, 15 yo'q edi.
 | INT-014 | 30+ tayyor integratsiya | bor | 45 ta tayyor sozlama: MIS, FHIR, baza, 1C, CRM, SMS, pochta, to'lov, telefoniya. Haqiqiy tizimga ulanib ko'rilmagan |
 | INT-015 | E-yo'llanma va diagnostik hisobot | bor | FHIR R5 yo'llanma va hisobot, DHP qo'llanmasining ochiq loyihasi (0.16.0) bo'yicha. Ulanish uchun Uzinfocom kaliti kerak |
 | INT-016 | WHONET eksporti | bor |  |
-| INT-017 | Telegram bot | bor | Token kiritilishi kerak |
+| INT-017 | Telegram bot | bor | Token kiritilishi kerak. Bemor to'langan chekdagi QR bilan telefon raqamisiz ulanadi, natija o'zi boradi |
 | INT-018 | SMS va e-mail | bor | SMS shlyuzi va pochta sozlanishi kerak |
 | INT-019 | Mobil ilova | bor | Android ilovasi: bemor, shifokor, hamkor, xodim. iPhone uchun yo'q |
 | INT-020 | Fiskal registrator | bor | E-POS va istalgan HTTP fiskal modul shablon orqali. Maydon nomlari E-POS bilan tasdiqlanmagan |
@@ -221,7 +221,7 @@ Oldingi versiyada (1.1.0) 144 bor, 16 qisman, 15 yo'q edi.
 | ADM-002 | Numeratorlar | bor |  |
 | ADM-003 | Standart qiymatlar, rang belgilari | bor |  |
 | ADM-004 | Bayram va ish kunlari | bor |  |
-| ADM-005 | Skin, shrift, MDI, til | bor | 5 rang to'plami, shrift, zichlik, yonma-yon va alohida oyna, 4 til |
+| ADM-005 | Skin, shrift, MDI, til | bor | 5 rang to'plami, shrift, zichlik, 4 til. Ichki oynalar yig'iladi, suriladi, o'lchami o'zgaradi, yarim ekranga joylashadi, alohida oynaga chiqadi |
 | ADM-006 | Ustunlarni sozlash | bor |  |
 | ADM-007 | Ko'p tilli interfeys va blank | bor | O'zbekcha (lotin, kirill), ruscha, inglizcha: 3800 matn. Ruscha va inglizchani tilshunos ko'rmagan |
 | ADM-008 | Qo'shimcha funksiyalar (SQL) | bor | Parametrli SQL so'rovlar, lavozim huquqi bilan, faqat o'qiydi |
@@ -273,12 +273,21 @@ TerraLab'da bular borligi ochiq manbalardan topilmagan. Bu TerraLab'da yo'q dega
 - FHIR R5 ko'rinishida chiqarish, LOINC maydoni
 - CUSUM grafigi, Passing-Bablok va Bland-Altman solishtirish
 - Blank haqiqiyligini QR kod bilan tekshirish: bazadagi natija o'zgartirilsa kod mos kelmaydi
+- Printer yo'naltirish: har qog'oz turi hammaga, lavozimga, kompyuterga yoki xodimga alohida, boshqa kompyuterdagi printerga ham
+- Qog'ozlar muharriri: blank, chek, talon va yorliq elementi ekranda suriladi va kattalashtiriladi, reklama matni, rasm va QR qo'shiladi
+- Probirka skanerlansa o'zi qabul qilinib, natija maydoni ochiladi
+- Ichki PDF ko'ruvchi: qidirish, kattalashtirish, sahifa tanlab chop etish
+- Server manzili almashsa, mijoz uni sertifikat izi bo'yicha qayta topadi
 
 ## Nima sinalgan
 
 | Nima | Qanday | Natija |
 |---|---|---|
-| Hisob-kitob, qoidalar, ulanishlar | 987 ta avtomatik sinov, 9 to'plam | hammasi o'tdi |
+| Hisob-kitob, qoidalar, ulanishlar | 1105 ta avtomatik sinov, 10 to'plam | hammasi o'tdi |
+| Bemorning yo'li | Registrator yozadi, kassir to'lov oladi, laborant probirkani skanerlaydi: uch alohida hisob bilan, sichqoncha va klaviatura orqali | o'tdi |
+| Lavozimlar | 24 lavozim hisobi bilan kirildi, har birining hamma oynasi ochildi | hech birida ortiqcha oyna yo'q, xatosiz |
+| Serverni topish | Ajratilgan tarmoqlarda: bitta tarmoq, VPN orqali, UDP yopilgan VPN, server manzili almashgan | to'rttasida ham topildi, 0,5–7,7 s |
+| GoDEX, Zebra, TSC yorlig'i | Printerga ketadigan buyruqdagi rasm qayta o'qildi (203 va 300 dpi) | shtrix-kod o'qildi |
 | Tashqi ulanishlar | Haqiqiy PostgreSQL; FHIR, 1C, CRM, Payme, Click, E-IMZO, Asterisk, fiskal modul esa sun'iy server bilan | o'tdi |
 | Zaxira server va serversiz qabul | Ikki alohida server jarayoni, biri o'chirildi, ikkinchisi asosiy qilindi | ma'lumot yo'qolmadi |
 | Yangilanish | 1.0.0 bazasi (665 buyurtma) avtomatik sinovda, 1.1.0 o'rnatilgan nusxa Wine'da | ma'lumot saqlandi, oldin nusxa olindi |
@@ -292,7 +301,7 @@ TerraLab'da bular borligi ochiq manbalardan topilmagan. Bu TerraLab'da yo'q dega
 ## Nima sinalmagan
 
 - Haqiqiy Windows 10/11 yoki Windows Server. Wine ikki joyda Windows'dan farq qildi (parol hisoblash va sertifikat yaratish), ular sinov uchun aylanib o'tildi.
-- Haqiqiy analizator, chek printeri, yorliq printeri, skaner, telefon kamerasi.
+- Haqiqiy analizator, chek printeri, GoDEX yoki boshqa yorliq printeri, pistolet, telefon kamerasi. Yorliq buyruqlari GoDEX'ning EZPL qo'llanmasi bo'yicha yozilgan, printerning o'zida chiqarib ko'rilmagan.
 - Haqiqiy Payme, Click, fiskal modul, E-IMZO kaliti, DHP, 1C, Asterisk, Telegram, SMS va pochta. Hammasida kalit yoki shartnoma kerak.
 - Oracle, Firebird, MS SQL va Access bilan almashuv: kod umumiy ODBC yo'lidan yuradi, bu bazalarning o'zida ishlatib ko'rilmagan.
 - Bir vaqtda ko'p kompyuterdan uzoq ishlash (server ichida 16 parallel yozuv sinalgan).

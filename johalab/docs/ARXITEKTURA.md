@@ -31,6 +31,10 @@
 - **Sertifikat.** Server birinchi ishga tushganda o'zi yaratadi, ishchi o'rin izini eslab qoladi, almashsa ogohlantiradi.
 - **Nofaol narsa ish oynasida ko'rinmaydi.** Nofaol analiz, tur, xona va xodim faqat ma'lumotnomada turadi. Ishlatilgan yozuv o'chirilmaydi, nofaol qilinadi.
 - **Buyurtma holati hisoblanadi.** Holat tahlillar holatidan chiqariladi; muolaja va operatsiyada blank yo'q, bajarilishi bilan yopiladi.
+- **Lavozim ikki qismdan iborat.** Huquq (nima qila oladi) serverda tekshiriladi, oynalar ro'yxati (menyuda nima ko'rinadi) alohida saqlanadi. Registrator pul ololmaydi, kassir natija ko'rmaydi: bu standart, administrator o'zgartira oladi.
+- **Kompyuter serverda ro'yxatda turadi.** Har kirishda o'zini va printerlarini aytadi. Qog'oz qayerdan chiqishi `print_rules` jadvalidagi qoidadan: xodimning shu kompyuteri, xodim, kompyuter, lavozim, hammaga. Boshqa kompyuterdagi printerga topshiriq server orqali boradi.
+- **Qog'oz bitta joyda chiziladi.** Ekran, PDF va printer bitta `Doc` dan oladi, shuning uchun muharrirda ko'ringani chiqqanining o'zi. Chek va yorliq printerning o'z nuqtasida, qora-oq chiziladi.
+- **Chekdagi QR imzolangan.** Buyurtma raqami server kaliti bilan imzolanadi, raqamni bilgan odam boshqaning natijasini ocholmaydi.
 - **Yangilanish.** `Upgrade.cs` bazani bir marta ko'taradi, oldin to'liq nusxa olinadi. Qo'lda o'zgartirilgan nom va narxlarga tegilmaydi.
 - **Zaxira server o'zgarishlar oqimidan yashaydi.** Har jadvalda trigger o'zgargan qatorni `repl_log` ga yozadi, zaxira 1–2 soniyada tortib oladi. Yozuv faqat bitta serverda bo'ladi: ikki tomonlama yozish natijalarda ziddiyat keltirgani uchun ataylab qilinmagan.
 - **Foydalanuvchi SQL si qutida ishlaydi.** Alohida faqat-o'qish ulanishi, SQLite ruxsat tekshiruvchisi parol va kalit ustunlarini yopadi, vaqt chegarasi bor.

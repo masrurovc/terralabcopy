@@ -41,4 +41,4 @@ cd tests/JohaLab.Tests && dotnet run -c Release -- all
 
 ## Uchinchi tomon
 
-Avalonia (MIT), .NET (MIT), SkiaSharp (MIT), QRCoder (MIT), ZXing.Net (Apache 2.0), Npgsql (PostgreSQL License), MySqlConnector (MIT), SQLite (ochiq mulk), Golos Text va Unbounded (OFL), Lucide ikonlari (ISC). TerraLab kodi, dizayni yoki belgisi ishlatilmagan.
+Avalonia (MIT), .NET (MIT), SkiaSharp (MIT), QRCoder (MIT), ZXing.Net (Apache 2.0), PDFium (BSD va Apache 2.0), Npgsql (PostgreSQL License), MySqlConnector (MIT), SQLite (ochiq mulk), Golos Text va Unbounded (OFL), Lucide ikonlari (ISC). TerraLab kodi, dizayni yoki belgisi ishlatilmagan.

@@ -21,23 +21,25 @@
 | sys | Zaxira server, serversiz buyurtma, laboratoriyalararo almashuv (alohida jarayonlar) | `… sys PAPKA` |
 | rep | Kub, SQL himoyasi, shakllar | `… rep PAPKA` |
 | cab | Hamkor, shifokor va bemor kabineti, litsenziya, yordam markazi | `… cab PAPKA` |
+| rol | Lavozimlar chegarasi, kompyuter va printer qoidalari, chekdagi QR, skaner, yorliq buyruqlari, qog'ozlar ko'rinishi | `… rol PAPKA` |
 
 ## Sinov natijalari
 
-Sana: 30.12.2026. Nusxa: 1.2.0. Hamma to'plam xatosiz o'tdi.
+Sana: 31.12.2026. Nusxa: 1.2.0. Hamma to'plam xatosiz o'tdi.
 
 | To'plam | O'tdi | Xato |
 |---|--:|--:|
-| core | 111 | 0 |
+| core | 123 | 0 |
 | wire | 34 | 0 |
-| flow | 253 | 0 |
+| flow | 259 | 0 |
 | clinic | 159 | 0 |
 | ext | 72 | 0 |
 | pay | 30 | 0 |
 | sys | 30 | 0 |
 | rep | 205 | 0 |
 | cab | 93 | 0 |
-| **Jami** | **987** | **0** |
+| rol | 100 | 0 |
+| **Jami** | **1105** | **0** |
 
 Tezlik (220 000 buyurtma, 5,9 mln natija, Linux, 4 yadro, o'rta qiymat):
 
