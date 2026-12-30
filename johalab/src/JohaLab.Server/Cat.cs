@@ -27,8 +27,8 @@ public static class Seeder
 {
     public static void Run(Server s) => s.Db.Write(x =>
     {
-        if (x.L("SELECT COUNT(*) FROM roles") > 0) { foreach (var (c, n, p) in Perm.Roles) if (x.L("SELECT COUNT(*) FROM roles WHERE code=?", c) == 0) x.Ins("roles", Rec.Of("code", c, "name", n, "perms", p.ToList(), "sys", 1)); return 0; }
-        foreach (var (c, n, p) in Perm.Roles) x.Ins("roles", Rec.Of("code", c, "name", n, "perms", J.Str(p.ToList()), "sys", 1));
+        if (x.L("SELECT COUNT(*) FROM roles") > 0) { foreach (var (c, n, p, w) in Perm.Roles) if (x.L("SELECT COUNT(*) FROM roles WHERE code=?", c) == 0) x.Ins("roles", Rec.Of("code", c, "name", n, "perms", p.ToList(), "wins", w, "sys", 1)); return 0; }
+        foreach (var (c, n, p, w) in Perm.Roles) x.Ins("roles", Rec.Of("code", c, "name", n, "perms", J.Str(p.ToList()), "wins", w, "sys", 1));
         var (salt, hash) = Server.HashPass("admin"); x.Ins("users", Rec.Of("login", "admin", "name", "Administrator", "role_id", 1, "all_branches", 1, "salt", salt, "hash", hash, "must", 1, "active", 1, "branch_id", 1, "pass_at", Dt.Now));
         x.Ins("branches", Rec.Of("name", "Markaziy laboratoriya", "kind", 0, "active", 1, "prefix", "", "price_list_id", 1)); x.Ins("price_lists", Rec.Of("name", "Asosiy narx", "coef", 100, "active", 1, "currency", "UZS"));
         using var st = new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("seed.json")!, Encoding.UTF8); var d = Rec.Parse(st.ReadToEnd()); int i = 0; var dep = new Dictionary<string, long>(); var con = new Dictionary<string, long>(); var grp = new Dictionary<string, long>();

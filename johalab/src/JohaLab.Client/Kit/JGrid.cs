@@ -60,6 +60,8 @@ public sealed class JGrid : Grid
         tb.LostFocus += (_, _) => U.Later(() => { if (ed == tb && !tb.IsFocused && !(lb?.IsKeyboardFocusWithin ?? false) && !(lb?.IsPointerOver ?? false)) EndEdit(true); }); void Fo() { if (ed != tb) return; if (!tb.IsFocused) { tb.Focus(); if (ch == null) tb.SelectAll(); else tb.CaretIndex = (tb.Text ?? "").Length; } } Fo(); U.Later(Fo);
     }
     void Move(int d) { int i = sel; var c = editCol >= 0 ? Cols[editCol] : null; while (true) { i = Next(i + d, d); if (i < 0 || i == sel) { face.Focus(); return; } if (c == null || view[i] is Rec q && (c.CanEdit == null || c.CanEdit(q))) break; if (d > 0 && i >= view.Count - 1 || d < 0 && i <= 0) { face.Focus(); return; } } SetSel(i); if (c != null && Current is { } r) BeginEdit(r, c); }
+    /// <summary>Pistolet kodi yozuvga tushib qolganda: bo'sh qolsa eski qiymat tiklanadi, aks holda qolgani saqlanadi.</summary>
+    public void Take(string rest) { if (ed == null) return; if (rest == "") EndEdit(false); else { if (ed is TextBox t) t.Text = rest; EndEdit(true); } }
     void Side(int d) { if (Current is not { } r) return; int k = editCol; while (true) { k += d; if (k < 0 || k >= Cols.Count) { Move(d); return; } if (Cols[k].Edit && !Cols[k].Hidden && (Cols[k].CanEdit?.Invoke(r) ?? true)) { BeginEdit(r, Cols[k]); return; } } }
     public void EndEdit(bool save) { if (ed is not TextBox tb || edAt is not { } at) return; ed = null; edAt = null; over.Children.Clear(); var t = (tb.Text ?? "").Trim(); if (save && t != at.c.Show(at.r)) { if (Edited == null || Edited(at.r, at.c, t)) { if (Edited == null) at.r[at.c.Key] = t; } } face.InvalidateVisual(); }
     public bool Editing => ed != null;

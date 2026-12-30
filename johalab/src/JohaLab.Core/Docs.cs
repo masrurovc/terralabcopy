@@ -71,8 +71,10 @@ public static partial class Docs
         foreach (var (n, p) in Mark.Value) { using var q = new SKPaint { IsAntialias = true, Color = n is "liquid" ? Blue : n is "orbit" ? new SKColor(0x10, 0xA8, 0xF5) : onLight ? Navy : SKColors.White }; c.DrawPath(p, q); }
         c.Restore();
     }
+    /// <summary>Rasm chetidagi bo'sh (oq yoki shaffof) hoshiyani kesadi: yuklangan logotip qog'ozda kichrayib qolmaydi.</summary>
+    static SKBitmap Trim(SKBitmap d) { int x0 = d.Width, y0 = d.Height, x1 = -1, y1 = -1; var px = d.Pixels; for (int y = 0; y < d.Height; y++) for (int x = 0; x < d.Width; x++) { var p = px[y * d.Width + x]; if (p.Alpha < 24 || p.Red > 244 && p.Green > 244 && p.Blue > 244) continue; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } if (x1 <= x0 || y1 <= y0) return d; var r = new SKBitmap(x1 - x0 + 1, y1 - y0 + 1); using var c = new SKCanvas(r); c.Clear(SKColors.Transparent); c.DrawBitmap(d, -x0, -y0); return r; }
     static void Img(SKCanvas c, string b64, double x, double y, double w, double h, bool right = false, bool center = false)
-    { try { using var d = SKBitmap.Decode(System.Convert.FromBase64String(b64)); if (d == null) return; double k = Math.Min(w / d.Width, h / d.Height), iw = d.Width * k, ih = d.Height * k; using var p = new SKPaint { FilterQuality = SKFilterQuality.High, IsAntialias = true }; c.DrawBitmap(d, SKRect.Create((float)(right ? x + w - iw : center ? x + (w - iw) / 2 : x), (float)(y + (h - ih) / 2), (float)iw, (float)ih), p); } catch { } }
+    { try { using var d0 = SKBitmap.Decode(System.Convert.FromBase64String(b64)); if (d0 == null) return; using var d = Trim(d0); double k = Math.Min(w / d.Width, h / d.Height), iw = d.Width * k, ih = d.Height * k; using var p = new SKPaint { FilterQuality = SKFilterQuality.High, IsAntialias = true }; c.DrawBitmap(d, SKRect.Create((float)(right ? x + w - iw : center ? x + (w - iw) / 2 : x), (float)(y + (h - ih) / 2), (float)iw, (float)ih), p); } catch { } }
     public static void Qr(SKCanvas c, string text, double x, double y, double s)
     {
         using var g = new QRCoder.QRCodeGenerator(); using var d = g.CreateQrCode(text, QRCoder.QRCodeGenerator.ECCLevel.M); var m = d.ModuleMatrix; int n = m.Count; double k = s / n; using var p = new SKPaint { Color = SKColors.Black };
@@ -93,8 +95,10 @@ public static partial class Docs
         int sum = v[0]; for (int k = 1; k < v.Count; k++) sum += v[k] * k; v.Add(sum % 103); v.Add(106);
         var b = new List<bool>(); foreach (var x in v) { bool on = true; foreach (var ch in C128[x]) { for (int k = 0; k < ch - '0'; k++) b.Add(on); on = !on; } } return b;
     }
+    /// <summary>Termoprinter nuqtalari zichligi: chiziq eni butun nuqtaga tushsa, skaner birinchi urinishda o'qiydi. Ikki yonida bo'sh joy qoladi.</summary>
+    [ThreadStatic] public static double Grid;
     public static void Bar(SKCanvas c, string s, double x, double y, double w, double h, bool snap = false)
-    { if (s == "") return; var b = Code128(s); double k = w / b.Count; if (snap) { k = Math.Max(1, Math.Floor(k * 203 / 72)) * 72 / 203; x += (w - k * b.Count) / 2; } using var p = new SKPaint { Color = SKColors.Black, IsAntialias = false }; for (int i = 0; i < b.Count;) { if (!b[i]) { i++; continue; } int j = i; while (j < b.Count && b[j]) j++; c.DrawRect((float)(x + i * k), (float)y, (float)((j - i) * k), (float)h, p); i = j; } }
+    { if (s == "") return; var b = Code128(s); double k = w / b.Count; if (snap) { double g = Grid > 0 ? Grid : 203; k = Math.Max(1, Math.Floor(w * g / 72 / (b.Count + 16))) * 72 / g; x = Math.Round((x + (w - k * b.Count) / 2) * g / 72) * 72 / g; y = Math.Round(y * g / 72) * 72 / g; } using var p = new SKPaint { Color = SKColors.Black, IsAntialias = false }; for (int i = 0; i < b.Count;) { if (!b[i]) { i++; continue; } int j = i; while (j < b.Count && b[j]) j++; c.DrawRect((float)(x + i * k), (float)y, (float)((j - i) * k), (float)h, p); i = j; } }
 
     // ---- natija blanki ----
     static readonly Dictionary<string, (string uz, string ru, string en)> W = new()
@@ -256,11 +260,11 @@ public static partial class Docs
     // ---- yorliq ----
     public static string DefaultLabel() => """{"w":50,"h":30,"items":[{"t":"text","f":"{patient}","x":2,"y":1.6,"s":8.5,"b":true,"w":46},{"t":"text","f":"{dob}  {sex}  {age}","x":2,"y":5.6,"s":6.5,"w":30},{"t":"text","f":"{cito}","x":34,"y":5.2,"s":8,"b":true,"w":14,"a":"r"},{"t":"bar","f":"{barcode}","x":2,"y":9.4,"w":46,"h":10.5},{"t":"text","f":"{barcode}","x":2,"y":20.2,"s":7.5,"b":true,"w":30},{"t":"text","f":"{tube}","x":32,"y":20.2,"s":7.5,"b":true,"w":16,"a":"r"},{"t":"text","f":"{tests}","x":2,"y":24,"s":5.6,"w":46},{"t":"text","f":"{no}  {date}","x":2,"y":26.8,"s":5.6,"w":46}]}""";
     static string Fill(string f, Rec d) => System.Text.RegularExpressions.Regex.Replace(f, @"\{(\w+)\}", m => d.S(m.Groups[1].Value)).Trim();
-    public static Doc Label(Rec lay, IEnumerable<Rec> data)
+    public static Doc Label(Rec lay, IEnumerable<Rec> data, double dpi = 203)
     {
-        var doc = new Doc(lay.D("w", 50), lay.D("h", 30));
+        var was = Grid; Grid = dpi; var doc = new Doc(lay.D("w", 50), lay.D("h", 30));
         foreach (var d in data) for (int n = 0; n < Math.Max(1, d.I("copies", 1)); n++) { doc.Begin(); LabelTo(doc.C, lay, d); }
-        doc.End(); return doc;
+        doc.End(); Grid = was; return doc;
     }
     public static void LabelTo(SKCanvas c, Rec lay, Rec d)
     {
@@ -277,16 +281,18 @@ public static partial class Docs
             }
         }
     }
-    /// <summary>Yorliq printeri tili: rasm ZPL yoki TSPL buyrug'iga aylantiriladi (203 dpi).</summary>
-    public static byte[] Raw(Doc doc, string lang, int dpi = 203)
+    /// <summary>Yorliq printeriga to'g'ridan-to'g'ri yuboriladigan buyruq: GoDEX (EZPL), Zebra (ZPL), Xprinter va TSC (TSPL).
+    /// Yorliq butun rasm bo'lib ketadi, shuning uchun printerda shrift bo'lmasa ham kirill va o'zbekcha harflar to'g'ri chiqadi.</summary>
+    public static byte[] Raw(Doc doc, string lang, int dpi = 203, double gap = 2, int dark = 0, int copies = 1)
     {
         var o = new MemoryStream(); void S(string s) => o.Write(Encoding.ASCII.GetBytes(s)); doc.End();
         for (int p = 0; p < doc.Pages.Count; p++)
         {
-            using var b = doc.Bitmap(p, dpi); int bw = (b.Width + 7) / 8; var bits = new byte[bw * b.Height]; var px = b.Pixels;
+            static string Mm(double pt) => Math.Round(pt / Doc.Mm).ToString("0"); using var b = doc.Bitmap(p, dpi); int bw = (b.Width + 7) / 8; var bits = new byte[bw * b.Height]; var px = b.Pixels;
             for (int y = 0; y < b.Height; y++) for (int x = 0; x < b.Width; x++) { var c = px[y * b.Width + x]; if (c.Red * 3 + c.Green * 6 + c.Blue < 1500) bits[y * bw + x / 8] |= (byte)(0x80 >> (x % 8)); }
-            if (lang == "tspl") { S($"SIZE {doc.W / Doc.Mm:0} mm,{doc.H / Doc.Mm:0} mm\r\nGAP 2 mm,0\r\nCLS\r\nBITMAP 0,0,{bw},{b.Height},0,"); o.Write(bits.Select(x => (byte)~x).ToArray()); S("\r\nPRINT 1\r\n"); }
-            else S($"^XA^PW{b.Width}^LL{b.Height}^FO0,0^GFA,{bits.Length},{bits.Length},{bw},{System.Convert.ToHexString(bits)}^FS^XZ\r\n");
+            string w0 = Mm(doc.W), h0 = Mm(doc.H), g0 = gap.ToString("0.#", System.Globalization.CultureInfo.InvariantCulture); if (lang == "ezpl") { S($"^Q{h0},{g0}\r\n^W{w0}\r\n^H{(dark > 0 ? Math.Clamp(dark, 1, 19) : 10)}\r\n^S3\r\n^C1\r\n^P{copies}\r\n^R0\r\n^L\r\nQ0,0,{bw},{b.Height}\r\n"); o.Write(bits); S("\r\nE\r\n"); }
+            else if (lang == "tspl") { S($"SIZE {w0} mm,{h0} mm\r\nGAP {g0} mm,0\r\n{(dark > 0 ? $"DENSITY {Math.Clamp(dark, 1, 15)}\r\n" : "")}CLS\r\nBITMAP 0,0,{bw},{b.Height},0,"); o.Write(bits.Select(x => (byte)~x).ToArray()); S($"\r\nPRINT {copies}\r\n"); }
+            else S($"^XA^PW{b.Width}^LL{b.Height}{(dark > 0 ? $"^MD{Math.Clamp(dark, 1, 30)}" : "")}^PQ{copies}^FO0,0^GFA,{bits.Length},{bits.Length},{bw},{System.Convert.ToHexString(bits)}^FS^XZ\r\n");
         }
         return o.ToArray();
     }

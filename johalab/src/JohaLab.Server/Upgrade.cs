@@ -13,13 +13,27 @@ public static class Upgrade
     };
     public static string PassOf(string login) => char.ToUpperInvariant(login[0]) + login[1..] + "2026";
 
-    public static void Run(Server s, bool accounts)
+    public static void Run(Server s, bool accounts) { Two(s, accounts); Three(s); }
+    /// <summary>1.2.0: rollar qat'iy ajratildi. O'zgartirilmagan lavozim yangi standartga o'tadi, qo'lda sozlangani saqlanadi. Registrator to'lov ololmaydi: bu qoida hammaga.</summary>
+    static void Three(Server s)
+    {
+        if (s.Db.Read(x => Val.L(x.Set("schema_ver", "1"))) >= 3) return; s.Db.Write(x =>
+        {
+            foreach (var (code, _, perms, wins) in Perm.Roles)
+            {
+                var r = x.One("SELECT * FROM roles WHERE code=?", code); if (r == null || code == "admin") continue; var have = (J.Any(r.S("perms", "[]")) as List<object?>)!.Select(Val.S).ToHashSet(); if (Perm.Old.TryGetValue(code, out var o) && have.SetEquals(o)) have = perms.ToHashSet();
+                if (code == "reg") foreach (var k in new[] { "fin.pay", "fin.shift", "fin.refund", "ord.discount" }) have.Remove(k); x.X("UPDATE roles SET perms=?,wins=? WHERE id=?", J.Str(have.ToList()), wins, r.L("id"));
+            }
+            if (x.Set("bot_key") == "") x.SetPut("bot_key", Server.NewToken()); x.SetPut("schema_ver", "3"); x.Audit(0, "system", 0, "upgrade", "3"); return 0;
+        });
+    }
+    static void Two(Server s, bool accounts)
     {
         int v = (int)s.Db.Read(x => Val.L(x.Set("schema_ver", "1"))); if (v >= 2) return; var hs = new ConcurrentDictionary<string, (string, string)>(); if (accounts) Parallel.ForEach(Accounts, a => hs[a.login] = Server.HashPass(PassOf(a.login)));
         s.Db.Write(x =>
         {
             // yangi huquqlar tizim lavozimlariga qo'shiladi, qo'lda olib qo'yilganlari qaytarilmaydi
-            foreach (var (code, _, perms) in Perm.Roles) { var r = x.One("SELECT * FROM roles WHERE code=?", code); if (r == null || code == "admin") continue; var have = (J.Any(r.S("perms", "[]")) as List<object?>)!.Select(Val.S).ToHashSet(); foreach (var p in perms) if (p.StartsWith("cl.") || p is "res.archive" or "rep.control" or "rep.market" or "rep.share" || code == "reg" && p == "res.view") have.Add(p); x.X("UPDATE roles SET perms=? WHERE id=?", J.Str(have.ToList()), r.L("id")); }
+            foreach (var (code, perms) in Perm.Old) { var r = x.One("SELECT * FROM roles WHERE code=?", code); if (r == null || r.S("wins") != "") continue; var have = (J.Any(r.S("perms", "[]")) as List<object?>)!.Select(Val.S).ToHashSet(); foreach (var p in perms) if (p.StartsWith("cl.") || p is "res.archive" or "rep.control" or "rep.market" or "rep.share" || code == "reg" && p == "res.view") have.Add(p); x.X("UPDATE roles SET perms=? WHERE id=?", J.Str(have.ToList()), r.L("id")); }
             if (accounts) foreach (var (role, login, name) in Accounts) { if (x.L("SELECT COUNT(*) FROM users WHERE login=?", login) > 0) continue; long rid = x.L("SELECT id FROM roles WHERE code=?", role); if (rid == 0 || x.L("SELECT COUNT(*) FROM users WHERE role_id=? AND active=1", rid) > 0) continue; var (salt, hash) = hs[login]; x.Ins("users", Rec.Of("login", login, "name", name, "pos", name, "role_id", rid, "branch_id", 1, "salt", salt, "hash", hash, "must", 2, "active", 1, "pass_at", Dt.Now)); }
             // yangi natija blanki; eski asosiy blank tahrirlanmagan bo'lsa, o'rniga shu qo'yiladi
             if (x.L("SELECT COUNT(*) FROM blanks WHERE name='Klassik blank (A4)'") == 0) { bool was = x.L("SELECT COUNT(*) FROM blanks WHERE kind=0 AND is_def=1 AND layout=?", Docs.DefaultLayout()) > 0; var id = x.Ins("blanks", Rec.Of("name", "Klassik blank (A4)", "kind", 0, "layout", Docs.ClassicLayout(), "is_def", 0, "active", 1, "ver", 1)); if (was) { x.X("UPDATE blanks SET is_def=0 WHERE kind=0"); x.X("UPDATE blanks SET is_def=1 WHERE id=?", id); x.X("UPDATE blanks SET name='Sodda blank (A4)' WHERE name='Asosiy blank (A4)'"); } }

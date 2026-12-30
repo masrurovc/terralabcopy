@@ -12,6 +12,7 @@ using Microsoft.AspNetCore.Server.Kestrel.Core;
 Console.OutputEncoding = Encoding.UTF8;
 var cl = args.Where(a => a.StartsWith("--")).Select(a => a[2..].Split('=', 2)).ToDictionary(p => p[0], p => p.Length > 1 ? p[1] : "1");
 var root = cl.GetValueOrDefault("data") ?? Environment.GetEnvironmentVariable("JOHALAB_DATA") ?? (OperatingSystem.IsWindows() ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "JohaLAB") : Path.Combine(AppContext.BaseDirectory, "data"));
+if (cl.ContainsKey("manzil")) { Console.Write(string.Join("\r\n", Nics.Cards().Where(c => !c.ip.StartsWith("169.254.")).Take(4).Select(c => $"{c.ip}  ({c.kind})"))); return; } // o'rnatgich oxirgi oynada ko'rsatadi
 Directory.CreateDirectory(root); var logDir = Directory.CreateDirectory(Path.Combine(root, "jurnal")).FullName; var logLock = new object();
 void Log(string s) { var l = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "  " + s; lock (logLock) { try { File.AppendAllText(Path.Combine(logDir, "server_" + DateTime.Now.ToString("yyyy-MM") + ".log"), l + "\n"); } catch { } if (Environment.UserInteractive || cl.ContainsKey("console")) Console.WriteLine(l); } }
 AppDomain.CurrentDomain.UnhandledException += (_, e) => Log("KUTILMAGAN XATO: " + e.ExceptionObject);
@@ -58,7 +59,9 @@ app.MapPost("/rpc", async (HttpContext h) =>
 });
 Integration.Map(app, srv); Replica.Map(app, srv);
 if (rcf != null) srv.Replica.StartStandby(port); else srv.Start();
-var udp = Task.Run(async () => { try { using var u = new UdpClient(new IPEndPoint(IPAddress.Any, port + 1)); while (true) { var r = await u.ReceiveAsync(); if (Encoding.ASCII.GetString(r.Buffer) == "JOHALAB?") await u.SendAsync(Encoding.UTF8.GetBytes(Rec.Of("name", Environment.MachineName, "port", port, "fp", srv.Fingerprint, "lab", srv.Cached("clinic_name", "JohaLAB")).Json()), r.RemoteEndPoint); } } catch (Exception e) { Log("Tarmoqda topish xizmati ishlamadi: " + e.Message); } });
+NetInfo.Port = port; _ = NetInfo.Answer(srv, port, Log);
+// Ishchi o'rin serverni manzil bo'yicha tanishi uchun: faqat nomi va izi, sahifa emas
+app.MapGet("/joha", () => Results.Text(NetInfo.Hello(srv).Json(), "application/json"));
 Log($"JohaLAB server {typeof(Server).Assembly.GetName().Version?.ToString(3)} ishga tushdi: port {port}, ma'lumot {root}, ulanish izi {srv.Fingerprint[..16]}");
 app.Lifetime.ApplicationStopping.Register(() => { Log("Server to'xtayapti"); srv.Stop(); });
 try { app.Run(); } catch (IOException e) { Log("Port " + port + " band: " + e.Message); Environment.Exit(2); }

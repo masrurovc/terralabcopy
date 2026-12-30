@@ -51,8 +51,7 @@ VIAddVersionKey "ProductVersion" "${VER}"
 !define MUI_HEADERIMAGE_BITMAP rasm\tepa.bmp
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "JohaLAB ${VER}"
-!define MUI_WELCOMEPAGE_TEXT "Laboratoriya boshqaruv tizimi shu kompyuterga o'rnatiladi.$\r$\n$\r$\nAvval bitta kompyuterni server qilib tanlang va unga «Server» qismini o'rnating. Keyin shu o'rnatgichni har bir xodim kompyuterida ishga tushirib, faqat «Ishchi o'rin»ni qoldiring.$\r$\n$\r$\nEski versiya o'rnatilgan bo'lsa, u yangilanadi. Baza saqlanib qoladi."
-!define MUI_COMPONENTSPAGE_SMALLDESC
+!define MUI_WELCOMEPAGE_TEXT "Laboratoriya boshqaruv tizimi shu kompyuterga o'rnatiladi.$\r$\n$\r$\nBitta o'rnatgich hamma kompyuterga yetadi. Avval server kompyuteriga o'rnating, keyin xodimlar kompyuterlariga. Keyingi oynada shu kompyuter qaysi biri ekanini tanlaysiz.$\r$\n$\r$\nEski versiya o'rnatilgan bo'lsa, u yangilanadi. Baza saqlanib qoladi."
 !define MUI_FINISHPAGE_TITLE "JohaLAB o'rnatildi"
 !define MUI_FINISHPAGE_TEXT "$XULOSA"
 !define MUI_FINISHPAGE_RUN
@@ -69,12 +68,19 @@ Var H2
 Var H3
 Var WASSRV
 Var WASAGT
+Var TUR
+Var R1W
+Var R2W
+Var CHW
+Var FNT
+Var MANZIL
 
 !insertmacro MUI_PAGE_WELCOME
-!insertmacro MUI_PAGE_COMPONENTS
+Page custom TurBet TurChiq
 Page custom UlanishBet UlanishChiq
 !insertmacro MUI_PAGE_DIRECTORY
 !insertmacro MUI_PAGE_INSTFILES
+!define MUI_PAGE_CUSTOMFUNCTION_PRE YakunMatni
 !define MUI_PAGE_CUSTOMFUNCTION_SHOW FinishShow
 !insertmacro MUI_PAGE_FINISH
 !insertmacro MUI_UNPAGE_CONFIRM
@@ -170,9 +176,12 @@ Section "Server" S1
   DetailPrint "Server ishga tushirilmoqda"
   nsExec::ExecToLog 'sc start "${SVC}"'
   Pop $0
+  nsExec::ExecToStack '"$INSTDIR\JohaLAB.Server.exe" --manzil'
+  Pop $0
+  Pop $MANZIL
 SectionEnd
 
-Section "Ishchi o'rin" S2
+Section "Ishlash kompyuteri" S2
   SetShellVarContext all
   CreateDirectory "$SMPROGRAMS\JohaLAB"
   CreateShortcut "$SMPROGRAMS\JohaLAB\JohaLAB.lnk" "$INSTDIR\JohaLAB.exe"
@@ -223,12 +232,6 @@ Section "-Yakun" S4
   ${EndIf}
 SectionEnd
 
-!insertmacro MUI_FUNCTION_DESCRIPTION_BEGIN
-  !insertmacro MUI_DESCRIPTION_TEXT ${S1} "Ma'lumotlar bazasi. Laboratoriyada bitta kompyuterga o'rnatiladi, Windows bilan birga o'zi ishga tushadi va doim yoqiq turishi kerak."
-  !insertmacro MUI_DESCRIPTION_TEXT ${S2} "Xodim ishlaydigan dastur. Registrator, laborant, shifokor, kassir va boshqalarning kompyuteriga."
-  !insertmacro MUI_DESCRIPTION_TEXT ${S3} "Faqat analizator COM-port bilan serverdan boshqa kompyuterga ulangan bo'lsa kerak."
-!insertmacro MUI_FUNCTION_DESCRIPTION_END
-
 Function .onInit
   ${IfNot} ${RunningX64}
     MessageBox MB_ICONSTOP "JohaLAB uchun 64 bitli Windows kerak." /SD IDOK
@@ -248,7 +251,6 @@ Function .onInit
   StrCpy $SRVADDR ""
   StrCpy $ANAME "PUNKT1"
   StrCpy $AKEY ""
-  Call XulosaMatni
   ; yangilashda avvalgi tarkib saqlanadi
   ReadRegStr $0 HKLM "System\CurrentControlSet\Services\${SVC}" "ImagePath"
   ReadRegStr $1 HKLM "${UK}" "DisplayVersion"
@@ -259,6 +261,16 @@ Function .onInit
   ReadRegStr $0 HKLM "System\CurrentControlSet\Services\${ASVC}" "ImagePath"
   ${If} $0 != ""
     !insertmacro SelectSection ${S3}
+  ${EndIf}
+  ; oldin o'rnatilgan bo'lsa, turi eslab qolinadi; birinchi marta foydalanuvchi tanlaydi
+  StrCpy $TUR ""
+  ReadRegStr $1 HKLM "${UK}" "DisplayVersion"
+  ${If} $1 != ""
+    StrCpy $TUR "ish"
+    ReadRegStr $0 HKLM "System\CurrentControlSet\Services\${SVC}" "ImagePath"
+    ${If} $0 != ""
+      StrCpy $TUR "server"
+    ${EndIf}
   ${EndIf}
   ; jim o'rnatish: JohaLAB-Setup.exe /S /TUR=mijoz /SERVER=192.168.1.10
   ${GetParameters} $R0
@@ -287,36 +299,112 @@ Function .onInit
   ClearErrors
 FunctionEnd
 
+; ---- bu kompyuter nima uchun: server yoki ishlash kompyuteri ----
+Function TurBet
+  !insertmacro MUI_HEADER_TEXT "Bu qaysi kompyuter?" "Laboratoriyada bitta server bo'ladi, qolganlari ishlash kompyuterlari."
+  nsDialogs::Create 1018
+  Pop $0
+  CreateFont $FNT "Segoe UI" 11 700
+  ${NSD_CreateFirstRadioButton} 0 2u 100% 14u "Server kompyuteri"
+  Pop $R1W
+  SendMessage $R1W ${WM_SETFONT} $FNT 1
+  ${NSD_CreateLabel} 14u 18u 95% 28u "Baza shu yerda turadi. Faqat bitta kompyuterga o'rnatiladi, u ish vaqtida doim yoqiq turishi kerak. Shu kompyuterning o'zida ishlash ham mumkin."
+  Pop $0
+  ${NSD_CreateAdditionalRadioButton} 0 54u 100% 14u "Ishlash kompyuteri"
+  Pop $R2W
+  SendMessage $R2W ${WM_SETFONT} $FNT 1
+  ${NSD_CreateLabel} 14u 70u 95% 28u "Registrator, kassir, laborant, shifokor va boshqa xodimlarning kompyuteri. Dastur ochilganda serverni tarmoqdan o'zi topadi."
+  Pop $0
+  ${NSD_CreateCheckBox} 14u 104u 95% 12u "Shu kompyuterga COM-port orqali analizator ulangan"
+  Pop $CHW
+  ${If} ${SectionIsSelected} ${S3}
+    ${NSD_Check} $CHW
+  ${EndIf}
+  ${NSD_OnClick} $R1W TurBosildi
+  ${NSD_OnClick} $R2W TurBosildi
+  GetDlgItem $0 $HWNDPARENT 1
+  ${If} $TUR == "server"
+    ${NSD_Check} $R1W
+    ShowWindow $CHW ${SW_HIDE}
+  ${ElseIf} $TUR == "ish"
+    ${NSD_Check} $R2W
+  ${Else}
+    ShowWindow $CHW ${SW_HIDE}
+    EnableWindow $0 0
+  ${EndIf}
+  nsDialogs::Show
+FunctionEnd
+
+Function TurBosildi
+  Pop $0
+  GetDlgItem $1 $HWNDPARENT 1
+  EnableWindow $1 1
+  ${If} $0 == $R2W
+    ShowWindow $CHW ${SW_SHOW}
+  ${Else}
+    ShowWindow $CHW ${SW_HIDE}
+  ${EndIf}
+FunctionEnd
+
+Function TurChiq
+  ${NSD_GetState} $R1W $0
+  ${NSD_GetState} $R2W $1
+  ${If} $0 != ${BST_CHECKED}
+  ${AndIf} $1 != ${BST_CHECKED}
+    Abort
+  ${EndIf}
+  !insertmacro SelectSection ${S2}
+  ${If} $0 == ${BST_CHECKED}
+    StrCpy $TUR "server"
+    !insertmacro SelectSection ${S1}
+    !insertmacro UnselectSection ${S3}
+  ${Else}
+    StrCpy $TUR "ish"
+    ReadRegStr $2 HKLM "System\CurrentControlSet\Services\${SVC}" "ImagePath"
+    ${If} $2 != ""
+      MessageBox MB_YESNO|MB_ICONQUESTION "Bu kompyuterda server ham o'rnatilgan. U o'chirilmaydi va ishlashda davom etadi. Davom etilsinmi?" IDYES davom
+      Abort
+      davom:
+    ${EndIf}
+    !insertmacro UnselectSection ${S1}
+    ${NSD_GetState} $CHW $2
+    ${If} $2 == ${BST_CHECKED}
+      !insertmacro SelectSection ${S3}
+    ${Else}
+      !insertmacro UnselectSection ${S3}
+    ${EndIf}
+  ${EndIf}
+FunctionEnd
+
 Function UlanishBet
   ${If} ${SectionIsSelected} ${S1}
     StrCpy $SRVADDR "127.0.0.1"
-    ${IfNot} ${SectionIsSelected} ${S3}
-      Abort
-    ${EndIf}
+    Abort
   ${EndIf}
   ${If} $SRVADDR == "127.0.0.1"
-  ${AndIfNot} ${SectionIsSelected} ${S1}
     StrCpy $SRVADDR ""
   ${EndIf}
-  !insertmacro MUI_HEADER_TEXT "Server qayerda?" "Server o'rnatilgan kompyuterning manzilini yozing."
+  ; ishlash kompyuteri serverni o'zi topadi; faqat analizator agenti uchun manzil va kalit kerak
+  ${IfNot} ${SectionIsSelected} ${S3}
+    Abort
+  ${EndIf}
+  !insertmacro MUI_HEADER_TEXT "Analizator uchun ulanish" "Analizator agenti serverga doimiy manzil bilan ulanadi."
   nsDialogs::Create 1018
   Pop $0
   ${NSD_CreateLabel} 0 0 100% 12u "Server kompyuterining IP manzili yoki nomi"
   Pop $0
   ${NSD_CreateText} 0 14u 60% 13u "$SRVADDR"
   Pop $H1
-  ${NSD_CreateLabel} 0 31u 100% 20u "Bilmasangiz bo'sh qoldiring: dastur birinchi ochilganda serverni tarmoqdan o'zi qidiradi."
+  ${NSD_CreateLabel} 0 31u 100% 20u "Manzil server kompyuterida, JohaLAB kirish oynasining chap pastida ko'rinib turadi."
   Pop $0
-  ${If} ${SectionIsSelected} ${S3}
-    ${NSD_CreateLabel} 0 58u 60% 12u "Agent nomi (analizator sozlamasidagi bilan bir xil)"
-    Pop $0
-    ${NSD_CreateText} 0 72u 60% 13u "$ANAME"
-    Pop $H2
-    ${NSD_CreateLabel} 0 90u 100% 12u "Agent kaliti (JohaLAB: Analizatorlar > Boshqa kompyuterdagi analizator)"
-    Pop $0
-    ${NSD_CreateText} 0 104u 100% 13u "$AKEY"
-    Pop $H3
-  ${EndIf}
+  ${NSD_CreateLabel} 0 58u 60% 12u "Agent nomi (analizator sozlamasidagi bilan bir xil)"
+  Pop $0
+  ${NSD_CreateText} 0 72u 60% 13u "$ANAME"
+  Pop $H2
+  ${NSD_CreateLabel} 0 90u 100% 12u "Agent kaliti (JohaLAB: Analizatorlar > Boshqa kompyuterdagi analizator)"
+  Pop $0
+  ${NSD_CreateText} 0 104u 100% 13u "$AKEY"
+  Pop $H3
   nsDialogs::Show
 FunctionEnd
 
@@ -342,13 +430,20 @@ Function FinishShow
   ${EndIf}
 FunctionEnd
 
+Function YakunMatni
+  ${If} ${SectionIsSelected} ${S1}
+    ${If} $MANZIL == ""
+      StrCpy $MANZIL "JohaLAB kirish oynasining chap pastida ko'rinadi"
+    ${EndIf}
+    StrCpy $XULOSA "Server ishga tushdi. Boshqa kompyuterlar uni o'zi topadi. Topmasa, ularga shu manzilni yozing:$\r$\n$MANZIL$\r$\n$\r$\nBirinchi kirish: login admin, parol admin. Dastur darhol yangi parol so'raydi. Boshqa lavozimlarning tayyor hisoblari qo'llanmaning 3-bo'limida."
+  ${Else}
+    StrCpy $XULOSA "Dastur ochilganda serverni tarmoqdan o'zi qidirib topadi: simli, Wi-Fi va VPN tarmoqlardan.$\r$\n$\r$\nTopilmasa, server kompyuterida JohaLAB'ni oching. Kirish oynasining chap pastida turgan manzilni shu kompyuterga yozing."
+  ${EndIf}
+FunctionEnd
+
 ; administrator huquqisiz, oddiy foydalanuvchi nomidan ochiladi
 Function Ochish
   Exec '"$WINDIR\explorer.exe" "$INSTDIR\JohaLAB.exe"'
-FunctionEnd
-
-Function XulosaMatni
-  StrCpy $XULOSA "Yangi serverda birinchi kirish: login admin, parol admin. Dastur darhol yangi parol so'raydi.$\r$\nBoshqa lavozimlar tayyor: masalan registrator / Registrator2026, laborant / Laborant2026. To'liq ro'yxat qo'llanmaning 3-bo'limida.$\r$\n$\r$\nBoshqa kompyuterlar shu serverga ulanishi uchun ular bitta tarmoqda bo'lishi kerak."
 FunctionEnd
 
 Function un.onInit

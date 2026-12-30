@@ -11,9 +11,9 @@ async Task Settle(int ms = 350) { await Task.Delay(ms); AvaloniaHeadlessPlatform
 void Shot(Window w, string name) { AvaloniaHeadlessPlatform.ForceRenderTimerTick(2); var f = w.CaptureRenderedFrame(); f?.Save(Path.Combine(dir, name + ".png")); }
 async Task Script()
 {
-    Net.Connect(args[0]); if (keys.Contains("login")) { var l = new Login(); l.Show(); await Settle(700); Shot(l, "login"); l.Close(); if (keys.Length == 1) return; }
-    await Net.Login(A(4, "admin"), A(5, "JohaLab2026")); Net.Trust(); await Net.LoadBoot(); Net.StartEvents(); var s = new Shell { WindowState = WindowState.Normal, Width = W, Height = H }; s.Show(); await Settle(700); var all = Shell.Modules.SelectMany(m => m.Items).Select(i => i.Key).ToList(); if (keys.Length == 0 || keys.Contains("dash")) Shot(s, "00-dash");
-    int n = 0; foreach (var k in all) { n++; if (keys.Length > 0 && !keys.Contains(k)) continue; Console.WriteLine(k); var t = System.Diagnostics.Stopwatch.StartNew(); var v = Shell.Go(k); if (v == null) continue; await Settle(450); await First(v); await Settle(450); Shot(s, $"{n:00}-{k}"); }
+    Net.Connect(args[0]); if (keys.Contains("login")) { var l = new Login(); l.Show(); await Settle(2600); Shot(l, "login-topildi"); void Do(string m, params object?[] p) => typeof(Login).GetMethod(m, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.Invoke(l, p); Do("Busy", "Simli va Wi-Fi tarmoqda qidirilmoqda"); await Settle(200); Shot(l, "login-qidiruv"); Do("Ask", true); await Settle(300); Shot(l, "login-qolda"); l.Close(); if (keys.Length == 1) return; }
+    await Net.Login(A(4, "admin"), A(5, "JohaLab2026")); Net.Trust(); await Net.LoadBoot(); Net.StartEvents(); var s = new Shell { WindowState = WindowState.Normal, Width = W, Height = H }; s.Show(); await Settle(700); var all = Shell.Modules.SelectMany(m => m.Items).Select(i => i.Key).ToList(); if (keys.Length == 0 || keys.Contains("dash") || keys[0] == "hamma") Shot(s, "00-" + (keys.Length > 0 && keys[0] == "hamma" ? "kirish" : "dash"));
+    int n = 0; foreach (var k in all) { n++; if (keys.Length > 0 && !keys.Contains(k) && keys[0] != "hamma") continue; Console.WriteLine(k); var t = System.Diagnostics.Stopwatch.StartNew(); var v = Shell.Go(k); if (v == null) continue; await Settle(450); await First(v); await Settle(450); Shot(s, $"{n:00}-{k}"); }
     foreach (var k in keys.Where(k => k.StartsWith("x-"))) { Console.WriteLine(k); await Scen.Run(k, s, Settle, Shot); }
 }
 // har oynada birinchi qatorni tanlaydi, shunda o'ngdagi tafsilotlar ham ko'rinadi

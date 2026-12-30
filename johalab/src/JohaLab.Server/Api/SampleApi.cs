@@ -17,6 +17,14 @@ public static class SampleApi
     [Rpc("smp.scan")]
     public static object Scan(Ctx c, Rec a) { c.Need("ord.view|smp.collect|smp.receive|res.view|smp.ship"); var q = a.S("code").Trim(); var s = Fix(c.X.Q(Sel + " WHERE s.barcode=?", q)); if (s.Count > 0) return Rec.Of("kind", "sample", "sample", s[0], "order", s[0].L("order_id")); var o = c.X.L("SELECT id FROM orders WHERE no=? OR ext_no=? LIMIT 1", q, q); if (o > 0) return Rec.Of("kind", "order", "order", o); var sh = c.X.L("SELECT id FROM shipments WHERE no=?", q); if (sh > 0) return Rec.Of("kind", "ship", "ship", sh); var p = c.X.L("SELECT id FROM patients WHERE card=?", q); if (p > 0) return Rec.Of("kind", "patient", "patient", p); var it = c.X.L("SELECT id FROM inv_items WHERE barcode=?", q); if (it > 0) return Rec.Of("kind", "item", "item", it); return Rec.Of("kind", ""); }
 
+    /// <summary>Pistolet bilan probirka skanerlandi: laborantda o'zi qabul qilinadi (olinmagan bo'lsa, olindi deb ham yoziladi) va natija kiritish uchun tahlillari qaytadi.</summary>
+    [Rpc("smp.in", "smp.receive|res.enter", true, Topics = "samples orders results dash")]
+    public static object In(Ctx c, Rec a)
+    {
+        var q = a.S("code").Trim(); var s = Fix(c.X.Q(Sel + " WHERE s.barcode=?", q)).FirstOrDefault(); if (s == null) return Rec.Of("kind", ""); long id = s.L("id"); int was = s.I("status"); bool got = was < 3 && c.X.L("SELECT status FROM orders WHERE id=?", s.L("order_id")) != 5 && c.Can("smp.receive") && c.X.Set("scan_auto", "1") == "1"; if (got) { Receive(c, Rec.Of("ids", new List<object?> { id })); s = Fix(c.X.Q(Sel + " WHERE s.id=?", id))[0]; }
+        var it = c.X.Q("SELECT id,status FROM order_items WHERE sample_id=? AND status<>9 ORDER BY id", id); if (it.Count == 0 && s.L("parent_id") > 0) it = c.X.Q("SELECT id,status FROM order_items WHERE sample_id=? AND status<>9 ORDER BY id", s.L("parent_id")); return Rec.Of("kind", "sample", "got", got, "was", was, "sample", s, "order", s.L("order_id"), "off", c.X.L("SELECT status FROM orders WHERE id=?", s.L("order_id")) == 5, "items", it.Select(i => (object?)i.L("id")).ToList(), "open", it.Count(i => i.I("status") < 4), "done", it.Count(i => i.I("status") is 6 or 7));
+    }
+
     [Rpc("smp.collect", "smp.collect", true, Topics = "samples orders dash")]
     public static object Collect(Ctx c, Rec a)
     {
@@ -62,5 +70,5 @@ public static class SampleApi
 
     /// <summary>Yorliq uchun ma'lumot.</summary>
     [Rpc("label.data")]
-    public static object Labels(Ctx c, Rec a) { c.Need("ord.view|smp.collect|smp.receive|smp.aliquot"); var L = Fix(c.X.Q(Sel + (a.L("order") > 0 ? $" WHERE s.order_id={a.L("order")} AND s.status NOT IN(5,6) AND s.parent_id IS NULL" : " WHERE s.id IN " + Cx.In(a.Ids("ids"))) + " ORDER BY s.id")); return L.Select(r => (object?)Rec.Of("patient", r.S("fio"), "dob", Dt.YmdStr(r.L("dob")), "sex", r.I("sex") == 1 ? "E" : "A", "age", r.S("age"), "cito", r.B("cito") ? "CITO" : "", "barcode", r.S("barcode"), "tube", r.S("short"), "tests", r.S("codes"), "no", r.S("no"), "date", Dt.Full(r.L("oat")), "branch", r.S("branch"), "copies", Math.Max(1, c.X.L("SELECT copies FROM containers WHERE id=?", r.L("container_id"))))).ToList(); }
+    public static object Labels(Ctx c, Rec a) { c.Need("ord.view|smp.collect|smp.receive|smp.aliquot"); var L = Fix(c.X.Q(Sel + (a.L("order") > 0 ? $" WHERE s.order_id={a.L("order")} AND s.status NOT IN(5,6) AND s.parent_id IS NULL" : " WHERE s.id IN " + Cx.In(a.Ids("ids"))) + " ORDER BY s.id")); return L.Select(r => (object?)Rec.Of("patient", r.S("fio"), "dob", Dt.YmdStr(r.L("dob")), "sex", r.I("sex") == 1 ? "E" : "A", "age", r.S("age"), "cito", r.B("cito") ? "CITO" : "", "barcode", r.S("barcode"), "tube", r.S("short"), "cont", r.S("cont"), "color", r.S("color"), "tests", r.S("codes"), "no", r.S("no"), "date", Dt.Full(r.L("oat")), "branch", r.S("branch"), "copies", Math.Max(1, c.X.L("SELECT copies FROM containers WHERE id=?", r.L("container_id"))))).ToList(); }
 }

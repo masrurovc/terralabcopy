@@ -9,7 +9,8 @@ namespace JohaLab.Server;
 public sealed class RpcAttribute(string name, string perm = "", bool write = false) : Attribute { public string Name => name; public string Perm => perm; public bool Write => write; public bool Open { get; set; } public string Topics { get; set; } = ""; }
 
 public sealed class Session { public string Token = "", Host = "", Ip = "", Ver = ""; public long User, Branch; public int Soft; public string RoleCode = ""; public string Name = "", RoleName = ""; public HashSet<string> Perms = new(); public HashSet<long> Depts = new(); /// <summary>Kabinet turi: "" — xodim, org — hamkor klinika, doc — shifokor, pat — bemor.</summary>
-    public string Kind = ""; public long Ref; public List<long> Refs = new(); public bool AllBranches, Must; public DateTime Last = DateTime.UtcNow, Start = DateTime.UtcNow; }
+    public string Kind = ""; public long Ref; public List<long> Refs = new(); /// <summary>Kabinetda shu vaqtdan oldingi buyurtma ko'rinmaydi (chekdagi QR bilan ulangan, telefon raqami tasdiqlanmagan bemor).</summary>
+    public long Since; public string Station = "", Wins = ""; public List<object?> Extra = new(); public long Cash; public bool AllBranches, Must; public DateTime Last = DateTime.UtcNow, Start = DateTime.UtcNow; }
 
 /// <summary>So'rov muhiti. Huquq doim shu yerda, serverda tekshiriladi.</summary>
 public sealed class Ctx
@@ -79,7 +80,7 @@ public sealed partial class Server
 
     public void LoadPerms(Cx x, Session s, Rec u)
     {
-        var role = x.Get("roles", u.L("role_id")); s.User = u.L("id"); s.Name = u.S("name"); s.RoleName = role?.S("name") ?? ""; s.RoleCode = role?.S("code") ?? ""; var p = role?.S("code") == "admin" ? new HashSet<string>(Perm.All) : (J.Any(role?.S("perms", "[]") ?? "[]") as List<object?>)!.Select(Val.S).ToHashSet();
+        var role = x.Get("roles", u.L("role_id")); s.User = u.L("id"); s.Name = u.S("name"); s.RoleName = role?.S("name") ?? ""; s.RoleCode = role?.S("code") ?? ""; s.Wins = role?.S("wins") ?? ""; s.Extra = (J.Any(u.S("extra", "[]")) as List<object?>)!; var p = role?.S("code") == "admin" ? new HashSet<string>(Perm.All) : (J.Any(role?.S("perms", "[]") ?? "[]") as List<object?>)!.Select(Val.S).ToHashSet();
         if (role?.S("code") != "admin") { foreach (var k in (J.Any(u.S("extra", "[]")) as List<object?>)!) p.Add(Val.S(k)); foreach (var k in (J.Any(u.S("deny", "[]")) as List<object?>)!) p.Remove(Val.S(k)); }
         p.IntersectWith(Perm.All); s.Perms = p; s.Depts = (J.Any(u.S("depts", "[]")) as List<object?>)!.Select(v => Val.L(v)).ToHashSet(); s.Branch = u.L("branch_id"); s.AllBranches = u.B("all_branches") || p.Contains("ord.allbranch"); s.Must = u.I("must") == 1; s.Kind = u.L("org_id") > 0 ? "org" : u.L("doctor_id") > 0 ? "doc" : ""; s.Ref = s.Kind == "org" ? u.L("org_id") : u.L("doctor_id"); if (s.Kind != "") { s.Perms = new(); s.AllBranches = false; }
     }
@@ -106,5 +107,5 @@ public sealed partial class Server
         });
         Sessions[s.Token] = s; return Me(s);
     }
-    public Rec Me(Session s) => Rec.Of("token", s.Token, "id", s.User, "name", s.Name, "role", s.RoleName, "role_code", s.RoleCode, "perms", s.Perms.ToList(), "branch", s.Branch, "allBranches", s.AllBranches, "depts", s.Depts.ToList(), "must", s.Must, "soft", s.Soft, "kind", s.Kind, "ext", s.User == 0 ? "" : Db.Read(x => x.S("SELECT ext FROM users WHERE id=?", s.User)), "standby", Db.ReadOnly, "server", Environment.MachineName, "server_ver", typeof(Server).Assembly.GetName().Version!.ToString(3));
+    public Rec Me(Session s) => Rec.Of("token", s.Token, "id", s.User, "name", s.Name, "role", s.RoleName, "role_code", s.RoleCode, "perms", s.Perms.ToList(), "wins", s.Wins, "extra", s.Extra, "branch", s.Branch, "allBranches", s.AllBranches, "depts", s.Depts.ToList(), "must", s.Must, "soft", s.Soft, "kind", s.Kind, "ext", s.User == 0 ? "" : Db.Read(x => x.S("SELECT ext FROM users WHERE id=?", s.User)), "standby", Db.ReadOnly, "server", Environment.MachineName, "server_ver", typeof(Server).Assembly.GetName().Version!.ToString(3));
 }
