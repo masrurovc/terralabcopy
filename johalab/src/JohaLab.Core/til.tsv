@@ -4199,3 +4199,4 @@ Navbat raqami	Номер очереди	Queue number
 Manzil va telefon	Адрес и телефон	Address and phone
 Oddiy	Обычный	Regular
 Laboratoriyada skanerlangan probirka o'zi qabul qilinsin	Пробирка, отсканированная в лаборатории, принимается автоматически	Receive a tube automatically when it is scanned in the laboratory
+Bot ulanmaguncha natija Telegramga bormaydi, chekdagi QR kod faqat laboratoriya ichida ishlaydi. Sozlamalar oynasida bot kalitini yozing	Пока бот не подключён, результат не придёт в Telegram, а QR-код на чеке работает только внутри лаборатории. Укажите ключ бота в настройках	Until the bot is connected, results do not reach Telegram and the receipt QR code works only inside the laboratory. Enter the bot key in Settings
