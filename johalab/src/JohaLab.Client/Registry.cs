@@ -14,6 +14,14 @@ public static class Registry
             new("orders", "Buyurtmalar", "clipboard-list", "ord.view", "Ro'yxat, holat, blank va cheklar", () => new Orders()),
             new("patients", "Bemorlar", "users-round", "pat.view", "Kartalar, tarix, natijalar dinamikasi", () => new Patients()),
             new("outbox", "Yuborilgan xabarlar", "send", "res.send", "Telegram, SMS va e-mail holati", () => new Outbox()) }),
+        new("Klinika", "stethoscope", new Item[] {
+            new("appt", "Vaqtga yozish", "calendar-clock", "cl.appt", "Shifokor va xonalar kun jadvali", () => new ApptPage()),
+            new("doctor", "Shifokor qabuli", "stethoscope", "cl.doctor", "Navbat, ko'rik matni, tashxis va tayinlovlar", () => new RoomWork(3)),
+            new("diag", "Diagnostika xonalari", "scan-line", "cl.diag", "UZI, MSKT, EKG: navbat va xulosa shablonlari", () => new RoomWork(4)),
+            new("proc", "Muolaja xonasi", "syringe", "cl.proc", "Kurslar, kunlik seanslar, kushetka va tomchi", () => new ProcPage()),
+            new("oper", "Operatsiya bloki", "slice", "cl.oper", "Reja, xavfsizlik ro'yxati, bayon, sterilizatsiya", () => new OperPage()),
+            new("er", "Qabul bo'limi", "ambulance", "cl.er", "Shoshilinch murojaat, triaj va qaror", () => new ErPage()),
+            new("inpat", "Kunduzgi statsionar", "bed", "cl.inpat", "Koyka xaritasi, hamshira posti, epikriz", () => new InpatPage()) }),
         new("Namuna", "test-tubes", new Item[] {
             new("samples", "Namuna olish va qabul qilish", "test-tubes", "smp.collect|smp.receive", "Skaner bilan olish, qabul, rad etish, alikvot", () => new Samples()),
             new("ships", "Jo'natmalar", "truck", "smp.ship|smp.receive", "Punktdan laboratoriyaga va tashqariga", () => new Ships()),
