@@ -16,6 +16,7 @@ public static class CabApi
     /// <summary>Bemorga natija to'lovdan keyin ochiladi, sozlamada boshqacha belgilanmagan bo'lsa.</summary>
     static bool Paid(Ctx c, Rec o) => c.U.Kind != "pat" || Debt(o) == 0 || c.X.Set("cab_unpaid") == "1";
 
+    [Rpc("cab.names")] public static object Names(Ctx c, Rec a) { In(c); return SysApi.Names(c, a); }
     [Rpc("cab.boot")]
     public static object Boot(Ctx c, Rec a) { In(c); var x = c.X; return Rec.Of("settings", new Rec(new[] { "clinic_name", "clinic_address", "clinic_phone", "clinic_email", "clinic_site", "clinic_logo", "clinic_license", "currency", "session_lock" }.ToDictionary(k => k, k => (object?)x.Set(k))), "kind", c.U.Kind, "containers", x.Q("SELECT id,code,name,short,color,volume FROM containers ORDER BY sort"), "labels", x.Q("SELECT id,name,layout FROM blanks WHERE kind=1 AND active=1 ORDER BY is_def DESC"), "translations", x.Q("SELECT src,ru,en FROM translations"), "book", x.Set("cab_book") == "1", "version", typeof(Server).Assembly.GetName().Version!.ToString(3), "now", c.Now); }
     [Rpc("cab.home")]

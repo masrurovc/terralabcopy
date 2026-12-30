@@ -72,6 +72,7 @@
 : berildi	: дано	: given
 : yozuv topilmadi	: запись не найдена	: record not found
 ; yoki tab	; или tab	; or tab
+Abssess ochish va drenajlash	Вскрытие и дренирование абсцесса	Abscess incision and drainage
 Access ODBC drayveri kerak	Нужен ODBC-драйвер Access	Access ODBC driver required
 Administrator	Администратор	Administrator
 Administrator hamma huquqqa ega, o'zgartirilmaydi	У администратора все права, изменить нельзя	The administrator has all permissions and cannot be changed
@@ -89,12 +90,16 @@ Ajratilgan mikroorganizmlar	Выделенные микроорганизмы	Is
 Alikvot	Аликвота	Aliquot
 Alikvot tayyorlash	Подготовка аликвот	Prepare aliquots
 Alikvot:	Аликвота:	Aliquot:
+Allergen aralashmalari	Смеси аллергенов	Allergen mixes
 Allergiya	Аллергия	Allergy
 ALLERGIYA:	АЛЛЕРГИЯ:	ALLERGY:
 Allergiya:	Аллергия:	Allergy:
+Allergologiya	Аллергология	Allergy
+Allergopanellar / Immunoglobulinlar	Аллергопанели / Иммуноглобулины	Allergy panels / Immunoglobulins
 Almashtirish	Заменить	Replace
 Almashuv	Обмен	Exchange
 Almashuv bo'lmagan	Обмена не было	No exchange yet
+Alohida allergenlar	Отдельные аллергены	Single allergens
 Alohida blank	Отдельный бланк	Separate report form
 Alohida oynaga chiqarish	Вынести в отдельное окно	Open in a separate window
 Alohida probirka kerak	Нужна отдельная пробирка	Needs a separate tube
@@ -110,8 +115,8 @@ Analiz ishlatilgan, nofaol qilindi	Анализ использовался, сд
 Analiz o'chirildi	Анализ удалён	Test deleted
 Analiz va navbatli xizmatning ish tartibi boshqa. Turini tahrirlash oynasida o'zgartiring.	У анализа и услуги с очередью разный порядок работы. Измените в окне правки вида.	Tests and queued services have different workflows. Change it in the type editor.
 Analiz, guruh yoki kod	Анализ, группа или код	Test, group or code
-Analizator	Анализаторы	Analyzers
 analizator	анализатор	analyzer
+Analizator	Анализаторы	Analyzers
 Analizator bayrog'i yo'q	Нет флагов анализатора	No analyzer flags
 Analizator belgilari:	Флаги анализатора:	Analyzer flags:
 Analizator IP manzili	IP-адрес анализатора	Analyzer IP address
@@ -177,6 +182,7 @@ Asosiy til	Основной язык	Default language
 Asosiydan foiz	Процент от базового	Percent of base
 Assistent	Ассистент	Assistant
 Asterisk yoki FreePBX (AMI)	Asterisk или FreePBX (AMI)	Asterisk or FreePBX (AMI)
+Ateroma olib tashlash	Удаление атеромы	Atheroma removal
 auto	авто	auto
 Avtomatik	Автоматически	Automatic
 Avtomatik gematologik analizator	Автоматический гематологический анализатор	Automated haematology analyzer
@@ -232,6 +238,7 @@ Bajarish kerak	К выполнению	To do
 Bajaruvchi	Исполнитель	Provider
 Bajaruvchi:	Исполнитель:	Provider:
 Bakteriolog	Бактериолог	Bacteriologist
+Bakteriologik ekma	Бактериологический посев	Bacterial culture
 Balandligi	Высота	Height
 Balki javobi qo'llanmada bordir:	Возможно, ответ есть в руководстве:	The manual may already have the answer:
 Band	Занято	Occupied
@@ -260,8 +267,8 @@ Bazaga ulanishni tekshirish	Проверить подключение к баз�
 Bazani tekshirish	Проверить базу	Check database
 Bazofil	Базофил	Basophil
 Begona LIS yoki qurilma bazasi (SQL)	База чужой ЛИС или прибора (SQL)	Another LIS or device database (SQL)
-bekor	отменён	cancelled
 Bekor	Отменена	Cancelled
+bekor	отменён	cancelled
 Bekor qilindi	Отменено	Cancelled
 Bekor qilingan	Отменено	Cancelled
 Bekor qilingan:	Отменено:	Cancelled:
@@ -356,7 +363,10 @@ Berish soatlarini yozing	Введите часы приёма	Enter the administ
 Biks	Бикс	Sterile drum
 Bildirishnomalar	Уведомления	Notifications
 Binafsha	Фиолетовый	Violet
+Biokimyo	Биохимия	Biochemistry
 Biologik nazorat	Биологический контроль	Biological control
+Biologik suyuqliklar	Биологические жидкости	Body fluids
+Biopsiya	Биопсия	Biopsy
 Bir bemorga, daqiqa	На одного пациента, минут	Per patient, minutes
 Bir martaga	За один раз	Per session
 Bir necha namunani ajratish (ixtiyoriy)	Разделение нескольких образцов (необязательно)	Splitting several samples (optional)
@@ -472,6 +482,8 @@ Boshqa FHIR R4 tizimi	Другая система FHIR R4	Other FHIR R4 system
 Boshqa FHIR R5 tizimi	Другая система FHIR R5	Other FHIR R5 system
 Boshqa foydalanuvchi	Другой пользователь	Switch user
 Boshqa HTTP shlyuz	Другой HTTP-шлюз	Other HTTP gateway
+Boshqa idish	Другой контейнер	Other container
+Boshqa IXLA / IFA	Другие ИХЛА / ИФА	Other CLIA / ELISA
 Boshqa JohaLAB	Другая JohaLAB	Another JohaLAB
 Boshqa kassaga ko'chirish	Переместить в другую кассу	Transfer to another cash desk
 Boshqa kirim	Прочий приход	Other income
@@ -626,6 +638,8 @@ Butun kurs oldindan	Весь курс заранее	Whole course in advance
 Butun son	Целое число	Integer
 Buxgalter	Бухгалтер	Accountant
 Buxgalteriya	Бухгалтерия	Accounting
+Buyrak / azot almashinuvi	Почки / азотистый обмен	Kidney / nitrogen metabolism
+Buyrak usti bezi	Надпочечники	Adrenal glands
 Buyurtma	Заказ	Order
 Buyurtma bekor qilindi	Заказ отменён	Order cancelled
 Buyurtma bekor qilingan	Заказ отменён	The order was cancelled
@@ -710,8 +724,8 @@ Chiqim, so'm	Расход, сум	Issues, som
 Chiqish	Выйти	Sign out
 Chiqish epikrizi	Выписной эпикриз	Discharge summary
 Chiqishdagi holati	Состояние при выписке	Condition at discharge
-chiqmagan	не вышел	not issued
 Chiqmagan	Не вышел	No result
+chiqmagan	не вышел	not issued
 chiqqan	исходящий	outgoing
 Chiqqan ko'chirish	Расход перемещением	Transfer out
 Chiqqanlar	Выписанные	Discharged
@@ -787,6 +801,7 @@ Davr oxiridagi qoldiq	Остаток на конец периода	Closing bala
 Delta chegarasi, %	Порог дельты, %	Delta threshold, %
 Delta davri, kun	Период дельты, дней	Delta period, days
 Delta tekshiruvidan o'tgan	Дельта-проверка пройдена	Delta check passed
+Dermatologiya	Дерматология	Dermatology
 dhp.uz qo'llanmasi (0.16.0, loyiha). Ulanish uchun Uzinfocom ruxsati va kaliti kerak	Руководство dhp.uz (0.16.0, проект). Нужны разрешение и ключ Uzinfocom	dhp.uz guide (0.16.0, draft). Uzinfocom permission and a key are required
 DHP: O'zbekiston raqamli sog'liqni saqlash platformasi	DHP: цифровая платформа здравоохранения Узбекистана	DHP: Uzbekistan digital health platform
 Diagnostika	Диагностика	Diagnostics
@@ -804,6 +819,7 @@ Diskda shuncha GB qolsa ogohlantirilsin	Предупреждать, когда �
 Diurez	Диурез	Urine output
 Diurez, ml	Диурез, мл	Urine output, ml
 Doimiy kalit (Bearer)	Постоянный ключ (Bearer)	Permanent key (Bearer)
+Dopler	Допплер	Doppler
 Dori berildi	Лекарство дано	Medicine given
 Dori yo'q	Лекарств нет	No medicines
 Dori yoki muolaja nomi	Лекарство или процедура	Medicine or procedure
@@ -826,6 +842,7 @@ E-POS bulut xizmati (api.epos.uz)	Облачный сервис E-POS (api.epos.
 E-POS Communicator (shu kompyuterda)	E-POS Communicator (на этом компьютере)	E-POS Communicator (on this computer)
 E-yo'llanma ServiceRequest bo'lib olinadi, natija Observation va DiagnosticReport bo'lib qaytadi.	Э-направление принимается как ServiceRequest, результат возвращается как Observation и DiagnosticReport.	e-Referrals arrive as ServiceRequest; results return as Observation and DiagnosticReport.
 EDTA (qon)	ЭДТА (кровь)	EDTA (blood)
+EEG va neyrofiziologiya	ЭЭГ и нейрофизиология	EEG and neurophysiology
 Egasi	Владелец	Owner
 Ekma	Посев	Culture
 Ekma natijasi	Результат посева	Culture result
@@ -836,11 +853,15 @@ Ekmani tanlang	Выберите посев	Select a culture
 Ekran qulflangan	Экран заблокирован	Screen locked
 Ekranni qulflash	Заблокировать экран	Lock screen
 Ekspert qoidalari	Экспертные правила	Expert rules
+Eksport	Экспорт	Export
 Eksport uchun tasdiqlangan natija yo'q	Нет подтверждённых результатов для выгрузки	No validated results to export
+Ekspress testlar	Экспресс-тесты	Rapid tests
+Elektrokardiografiya (EKG)	Электрокардиография (ЭКГ)	Electrocardiography (ECG)
 Elektron imzo	Электронная подпись	E-signature
 Elektron imzo (E-IMZO)	Электронная подпись (E-IMZO)	E-signature (E-IMZO)
 Elektron imzolar	Электронные подписи	E-signatures
 Elektron raqamli imzo: natija E-IMZO kaliti bilan imzolanadi	Электронная цифровая подпись: результат подписывается ключом E-IMZO	Digital signature: the result is signed with an E-IMZO key
+Endoskopiya	Эндоскопия	Endoscopy
 Eng kam	Минимум	Minimum
 Eng kam hajm, ml	Минимальный объём, мл	Minimum volume, ml
 Eng kam qoldiq	Минимальный остаток	Minimum stock
@@ -945,6 +966,7 @@ Fayllar	Файлы	Files
 Fayllar ({0})	Файлы ({0})	Files ({0})
 Fayllar:	Файлы:	Files:
 faza	фаза	phase
+Fermentlar	Ферменты	Enzymes
 Filial	Филиал	Branch
 Filial va bo'limlar	Филиалы и отделы	Branches and departments
 Filial va punktlar	Филиалы и пункты	Branches and collection points
@@ -986,10 +1008,15 @@ Formulada «)» yetishmaydi	В формуле не хватает «)»	The form
 Formulada «]» yetishmaydi	В формуле не хватает «]»	The formula is missing "]"
 Foyda	Прибыль	Profit
 Foydalanuvchi	Пользователь	User
+Ftorid (glyukoza)	Фторид (глюкоза)	Fluoride (glucose)
+Funksional diagnostika	Функциональная диагностика	Functional diagnostics
 gacha	до	until
 Gacha	До	Until
 gaplashilmoqda	разговор	talking
+Gematologiya	Гематология	Haematology
 Gemoglobin	Гемоглобин	Haemoglobin
+Geparin	Гепарин	Heparin
+Gipofiz gormonlari	Гормоны гипофиза	Pituitary hormones
 Gistologiyaga	На гистологию	To histology
 Gistologiyaga material	Материал на гистологию	Specimen for histology
 Glyukoza	Глюкоза	Glucose
@@ -1010,8 +1037,8 @@ Guruhni ko'chirish	Перенос группы	Move group
 Guruhsiz	Без группы	No group
 Ha	Да	Yes
 ha	да	yes
-Hafta	Неделя	Week
 hafta	недель	weeks
+Hafta	Неделя	Week
 Hafta kuni	День недели	Weekday
 Hafta kuni va soat	День недели и час	Weekday and hour
 Hafta kunlari (1-7)	Дни недели (1-7)	Weekdays (1-7)
@@ -1183,6 +1210,7 @@ Hujjatni tanlang	Выберите документ	Select a document
 Huquqlar	Права	Permissions
 Ibora	Фраза	Phrase
 Iboralar	Фразы	Phrases
+Ichga o'sgan tirnoq (Shmiden)	Вросший ноготь (Шмиден)	Ingrown toenail (Schmieden)
 Ichida analiz bor turning ish tartibi o'zgarmaydi	Порядок работы вида с анализами изменить нельзя	The workflow of a type containing tests cannot be changed
 Ichida nofaol analiz bor ekan, nofaol qilindi	Внутри были неактивные анализы, вид деактивирован	It contained inactive tests, so it was deactivated
 Ichki	Внутренний	Extension
@@ -1200,6 +1228,7 @@ Ikki tomonlama (so'rovga javob)	Двусторонняя (ответ на зап
 Ikki ustun: tahlil kodi va narx	Два столбца: код анализа и цена	Two columns: test code and price
 Ikki xil karta tanlang	Выберите две разные карты	Select two different cards
 Ikkinchi kartaning buyurtma va natijalari birinchisiga o'tadi. Bu amal jurnalga yoziladi.	Заказы и результаты второй карты перейдут к первой. Действие пишется в журнал.	Orders and results of the second card move to the first. This is logged.
+Immunologiya (IFA, IXLA)	Иммунология (ИФА, ИХЛА)	Immunology (ELISA, CLIA)
 Imzo	Подпись	Signature
 Imzo boshqa hujjatga tegishli	Подпись относится к другому документу	The signature belongs to another document
 Imzo rasmi	Рисунок подписи	Signature image
@@ -1210,6 +1239,7 @@ Imzolandi: {0}	Подписано: {0}	Signed: {0}
 Imzolash	Подписать	Sign
 Imzoni yuklash	Загрузить подпись	Upload signature
 Indikator	Индикатор	Indicator
+Infeksiyalar (TORCH)	Инфекции (TORCH)	Infections (TORCH)
 Inglizcha	По-английски	English
 Inglizcha nomi	Название по-английски	English name
 Integratsiya kalitlari	Ключи интеграции	Integration keys
@@ -1261,16 +1291,19 @@ Jami	Итого	Total
 Jami soat	Всего часов	Total hours
 Jami: {0}	Итого: {0}	Total: {0}
 Jamoa	Бригада	Team
+Jarohatga BXI va tikish	ПХО и ушивание раны	Wound debridement and suturing
 Jarroh	Хирург	Surgeon
 Jarrohlar bo'yicha	По хирургам	By surgeon
 Javob berildi	Есть ответ	Answered
 javob bermadi	не ответил	no answer
 Javob yozing	Напишите ответ	Write a reply
 Javob: HTTP	Ответ: HTTP	Response: HTTP
+Jigar sinamalari	Печёночные пробы	Liver function
 Jins	Пол	Sex
 Jinsi	Пол	Sex
 Jinsini tanlang	Выберите пол	Select the sex
 Jinsini tanlang: me'yor shunga bog'liq	Выберите пол: от него зависит норма	Select the sex: the reference range depends on it
+Jinsiy gormonlar	Половые гормоны	Sex hormones
 Jira: murojaat ochish	Jira: создать обращение	Jira: create ticket
 jiringlayapti	звонит	ringing
 Jo'natma	Отправление	Shipment
@@ -1299,6 +1332,7 @@ Joyi (muzlatkich, tokcha)	Место (холодильник, полка)	Locati
 Joyida	В порядке	OK
 Joylar	Места	Places
 Joylash uchun skanerlang	Сканируйте для размещения	Scan to place
+JSHSHIR	ПИНФЛ	PINFL
 JSHSHIR 14 raqamdan iborat	ПИНФЛ состоит из 14 цифр	PINFL has 14 digits
 JSHSHIR tizimi	Система ПИНФЛ	PINFL system
 JSON papka	Папка JSON	JSON folder
@@ -1339,6 +1373,8 @@ Kamida bitta qator maydoni va bitta ko'rsatkich tanlang	Выберите хот�
 Kamida bitta tahlil tanlang	Выберите хотя бы один анализ	Select at least one test
 Kanal	Канал	Channel
 Kanal: LLP Listener va LLP Sender	Канал: LLP Listener и LLP Sender	Channel: LLP Listener and LLP Sender
+Kardio-revmatik panel	Кардио-ревматическая панель	Cardio-rheumatic panel
+Kardiolog ko'rigi	Осмотр кардиолога	Cardiologist visit
 Karimova Nilufar	Каримова Нилуфар	Karimova Nilufar
 Karimova Nilufar Anvar qizi	Каримова Нилуфар Анваровна	Karimova Nilufar Anvar qizi
 Karta	Карта	Card
@@ -1425,6 +1461,7 @@ Keyingi raqam	Следующий номер	Next number
 Keyinroq	Позже	Later
 Keyinroq o'zgartirish buyrug'i (administrator sifatida, so'ng «JohaLAB Agent» xizmatini qayta ishga tushiring)	Команда для изменения позже (от администратора, затем перезапустите службу «JohaLAB Agent»)	Command to change it later (as administrator, then restart the "JohaLAB Agent" service)
 kichigi oldin	сначала малые	smallest first
+Kichik operatsiyalar	Малые операции	Minor surgery
 Kim	Кто	Who
 Kim bajaradi	Исполнитель	Assignee
 Kim berdi	Кто дал	Assigned by
@@ -1466,6 +1503,7 @@ Kiritilgan natijani o'zgartirish	Изменение введённого рез�
 Kiruvchi webhook, crm.lead.add	Входящий webhook, crm.lead.add	Incoming webhook, crm.lead.add
 Klaviaturadagi 1–9 raqamlarini bosing. Backspace oxirgisini qaytaradi.	Нажимайте цифры 1–9. Backspace отменяет последнюю.	Press keys 1–9. Backspace undoes the last one.
 Klavishlar	Клавиши	Keyboard shortcuts
+Klinik (umumiy)	Общеклинический	Clinical (general)
 Klinik holat	Клиническое состояние	Clinical condition
 Klinika	Клиника	Clinic
 Klinika dasturi bilan bog'lanish kalitlari	Ключи для связи с программой клиники	Keys for connecting clinic software
@@ -1519,6 +1557,8 @@ Ko'rsatkichlar va me'yorlar	Показатели и нормы	Parameters and re
 Ko'rsatkichlar, me'yorlar, formulalar	Показатели, нормы, формулы	Parameters, reference ranges, formulas
 Ko'rsatkichni tanlang	Выберите показатель	Select a parameter
 Ko'rsatkichni va kerakli kesimni tanlang, tayyor belgini Excel katagiga qo'ying.	Выберите показатель и нужный разрез, вставьте готовую метку в ячейку Excel.	Choose a measure and breakdown, then paste the finished tag into an Excel cell.
+Koagulogramma	Коагулограмма	Coagulation panel
+Koagulologiya	Коагулология	Coagulation
 Kod	Код	Code
 Kod eskirgan, yangisini so'rang	Код устарел, запросите новый	The code has expired, request a new one
 Kod noto'g'ri	Неверный код	Wrong code
@@ -1559,8 +1599,8 @@ Kritik yuqori	Критически высокий	Critically high
 Kritik yuqori >	Критически высокий >	Critically high >
 Kub: istalgan kesim, ichki jamilar, ulush va filtr	Куб: любой разрез, итоги, доли и фильтр	Cube: any breakdown, subtotals, shares and filters
 Kuchga kiradi	Действует с	Valid from
-kun	дней	days
 Kun	День	Day
+kun	дней	days
 Kun bo'yicha	По дням	By day
 Kundalik	Дневник	Daily notes
 Kundalik yozuvlar	Ежедневные записи	Daily notes
@@ -1652,6 +1692,8 @@ Leykoformula:	Лейкоформула:	Leukocyte differential:
 Leykotsitar guruh	Лейкоцитарная группа	Leukocyte group
 Leykotsitlar	Лейкоциты	Leukocytes
 Limfotsit	Лимфоцит	Lymphocyte
+Lipid profil	Липидный профиль	Lipid profile
+Lipoma olib tashlash	Удаление липомы	Lipoma removal
 Litsenziya	Лицензия	Licence
 Litsenziya bo'yicha bir vaqtda {0} ta kompyuter ishlay oladi, hammasi band. Birortasida dasturdan chiqing.	По лицензии одновременно работают {0} компьютеров, все места заняты. Выйдите из программы на одном из них.	The licence allows {0} computers at once and all are in use. Sign out on one of them.
 Litsenziya bo'yicha {0} ta analizator ulash mumkin	По лицензии можно подключить анализаторов: {0}	The licence allows {0} analyzers
@@ -1681,6 +1723,7 @@ Ma'lumotnoma topilmadi:	Справочник не найден:	Directory not fo
 Ma'lumotnomalar	Справочники	Directories
 mahalliy (bog'lam)	местно (повязка)	topical (dressing)
 Mahalliy (infiltratsion)	Местная (инфильтрационная)	Local (infiltration)
+Makro- va mikroelementlar	Макро- и микроэлементы	Macro- and trace elements
 Manba	Источник	Source
 Manfiy	Отрицательный	Negative
 Manzil	Адрес	Address
@@ -1708,6 +1751,7 @@ Masofadan yozilish yoqilmagan. Qo'ng'iroq qiling:	Удалённая запис�
 Material	Материал	Material
 Material nomi	Название материала	Material name
 Material nomini kiriting	Введите название материала	Enter the material name
+Material olish	Взятие материала	Specimen collection
 Material qo'shing	Добавьте материал	Add a material
 Material qo'shish	Добавить материал	Add material
 Material qo'shish (nomi yoki shtrix-kodi)	Добавить материал (название или штрих-код)	Add material (name or barcode)
@@ -1746,8 +1790,9 @@ maydonlar to'ldirildi. Login va parolni yozib, saqlang.	поля заполне�
 Maydonlar: {patient} {dob} {sex} {age} {barcode} {tube} {tests} {no} {date} {cito} {branch}	Поля: {patient} {dob} {sex} {age} {barcode} {tube} {tests} {no} {date} {cito} {branch}	Fields: {patient} {dob} {sex} {age} {barcode} {tube} {tests} {no} {date} {cito} {branch}
 Maydonlarni tozalab, yangi karta ochish	Очистить поля и открыть новую карту	Clear the fields and open a new card
 Maydonni shu yerga torting	Перетащите поле сюда	Drag a field here
-Me'yor	Норма	Reference
+Me'da osti bezi	Поджелудочная железа	Pancreas
 me'yor	норма	ref.
+Me'yor	Норма	Reference
 Me'yor kiritilmagan	Нормы не заданы	No reference ranges set
 Me'yor matnlari	Тексты норм	Reference texts
 Me'yor:	Норма:	Reference:
@@ -1803,6 +1848,9 @@ Moliyaviy hisobotlar	Финансовые отчёты	Financial reports
 Monotsit	Моноцит	Monocyte
 Mos yozuv topilmadi	Подходящих записей нет	No matching records
 Moviy-yashil	Бирюзовый	Teal
+MRT	МРТ	MRI
+MSKT / KT	МСКТ / КТ	MSCT / CT
+MSKT, MRT, rentgen	МСКТ, МРТ, рентген	CT, MRI, X-ray
 Muallif: Jahonbek Murodullayev	Автор: Джахонбек Муродуллаев	Author: Jahonbek Murodullayev
 Muallifga yozish	Написать автору	Write to the author
 Muddat	Срок	Due
@@ -1837,6 +1885,7 @@ Muolaja varag'i	Лист процедур	Procedure sheet
 Muolaja xonasi	Процедурный кабинет	Procedure room
 Muolaja: navbat, bajarildi belgisi	Процедура: очередь, отметка о выполнении	Procedure: queue, done mark
 Muolajadan bir kun oldin	За день до процедуры	One day before procedure
+Muolajalar	Процедуры	Procedures
 Muolajalar bo'yicha	По процедурам	By procedure
 Muolajani tanlang	Выберите процедуру	Select a procedure
 Murojaat boradigan e-mail	E-mail для обращений	E-mail for tickets
@@ -1846,6 +1895,7 @@ Murojaat xabarlari	Сообщения обращений	Ticket messages
 Murojaat yakunlangan	Обращение завершено	The visit is finished
 Murojaat yo'q	Обращений нет	No tickets
 Musbat yoki o'zgargan	Положительный или изменённый	Positive or altered
+Mushak orasiga inyeksiya	Внутримышечная инъекция	Intramuscular injection
 Mutaxassis	Специалист	Specialist
 Mutaxassislar ulushi	Доля специалистов	Specialist shares
 Mutaxassisligi	Специальность	Specialty
@@ -1857,6 +1907,8 @@ MXIK kodi yozilmagan:	Не указан код ИКПУ:	MXIK code missing:
 MySQL yoki MariaDB	MySQL или MariaDB	MySQL or MariaDB
 Nafas	Дыхание	Respiration
 Nafas soni	Частота дыхания	Respiratory rate
+Najas (kal)	Кал	Stool
+Najas idishi	Контейнер для кала	Stool container
 Namuna	Образцы	Samples
 Namuna arxivi	Архив образцов	Sample archive
 Namuna boshqa jo'natmada	Образец в другом отправлении	The sample is in another shipment
@@ -2179,6 +2231,7 @@ Omborni tanlang	Выберите склад	Select a warehouse
 Ommaviy chop etish	Массовая печать	Bulk printing
 Ommaviy tasdiqlash	Массовое подтверждение	Bulk validation
 Ommaviy xabar	Массовая рассылка	Bulk message
+Onkomarkerlar	Онкомаркеры	Tumour markers
 Onlayn	Онлайн	Online
 Onlayn hisob	Онлайн-счёт	Online invoice
 Onlayn hisob yuborilmagan	Онлайн-счета не отправлялись	No online invoices sent
@@ -2214,6 +2267,7 @@ Operatsiyalar bo'yicha	По операциям	By surgery
 Operatsiyani boshlash	Начать операцию	Start surgery
 Operatsiyani rejalashtirish	Запланировать операцию	Schedule surgery
 Operatsiyani yakunlash	Завершить операцию	Finish surgery
+Oqsillar	Белки	Proteins
 Oracle Instant Client ODBC drayveri kerak	Нужен ODBC-драйвер Oracle Instant Client	Oracle Instant Client ODBC driver required
 Oraliq baza	Промежуточная база	Staging database
 Oraliq baza (SQL)	Промежуточная база (SQL)	Staging database (SQL)
@@ -2246,8 +2300,8 @@ Oyma-oy tushum va xarajat	Доходы и расходы по месяцам	Inc
 Oyna yo'q	Окна нет	No window
 Oynalar matnini ruscha va inglizchaga	Тексты окон на русский и английский	Window texts in Russian and English
 Oynani yopib, login va parol bilan kiring. Navbatdagi buyurtmalar o'zi bazaga o'tadi.	Закройте окно и войдите по логину и паролю. Заказы из очереди перейдут в базу сами.	Close the window and sign in. Queued orders will be transferred automatically.
-oynani yopish	закрыть окно	close window
 Oynani yopish	Закрытие окна	Close window
+oynani yopish	закрыть окно	close window
 Paket	Пакет	Package
 Paket narxi (bo'sh = tahlillar yig'indisi)	Цена пакета (пусто = сумма анализов)	Package price (empty = sum of tests)
 Paketdagi tahlillar	Анализы пакета	Tests in the package
@@ -2255,9 +2309,11 @@ Paketdagi {0} ta analiz nofaol, u qo'shilmadi	Неактивных анализ�
 Paketga tahlil qo'shing	Добавьте анализ в пакет	Add a test to the package
 Paketlar	Пакеты	Packages
 Palata	Палата	Ward
+palata	палата	ward
 Palata kiritilmagan. Ma'lumotnomalar, Palatalar bo'limida qo'shing.	Палаты не заведены. Добавьте в Справочниках, раздел «Палаты».	No wards set up. Add them in Directories, "Wards".
 palata №	палата №	ward No.
 Palatalar	Палаты	Wards
+Papilloma / so'gal olib tashlash	Удаление папилломы / бородавки	Papilloma / wart removal
 Papka	Папка	Folder
 Papka yo'li (tarmoq papkasi yoki USB disk ham bo'ladi)	Путь к папке (сетевая папка или USB-диск тоже подходит)	Folder path (a network folder or USB disk also works)
 Papka yo'lini kiriting	Введите путь к папке	Enter the folder path
@@ -2266,6 +2322,7 @@ Papkadan buyurtma fayli olinadi, natija fayl bo'lib yoziladi.	Файл зака�
 Parametr nomi «{0}»: faqat kichik lotin harfi, raqam va _	Имя параметра «{0}»: только строчные латинские буквы, цифры и _	Parameter name "{0}": lowercase Latin letters, digits and _ only
 Parametr qo'shish	Добавить параметр	Add parameter
 Parametrlar: SQL ichida {nom} deb yoziladi	Параметры: в SQL пишутся как {nom}	Parameters: written as {nom} in the SQL
+Parazitar infeksiyalar	Паразитарные инфекции	Parasitic infections
 Parol	Пароль	Password
 Parol almashtirdi	Сменил(а) пароль	Changed password
 Parol juda oddiy. Harf va raqam aralashtiring.	Слишком простой пароль. Смешайте буквы и цифры.	The password is too simple. Mix letters and digits.
@@ -2295,6 +2352,7 @@ Payme yoki Click hisobini telefonga yuborish	Отправить счёт Payme �
 Payshanba	Четверг	Thursday
 PDF blank papkaga	PDF-бланк в папку	PDF report to folder
 PDF saqlash	Сохранить PDF	Save PDF
+Pediatr ko'rigi	Осмотр педиатра	Paediatrician visit
 Planshet, IFA, PZR, qo'lda bajariladigan ishlar	Планшет, ИФА, ПЦР, ручные работы	Plate, ELISA, PCR, manual work
 Pochta xizmatini tanlash	Выбрать почтовый сервис	Choose mail service
 Port	Порт	Port
@@ -2340,6 +2398,12 @@ Pul qaytarish	Возврат денег	Refund
 Puls	Пульс	Pulse
 Punkt	Пункт	Collection point
 Punktdan laboratoriyaga va tashqariga	Из пункта в лабораторию и наружу	From collection points to the lab and outside
+PZR (molekulyar)	ПЦР (молекулярный)	PCR (molecular)
+PZR EDTA (qon)	ПЦР ЭДТА (кровь)	PCR EDTA (blood)
+PZR surtma	ПЦР мазок	PCR swab
+PZR — boshqa	ПЦР — другие	PCR — other
+PZR — gepatitlar	ПЦР — гепатиты	PCR — hepatitis
+PZR — UGI / TORCH	ПЦР — УГИ / TORCH	PCR — UGI / TORCH
 Qabul	Приём	Reception
 Qabul bo'limi	Приёмное отделение	Emergency
 Qabul bo'limi (shoshilinch)	Приёмное отделение (экстренное)	Emergency department
@@ -2368,6 +2432,7 @@ Qadoq kodi	Код упаковки	Package code
 Qadoqda	В упаковке	Per pack
 Qadoqsiz	Без упаковки	Unwrapped
 Qalin	Жирный	Bold
+Qalqonsimon bez gormonlari	Гормоны щитовидной железы	Thyroid hormones
 Qalqonsimon bez UZD	УЗИ щитовидной железы	Thyroid ultrasound
 Qanday	Как	How
 Qanday keldi	Как поступил	Mode of arrival
@@ -2437,6 +2502,7 @@ QC ga qaramay tasdiqlandi	Подтверждено несмотря на QC	Vali
 QC rad etilganda ham tasdiqlash	Подтверждение при отклонённом QC	Validate despite rejected QC
 Qidirish	Поиск	Search
 Qidiruv sharti	Условие поиска	Search query
+Qirma	Соскоб	Scraping
 Qism almashtirildi	Деталь заменена	Part replaced
 Qisman	Частично	Partial
 Qisman tayyor	Частично готов	Partly ready
@@ -2491,6 +2557,8 @@ Qoldiq, to'lovlar va dalolatnomalar	Остаток, платежи и акты	B
 Qoldiqni ko'rish	Просмотр остатков	View stock
 Qolgan	Осталось	Remaining
 Qolganiga bir xil natija	Остальным одинаковый результат	Same result for the rest
+Qon guruhi (izoserologiya)	Группа крови (изосерология)	Blood group (isoserology)
+Qon tahlili	Анализ крови	Blood count
 Qon yo'qotish, ml	Кровопотеря, мл	Blood loss, ml
 Qoniqarli	Удовлетворительно	Satisfactory
 Qopqoq rangi	Цвет крышки	Cap colour
@@ -2555,6 +2623,7 @@ Rejali	Плановая	Elective
 Rejani o'zgartirish	Изменить план	Edit plan
 Rejim	Режим	Mode
 Rentabellik	Рентабельность	Profitability
+Rentgen	Рентген	X-ray
 ro'yxat boshi va oxiri	начало и конец списка	start and end of the list
 Ro'yxat, holat, blank va cheklar	Список, статус, бланки и чеки	List, status, reports and receipts
 Ro'yxatdan o'tish cheki	Чек регистрации	Registration slip
@@ -2625,8 +2694,8 @@ Sarlavhalar (har qatorda bittasi)	Заголовки (по одному в ст�
 Sarlavhalar (har qatorda bittasi, masalan Authorization: Bearer …)	Заголовки (по одному в строке, например Authorization: Bearer …)	Headers (one per line, e.g. Authorization: Bearer …)
 Savolingizni yozing, masalan: chek chiqmayapti	Введите вопрос, например: не печатается чек	Type your question, e.g. receipt does not print
 Sayt	Сайт	Website
-seans	сеансов	sessions
 Seans	Сеанс	Session
+seans	сеансов	sessions
 Seans tugadi	Сеанс завершён	Session ended
 Seans tugagan. Qayta kiring.	Сеанс завершён. Войдите снова.	Session ended. Sign in again.
 Seans yopildi	Сеанс закрыт	Session closed
@@ -2718,6 +2787,7 @@ Shifokor bonuslari	Бонусы врачей	Doctor bonuses
 Shifokor F.I.Sh.	Ф.И.О. врача	Doctor name
 Shifokor ko'rigi	Осмотр врача	Doctor's examination
 Shifokor ko'rsatmasi bilan	По указанию врача	On doctor's advice
+Shifokor konsultatsiyasi	Консультация врача	Doctor's consultation
 Shifokor mutaxassisligi	Специальность врача	Doctor's specialty
 Shifokor qabuli	Приём врача	Doctor visits
 Shifokor qabuli (navbat)	Приём врача (очередь)	Doctor visit (queue)
@@ -2804,6 +2874,12 @@ Sinov rejimi	Тестовый режим	Test mode
 Sinov va oraliq server	Тестовый и промежуточный сервер	Test and staging server
 Sinov xabari	Пробное сообщение	Test message
 Sinov xabari:	Пробное сообщение:	Test message:
+Sitologiya / Gistologiya	Цитология / Гистология	Cytology / Histology
+Sitrat 1:9	Цитрат 1:9	Citrate 1:9
+Sitrat EChT 1:4	Цитрат СОЭ 1:4	Citrate ESR 1:4
+Siydik idishi	Контейнер для мочи	Urine container
+Siydik — biokimyo	Моча — биохимия	Urine — biochemistry
+Siydik — klinik	Моча — клинический	Urine — clinical
 Sizda allaqachon 3 ta yozuv bor. Yangisi uchun avval bittasini bekor qiling.	У вас уже 3 записи. Чтобы записаться снова, отмените одну.	You already have 3 appointments. Cancel one before booking another.
 Sizdagi raqami	Ваш номер	Your number
 Sizga ichki raqam berilmagan. Xodim kartasida yozing.	У вас нет внутреннего номера. Укажите его в карте сотрудника.	You have no extension. Set it on the staff card.
@@ -2894,7 +2970,9 @@ Suhbat raqamini bilish uchun laboratoriya botiga /id deb yozing. Bot murojaatni 
 Summa	Сумма	Amount
 Summa 1 dan {0} gacha bo'lsin	Сумма от 1 до {0}	The amount must be 1 to {0}
 Summani kiriting	Введите сумму	Enter the amount
+Sunnat (sirkumsiziya)	Обрезание (циркумцизия)	Circumcision
 Surtma	Мазок	Swab
+Surtma oynachasi	Предметное стекло, мазок	Smear slide
 t/i (teri ichiga)	в/к (внутрикожно)	ID (intradermal)
 t/o (teri ostiga)	п/к (подкожно)	SC (subcutaneous)
 ta	шт.	items
@@ -2961,6 +3039,7 @@ Takroriy o'lchovlar	Повторные измерения	Repeat measurements
 Takrorlanish	Повторяемость	Repeatability
 Talqin chegaralari	Пограничные значения	Breakpoints
 Talqin chegaralari: EUCAST Excel fayli yoki CSV	Пограничные значения: файл Excel EUCAST или CSV	Breakpoints: EUCAST Excel file or CSV
+Tampon (bak ekma)	Тампон (посев)	Swab (culture)
 Tanaffus	Перерыв	Break
 Tanaffus boshi	Начало перерыва	Break start
 Tanaffus oxiri	Конец перерыва	Break end
@@ -3105,6 +3184,7 @@ Telegrami yo'q bemorga SMS	SMS пациенту без Telegram	SMS to patients 
 Telegrami yo'qlarga e-mail yuborilsin	E-mail тем, у кого нет Telegram	E-mail to those without Telegram
 Telegrami yo'qlarga SMS yuborilsin	SMS тем, у кого нет Telegram	SMS to those without Telegram
 Tepadagi jurnaldan tahlilni tanlang	Выберите анализ в журнале выше	Select a test in the journal above
+Terapevt ko'rigi	Осмотр терапевта	General physician visit
 teri sinamasi, sekin yuborilsin	кожная проба, вводить медленно	skin test, give slowly
 Terminal maydoni	Поле терминала	Terminal field
 Texnik administrator	Технический администратор	Technical administrator
@@ -3124,8 +3204,8 @@ Tizim nomi	Название системы	System name
 Tizim sozlamalari	Настройки системы	System settings
 to'landi	оплачен	paid
 To'landi	Оплачено	Paid
-To'langan	Оплачено	Paid
 to'langan	оплачен	paid
+To'langan	Оплачено	Paid
 To'langan chek sarlavhasi	Заголовок оплаченного чека	Paid receipt title
 To'langani o'zi tekshiriladi va buyurtmaga yoziladi. Oynani yopsangiz ham kuzatish davom etadi.	Оплата проверяется сама и записывается в заказ. Наблюдение продолжится, даже если закрыть окно.	Payment is checked automatically and recorded on the order. Tracking continues even if you close the window.
 To'lanmagan	Не оплачено	Unpaid
@@ -3164,6 +3244,7 @@ To'xtatilgan	Остановлен	Stopped
 to'xtatilgan	остановлен	stopped
 To'xtatish	Остановить	Stop
 Tomchi	Капельница	IV drip
+Tomchilab quyish	Капельное вливание	IV drip infusion
 Topilmadi. Pastdagi maydonlarni to'ldiring, yangi karta ochiladi	Не найдено. Заполните поля ниже, откроется новая карта	Not found. Fill in the fields below to open a new card
 Topilmagan kodlar	Не найденные коды	Codes not found
 Topilmalar	Находки	Findings
@@ -3173,8 +3254,8 @@ Tozalash	Очистить	Clear
 Triaj	Триаж	Triage
 Triaj darajasini tanlang	Выберите степень триажа	Select a triage level
 Trombotsitlar	Тромбоциты	Platelets
-tug'ilgan	дата рождения	date of birth
 Tug'ilgan	Дата рождения	Born
+tug'ilgan	дата рождения	date of birth
 Tug'ilgan sana	Дата рождения	Date of birth
 Tug'ilgan sana kelajakda bo'lmaydi	Дата рождения не может быть в будущем	The date of birth cannot be in the future
 Tug'ilgan sanani kiriting	Введите дату рождения	Enter the date of birth
@@ -3203,6 +3284,7 @@ Tushum, so'm	Поступления, сум	Income, som
 Tushum: kassa va usul	Поступления: касса и способ	Income: cash desk and method
 Tushunarli	Понятно	Got it
 Tuzatuvchi chora	Корректирующее действие	Corrective action
+Uglevod almashinuvi	Углеводный обмен	Carbohydrate metabolism
 Ulandi, versiya {0}. Birinchi qatorlar: {1} ta	Подключено, версия {0}. Первых строк: {1}	Connected, version {0}. First rows: {1}
 Ulangan	Подключён	Connected
 ulangan	подключён	linked
@@ -3221,6 +3303,7 @@ Ulanmadi:	Не подключилось:	Not connected:
 ulanmagan	не подключён	not linked
 Ularga qo'yiladi	Им ставится	They are set to
 Ularning nomi (MSH-5)	Их имя (MSH-5)	Their name (MSH-5)
+Ultratovush (UZI)	Ультразвук (УЗИ)	Ultrasound
 Ulush 0 dan 100% gacha bo'lsin	Доля от 0 до 100%	The share must be 0 to 100%
 Ulush foizi	Процент доли	Share, %
 Ulush foizlari	Проценты доли	Share percentages
@@ -3261,6 +3344,7 @@ Uyga chiqdi	Выписан домой	Discharged home
 Uyga ruxsat berildi	Разрешено домой	Discharged home
 Uyga yoki rad	Домой или отказ	Home or refused
 UZD xonasi	Кабинет УЗИ	Ultrasound room
+UZI va dopler	УЗИ и допплер	Ultrasound and Doppler
 UZI, MSKT, EKG: navbat va xulosa shablonlari	УЗИ, МСКТ, ЭКГ: очередь и шаблоны заключений	Ultrasound, CT, ECG: queue and conclusion templates
 v/i (vena ichiga)	в/в (внутривенно)	IV (intravenous)
 V/i sedatsiya	В/в седация	IV sedation
@@ -3268,6 +3352,7 @@ v/i tomchi	в/в капельно	IV drip
 va yana	и ещё	and also
 va yana {0} ta	и ещё {0}	and {0} more
 Vafot etdi	Скончался	Died
+Vaksinatsiya	Вакцинация	Vaccination
 Valyuta	Валюта	Currency
 Valyuta kurslari	Курсы валют	Exchange rates
 Valyutada	В валюте	In currency
@@ -3290,9 +3375,12 @@ Vazifa matnini yozing	Введите текст задачи	Enter the task text
 Vazifa yo'q	Задач нет	No tasks
 Vazifalar	Задачи	Tasks
 Vazifani faqat bergan kishi o'zgartiradi	Задачу меняет только тот, кто её дал	Only the person who assigned the task can change it
+Vena ichiga inyeksiya	Внутривенная инъекция	Intravenous injection
 Venadan	Из вены	Venous
 Versiya	Версия	Version
 Versiyalar	Версии	Versions
+Virusli gepatitlar	Вирусные гепатиты	Viral hepatitis
+Vitaminlar	Витамины	Vitamins
 Webhook imzo kaliti	Ключ подписи webhook	Webhook signing key
 WHONET fayli	Файл WHONET	WHONET file
 WHONET kodi	Код WHONET	WHONET code
@@ -3499,8 +3587,8 @@ Yorliqdagi maydonlar	Поля на этикетке	Label fields
 Yorliqlar	Этикетки	Labels
 Yorliqni yuborish usuli	Способ отправки этикетки	Label output method
 Yorug'	Светлый	Light
-yosh	лет	years
 Yosh	Возраст	Age
+yosh	лет	years
 Yosh guruhi	Возрастная группа	Age group
 Yosh va jins	Возраст и пол	Age and sex
 Yoshdan (18, 6 oy, 28 kun)	С возраста (18, 6 oy, 28 kun)	From age (18, 6 oy, 28 kun)
@@ -3521,8 +3609,8 @@ Yotqizishga ko'rsatma yo'q	Нет показаний к госпитализац
 Yozib qidiring	Введите для поиска	Type to search
 Yozildi	Записано	Saved
 Yozildingiz	Вы записаны	You are booked
-Yozilgan	Записанный	Recorded
 yozilgan	записан	booked
+Yozilgan	Записанный	Recorded
 Yozilgan holatiga	В состояние «записан»	Back to booked
 Yozilgan matn shablon bilan almashtirilsinmi?	Заменить написанный текст шаблоном?	Replace the text with the template?
 Yozilish	Запись	Booking
@@ -3564,6 +3652,7 @@ Yuqori kontrast	Высокий контраст	High contrast
 Yuqori yig'indi	Верхняя сумма	Upper sum
 Yuqoriga	Вверх	Up
 Zamburug'	Гриб	Fungus
+Zardob, gelli	Сыворотка, гель	Serum, gel
 Zardob, ivituvchi	Сыворотка, активатор	Serum, clot activator
 zarur bo'lganda	при необходимости	as needed
 Zarur bo'lganda	При необходимости	As needed
@@ -3600,8 +3689,11 @@ Zona, mm	Зона, мм	Zone, mm
 {0} hisobot, smena №{1}	{0}-отчёт, смена №{1}	{0} report, shift No. {1}
 {0} kechikkan	{0} просрочено	{0} overdue
 {0} kela olmasligini bildirdi: {1}, {2:dd.MM HH:mm}	{0} не сможет прийти: {1}, {2:dd.MM HH:mm}	{0} cannot come: {1}, {2:dd.MM HH:mm}
+{0} kun	{0} дн.	{0} days
 {0} kundan eski buyurtmani o'zgartirish uchun alohida huquq kerak	Для изменения заказа старше {0} дней нужно отдельное право	Editing orders older than {0} days needs a separate permission
+{0} kunlik	{0} дн.	{0} days
 {0} ml {1}	{0} мл {1}	{0} ml {1}
+{0} oylik	{0} мес.	{0} months
 {0} seans tayinlandi	Назначено сеансов: {0}	{0} sessions prescribed
 {0} so'm yana qarz bo'lib yoziladi. Sababi: {1}	{0} сум снова станет долгом. Причина: {1}	{0} som becomes debt again. Reason: {1}
 {0} so'm, kurs {1} ({2})	{0} сум, курс {1} ({2})	{0} som, rate {1} ({2})
@@ -3644,6 +3736,7 @@ Zona, mm	Зона, мм	Zone, mm
 {0} ta xabar navbatga qaytdi	Возвращено в очередь: {0}	{0} messages returned to the queue
 {0} ta yozuv	Записей: {0}	{0} records
 {0} ta yozuv buzilgan, birinchisi №{1}. Jurnalga tashqaridan tegilgan.	Повреждено записей: {0}, первая №{1}. В журнал вмешались извне.	{0} records are corrupted, the first is No. {1}. The log was tampered with.
+{0} yosh	{0} лет	{0} years
 {0} yozuv tekshirildi. Hammasi butun, hech biri keyin o'zgartirilmagan.	Проверено записей: {0}. Все целы, ни одна не изменена задним числом.	{0} records checked. All intact, none altered afterwards.
 {0} {1} so'm	{0} {1} сум	{0} {1} som
 {0} – {1}, {2} kun	{0} – {1}, {2} дн.	{0} – {1}, {2} days

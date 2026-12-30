@@ -26,7 +26,9 @@ public static class Api
         using (r) { if ((int)r.StatusCode == 403) throw new ApiError("Bu tarmoqdan ulanishga ruxsat yo'q", "net"); if (!r.IsSuccessStatusCode) throw new ApiError("Server javob bermadi: " + (int)r.StatusCode, "net"); Stream s = await r.Content.ReadAsStreamAsync(); if (r.Headers.Contains("X-Z")) s = new BrotliStream(s, CompressionMode.Decompress); using var rd = new StreamReader(s, Encoding.UTF8); var o = Rec.Parse(await rd.ReadToEndAsync()); if (o.B("ok")) return o["d"]; if (o.S("code") == "login" && retry && await Resume()) return await Call(m, a, false); throw new ApiError(o.S("err"), o.S("code")); }
     }
     public static async Task<Rec> R(string m, params object?[] kv) => await C(m, kv) as Rec ?? new(); public static async Task<List<Rec>> L(string m, params object?[] kv) => (await C(m, kv) as List<object?>)?.OfType<Rec>().ToList() ?? new();
-    static async Task In(Rec me) { Me = me; Token = me.S("token"); Trust(); Boot = await R(Kind != "" ? "cab.boot" : "sys.boot"); }
+    static async Task In(Rec me) { Me = me; Token = me.S("token"); Trust(); Boot = await R(Kind != "" ? "cab.boot" : "sys.boot"); await Names(); }
+    /// <summary>Tahlil va bo'lim nomlari tanlangan tilda (katalogda ruscha yoki inglizcha nomi bo'lsa).</summary>
+    public static async Task Names() { Til.Names = new(); if (Til.Lang is "ru" or "en" && Token != "") try { Til.Names = (await R(Kind != "" ? "cab.names" : "sys.names", "lang", Til.Lang)).ToDictionary(p => p.Key, p => Val.S(p.Value)); } catch (ApiError) { } }
     static string Dev => "Telefon, " + Environment.MachineName; const string Ver = "mobil";
     public static async Task Login(string l, string p) { Token = ""; await In(await R("auth.login", "login", l, "pass", p, "host", Dev, "ver", Ver)); Put("kirish", Rec.Of("t", "x", "l", l, "p", Plat.Protect(p))); }
     public static async Task Enter(string kind, string phone, string code) { Token = ""; var me = await R("cab.enter", "kind", kind, "phone", phone, "code", code, "host", Dev, "ver", Ver); await In(me); Put("kirish", Rec.Of("t", kind, "l", phone, "p", Plat.Protect(me.S("dev")))); }

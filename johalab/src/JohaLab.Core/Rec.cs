@@ -170,9 +170,9 @@ public static class Dt
     public static string Age(long dob, DateTime? at = null)
     {
         if (FromYmd(dob) is not { } b) return ""; var t = (at ?? DateTime.Today).Date; if (t < b) return "";
-        int y = t.Year - b.Year; if (b.AddYears(y) > t) y--; if (y >= 3) return y + " yosh";
-        int m = (t.Year - b.Year) * 12 + t.Month - b.Month; if (b.AddMonths(m) > t) m--; if (m >= 1) return m >= 24 ? y + " yosh" : m + " oylik";
-        return (int)(t - b).TotalDays + " kunlik";
+        int y = t.Year - b.Year; if (b.AddYears(y) > t) y--; if (y >= 3) return Til.F($"{y} yosh");
+        int m = (t.Year - b.Year) * 12 + t.Month - b.Month; if (b.AddMonths(m) > t) m--; if (m >= 1) return m >= 24 ? Til.F($"{y} yosh") : Til.F($"{m} oylik");
+        return Til.F($"{(int)(t - b).TotalDays} kunlik");
     }
     public static long DayStart(DateTime d) => Unix(d.Date);
 }

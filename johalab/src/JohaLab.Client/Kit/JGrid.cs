@@ -13,7 +13,9 @@ public sealed class GCol
 {
     public string Key = "", Title = "", Fmt = ""; public double W = 100; public bool Flex, Hidden, Bold, Edit; public char Al = 'l'; public Func<Rec, string>? Text; public Func<Rec, string?>? Fg; public Action<DrawingContext, Rect, Rec, JGrid>? Paint; public Func<Rec, List<string>?>? Choices; public Func<Rec, object?>? Sort; public Func<Rec, bool>? CanEdit;
     public GCol(string key, string title, double w, string fmt = "") { Key = key; Title = title; W = fmt == "dt" ? Math.Max(w, 128) : w; Fmt = fmt; if (fmt is "money" or "num" or "int" or "pct") Al = 'r'; }
-    public string Show(Rec r) => Text != null ? Til.Q(Text(r)) : Fmt == "" ? r.S(Key) : Export.Text(r[Key], Fmt); internal double X, Wd; internal bool Own;
+    /// <summary>Tahrirlanadigan katak va natija qiymati hech qachon tarjima qilinmaydi: ekrandagi matn bazaga qaytib yozilishi mumkin.</summary>
+    bool Raw => Edit || Key is "val" or "txt" or "last" or "prev";
+    public string Show(Rec r) => Til.Lang == "uz" ? Text != null ? Text(r) : Fmt == "" ? r.S(Key) : Export.Text(r[Key], Fmt) : Raw ? Text != null ? Text(r) : Fmt == "" ? r.S(Key) : Export.Text(r[Key], Fmt) : Key == "age" ? Til.M(Text != null ? Text(r) : r.S(Key)) : Text != null ? Til.Q(Text(r)) : Fmt == "" ? Til.Q(r.S(Key)) : Export.Text(r[Key], Fmt); internal double X, Wd; internal bool Own;
 }
 
 /// <summary>Zich ish jadvali: o'zi chizadi, minglab qatorda ham tez. Klaviatura, saralash, guruh, belgilash, tahrirlash, ustunlarni sozlash.</summary>
@@ -85,7 +87,7 @@ public sealed class JGrid : Grid
                     c.DrawLine(ln, new Point(0, y + g.RowH - .5), new Point(w, y + g.RowH - .5));
                 }
             if (g.view.Count == 0 && !g.busy) { var t = Dw.Ft(Tr.T(g.Empty), Dw.Tf, 13, ink2); t.MaxTextWidth = Math.Max(60, w - 60); t.TextAlignment = TextAlignment.Center; c.DrawText(t, new Point(30, HH + Math.Max(24, g.BodyH * .3))); }
-            if (g.Total != null) { double y = h - g.RowH; c.FillRectangle(g.Br("Tray"), new Rect(0, y, w, g.RowH)); c.DrawLine(new Pen(g.Br("Line"), 1), new Point(0, y + .5), new Point(w, y + .5)); foreach (var q in vis) if (g.Total[q.Key] != null) Dw.Txt(c, Export.Text(g.Total[q.Key], q.Fmt), new Rect(q.X - g.ox + 8, y, q.Wd - 14, g.RowH), Dw.Tb, 13, ink, q.Al); }
+            if (g.Total != null) { double y = h - g.RowH; c.FillRectangle(g.Br("Tray"), new Rect(0, y, w, g.RowH)); c.DrawLine(new Pen(g.Br("Line"), 1), new Point(0, y + .5), new Point(w, y + .5)); foreach (var q in vis) if (g.Total[q.Key] != null) Dw.Txt(c, Til.Q(Export.Text(g.Total[q.Key], q.Fmt)), new Rect(q.X - g.ox + 8, y, q.Wd - 14, g.RowH), Dw.Tb, 13, ink, q.Al); }
             if (g.ShowHead)
             {
                 c.FillRectangle(g.Br("Tray"), new Rect(0, 0, w, g.HeadH)); if (g.Checks && !g.NoAll) { bool all = g.Marked.Count > 0 && g.Marked.Count >= g.Shown.Count(g.Cm); var bx = new Rect(12.5 - g.ox, (g.HeadH - 15) / 2 + .5, 14, 14); c.DrawRectangle(all ? acc : null, new Pen(all ? acc : ink3, 1.2), bx, 3, 3); if (all) Ico.Draw(c, "check", bx.Inflate(-1), Brushes.White, 3.2); }
