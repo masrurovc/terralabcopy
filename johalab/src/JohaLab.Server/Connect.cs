@@ -34,7 +34,7 @@ public sealed class Connect(Server s)
     /// <summary>Navbatdagi bitta hodisani yuboradi. Xato bo'lsa navbat keyinroq qayta urinadi.</summary>
     public async Task Send(Rec m)
     {
-        var k = s.Db.Read(x => x.Get("links", Val.L(m["addr"]))); if (k == null || !k.B("active")) throw new Exception("!Ulanish o'chirilgan"); var cfg = Cfg(k); var ev = m.S("kind"); var mb = new Rec(); foreach (var (a, b) in Map(k, true)) mb[a] = b; var d = s.Db.Read(x => Data(s, x, m.L("order_id"), mb)); d["event"] = ev; foreach (var (a, b) in Rec.Parse(m.S("text") == "" ? "{}" : m.S("text"))) d[a] = b; string info; try { info = await Out(k, cfg, d, ev); } catch (Exception e) { s.Db.Write(x => { Log(x, k.L("id"), "out", false, d.S("no"), Msg(e)); return 0; }); State(k, "err", Msg(e)); throw; } s.Db.Write(x => { Log(x, k.L("id"), "out", true, d.S("no"), info); return 0; }); State(k, "on");
+        var k = s.Db.Read(x => x.Get("links", Val.L(m["addr"]))); if (k == null || !k.B("active")) throw new Exception("!Ulanish o'chirilgan"); var cfg = Cfg(k); var ev = m.S("kind"); var mb = new Rec(); foreach (var (a, b) in Map(k, true)) mb[a] = b; var d = m.L("order_id") > 0 ? s.Db.Read(x => Data(s, x, m.L("order_id"), mb)) : new Rec(); d["event"] = ev; foreach (var (a, b) in Rec.Parse(m.S("text") == "" ? "{}" : m.S("text"))) d[a] = b; string info; try { info = await Out(k, cfg, d, ev); } catch (Exception e) { s.Db.Write(x => { Log(x, k.L("id"), "out", false, d.S("no"), Msg(e)); return 0; }); State(k, "err", Msg(e)); throw; } s.Db.Write(x => { Log(x, k.L("id"), "out", true, d.S("no"), info); return 0; }); State(k, "on");
     }
     async Task<string> Out(Rec k, Rec cfg, Rec d, string ev)
     {

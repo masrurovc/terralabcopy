@@ -13,5 +13,7 @@
     <EnableWindowsTargeting>true</EnableWindowsTargeting>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <NoWarn>$(NoWarn);CS8618;CS8602;CS8604;CS8600;CS8603;CS8619;CS8620;CS8625;CA1416;NU1701;NU1903;CS0618</NoWarn>
+    <!-- Sotiladigan nusxa uchun: dotnet publish -p:LitsenziyaShart=true. Shunda litsenziyasiz faqat 30 kun ishlaydi -->
+    <DefineConstants Condition="'$(LitsenziyaShart)' == 'true'">$(DefineConstants);LITSENZIYA_SHART</DefineConstants>
   </PropertyGroup>
 </Project>

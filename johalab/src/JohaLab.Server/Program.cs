@@ -39,12 +39,13 @@ app.MapPost("/rpc", async (HttpContext h) =>
 {
     h.Response.ContentType = "application/octet-stream"; Rec q; string ip = h.Connection.RemoteIpAddress?.MapToIPv4().ToString() ?? "";
     try { Stream body = h.Request.Body; if (h.Request.Headers["X-Z"] == "1") body = new BrotliStream(body, CompressionMode.Decompress); q = (await JsonSerializer.DeserializeAsync<Rec>(body, J.Opt, h.RequestAborted))!; } catch { h.Response.StatusCode = 400; return; }
-    if (!Net_.Allowed(srv.Cached("net_allow"), h.Connection.RemoteIpAddress)) { h.Response.StatusCode = 403; return; }
+    bool inside = Net_.Allowed(srv.Cached("net_allow"), h.Connection.RemoteIpAddress); if (!inside && srv.Cached("cab_out") != "1") { h.Response.StatusCode = 403; return; }
     var m = q.S("m"); var a = q.R("a") ?? new Rec(); object? res; Rec outp;
     try
     {
         var u = srv.Auth(h.Request.Headers["X-T"]);
-        if (m == "auth.login") res = srv.Login(a, ip);
+        if (!inside && m != "auth.login" && u?.Kind is null or "" && !(m is "cab.code" or "cab.enter" or "cab.resume") && !inside) { h.Response.StatusCode = 403; return; } // ro'yxatdan tashqari manzilga faqat kabinet ochiq
+        if (m == "auth.login") { var lr = srv.Login(a, ip); if (!inside && lr.S("kind") == "") { srv.Sessions.TryRemove(lr.S("token"), out _); throw new JohaException("Xodimlar faqat ruxsat etilgan manzildan kiradi", "deny"); } res = lr; }
         else if (m == "sys.wait") { if (u == null) throw new JohaException("Seans tugagan. Qayta kiring.", "login"); var (rev, t) = await srv.Bus.Wait(a.L("rev"), 25000, h.RequestAborted); res = Rec.Of("rev", rev, "topics", t); }
         else { await gate.WaitAsync(h.RequestAborted); try { res = await Task.Run(() => srv.Call(m, a, u)); } finally { gate.Release(); } }
         outp = Rec.Of("ok", true, "d", res);

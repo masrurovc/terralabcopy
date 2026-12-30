@@ -25,4 +25,5 @@
     <EmbeddedResource Include="Seed/models.json" LogicalName="models.json" />
     <EmbeddedResource Include="Seed/klinika.json" LogicalName="klinika.json" />
   </ItemGroup>
+  <ItemGroup><EmbeddedResource Include="../../docs/QOLLANMA.txt" LogicalName="qollanma.txt" /></ItemGroup>
 </Project>

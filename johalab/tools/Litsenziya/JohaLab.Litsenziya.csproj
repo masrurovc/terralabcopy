@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><AssemblyName>JohaLAB.Litsenziya</AssemblyName><RootNamespace>JohaLab</RootNamespace></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/JohaLab.Core/JohaLab.Core.csproj" /></ItemGroup>
+</Project>

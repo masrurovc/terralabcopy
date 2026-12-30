@@ -142,7 +142,8 @@ public static class Schema
         T("stock", "Qoldiq", "wh_id:I", "lot_id:I", "item_id:I", "qty:N").Pk("wh_id,lot_id");
         T("norms", "Sarf me'yorlari", "test_id:I", "item_id:I", "qty:N", "per_run=0:B").Ix("test_id");
         // ---- xodim va tizim ----
-        T("users", "Xodimlar", "login*", "name*", "pos:T", "role_id:I", "branch_id:I", "all_branches=0:B", "depts:J", "extra:J", "deny:J", "salt:T", "hash:T", "must=0:I", "phone:T", "tg_chat:I", "sign:T", "active=1:B", "last:S", "fails=0:I", "locked:S", "pass_at:S", "prefs:J", "spec:T", "share=0:N", "ext:T").Ix("u:login");
+        T("users", "Xodimlar", "login*", "name*", "pos:T", "role_id:I", "branch_id:I", "all_branches=0:B", "depts:J", "extra:J", "deny:J", "salt:T", "hash:T", "must=0:I", "phone:T", "tg_chat:I", "sign:T", "active=1:B", "last:S", "fails=0:I", "locked:S", "pass_at:S", "prefs:J", "spec:T", "share=0:N", "ext:T", "org_id:I", "doctor_id:I").Ix("u:login");
+        T("cab_devs", "Kabinet qurilmalari", "at:S", "last:S", "kind:T", "phone:T", "hash:T", "name:T").Ix("hash");
         T("roles", "Lavozimlar", "code:T", "name*", "perms:J", "sys=0:B");
         T("timesheet", "Tabel", "user_id:I", "day:D", "in_at:S", "out_at:S", "note:T", "kind=0:I").Ix("u:user_id,day");
         T("tasks", "Vazifalar", "at:S", "text*", "note:X", "from_id:I", "to_id:I", "check_id:I", "due:S", "status=0:I", "done:S", "order_id:I").Ix("to_id,status");
@@ -154,6 +155,8 @@ public static class Schema
         T("translations", "Tarjimalar", "src:T", "ru:T", "en:T").Ix("u:src");
         T("sqls", "Qo'shimcha ustun, shart va so'rovlar", "kind:T", "place:T", "grp:T", "name*", "note:T", "sql:X", "params:J", "roles:J", "w=120:I", "fmt:T", "sort=0:I", "active=1:B", "by:I", "at:S");
         T("forms", "Hisobot shakllari", "name*", "note:T", "period=1:I", "roles:J", "active=1:B", "by:I", "at:S");
+        T("tickets", "Yordam murojaatlari", "at:S", "user_id:I", "title:T", "prio=0:I", "state=0:I", "last:S", "seen:S").Ix("user_id");
+        T("ticket_msgs", "Murojaat xabarlari", "ticket_id:I", "at:S", "by:I", "side=0:I", "name:T", "text:X", "ext:T").Ix("ticket_id", "ext");
         T("saved", "Saqlangan ko'rinishlar", "user_id:I", "kind:T", "name:T", "data:J").Ix("kind");
         T("epays", "Onlayn to'lovlar", "at:S", "order_id:I", "prov:T", "amount:M", "phone:T", "ext:T", "pay_id:T", "state=0:I", "checked:S", "paid:S", "by:I", "note:T").Ix("state,at", "order_id");
         T("fiscals", "Fiskal cheklar", "at:S", "order_id:I", "kind=0:I", "sum:M", "ok=0:B", "num:T", "sign:T", "term:T", "url:T", "err:T", "raw:X", "by:I").Ix("order_id");

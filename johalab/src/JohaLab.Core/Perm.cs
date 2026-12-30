@@ -48,6 +48,7 @@ public static class Perm
         ("callop", "Operator", P("ord.view pat.view pat.edit pat.contacts cl.appt cl.queue")),
         ("quality", "Sifat menejeri", P("qc.* an.view rep.lab sys.audit sys.tasks")),
         ("tech", "Texnik administrator", P("an.* sys.settings sys.backup sys.audit sys.api dir.blanks")),
+        ("partner", "Hamkor yoki shifokor kabineti", Array.Empty<string>()),
         ("manager", "Klinika menejeri", P("ord.* pat.* res.view res.print res.send fin.pay fin.org fin.bonus cl.* inv.view rep.* dir.prices dir.partners sys.tasks sys.timesheet")),
     };
 }
