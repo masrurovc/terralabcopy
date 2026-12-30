@@ -278,12 +278,13 @@ TerraLab'da bular borligi ochiq manbalardan topilmagan. Bu TerraLab'da yo'q dega
 - Probirka skanerlansa o'zi qabul qilinib, natija maydoni ochiladi
 - Ichki PDF ko'ruvchi: qidirish, kattalashtirish, sahifa tanlab chop etish
 - Server manzili almashsa, mijoz uni sertifikat izi bo'yicha qayta topadi
+- Natijaga tushib qolgan shtrix-kod qoldig'i jadvalda ham, serverda ham rad etiladi; boshqa xodimning o'zgarishi yozilayotgan qiymatni uzmaydi
 
 ## Nima sinalgan
 
 | Nima | Qanday | Natija |
 |---|---|---|
-| Hisob-kitob, qoidalar, ulanishlar | 1105 ta avtomatik sinov, 10 to'plam | hammasi o'tdi |
+| Hisob-kitob, qoidalar, ulanishlar | 1114 ta avtomatik sinov, 10 to'plam | hammasi o'tdi |
 | Bemorning yo'li | Registrator yozadi, kassir to'lov oladi, laborant probirkani skanerlaydi: uch alohida hisob bilan, sichqoncha va klaviatura orqali | o'tdi |
 | Lavozimlar | 24 lavozim hisobi bilan kirildi, har birining hamma oynasi ochildi | hech birida ortiqcha oyna yo'q, xatosiz |
 | Serverni topish | Ajratilgan tarmoqlarda: bitta tarmoq, VPN orqali, UDP yopilgan VPN, server manzili almashgan | to'rttasida ham topildi, 0,5–7,7 s |

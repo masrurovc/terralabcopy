@@ -303,6 +303,8 @@ Muallif: Jahonbek Murodullayev
   PISTOLET. USB pistolet klaviatura kabi ishlaydi, drayver kerak emas. Kod oxirida Enter yuborsin
   (ko'pchilik modelda boshidan shunday). Code 128 o'qiy olishi kerak.
   Skanerlaganda o'zi qabul qilinmasin desangiz: Sozlamalar > Ish qoidalari.
+  Natija yozayotganda ham skanerlash mumkin: yozganingiz saqlanadi, yangi probirka ochiladi. Kod natijaga
+  qo'shilib qolsa, dastur uni yozmaydi va aytadi: qiymatni qaytadan yozing.
 
 
 18. BLANK, CHEK, TALON VA YORLIQ KO'RINISHI

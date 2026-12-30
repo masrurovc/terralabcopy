@@ -4200,3 +4200,8 @@ Manzil va telefon	Адрес и телефон	Address and phone
 Oddiy	Обычный	Regular
 Laboratoriyada skanerlangan probirka o'zi qabul qilinsin	Пробирка, отсканированная в лаборатории, принимается автоматически	Receive a tube automatically when it is scanned in the laboratory
 Bot ulanmaguncha natija Telegramga bormaydi, chekdagi QR kod faqat laboratoriya ichida ishlaydi. Sozlamalar oynasida bot kalitini yozing	Пока бот не подключён, результат не придёт в Telegram, а QR-код на чеке работает только внутри лаборатории. Укажите ключ бота в настройках	Until the bot is connected, results do not reach Telegram and the receipt QR code works only inside the laboratory. Enter the bot key in Settings
+Skaner yozuvi uzilib qoldi, natija yozilmadi. Qaytadan skanerlang	Запись сканера прервалась, результат не записан. Отсканируйте ещё раз	The scanner input was interrupted and no result was saved. Scan again
+Qiymatga shtrix-kod raqami qo'shilib qolgan, natija yozilmadi. Qiymatni qaytadan yozing	К значению добавились цифры штрихкода, результат не записан. Введите значение заново	Barcode digits were added to the value and no result was saved. Enter the value again
+Zaxira paroli noto'g'ri	Неверный пароль резервной копии	Wrong backup password
+Zaxira fayli buzuq yoki JohaLAB bazasi emas	Файл резервной копии повреждён или это не база JohaLAB	The backup file is damaged or is not a JohaLAB database
+Zaxira ochilmadi: parol noto'g'ri yoki fayl buzuq	Копия не открылась: неверный пароль или файл повреждён	The backup did not open: wrong password or damaged file
