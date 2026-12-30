@@ -34,6 +34,8 @@
   <Style Selector="Button.chrome:pressed /template/ ContentPresenter"><Setter Property="Background" Value="#26398A"/><Setter Property="Foreground" Value="White"/></Style>
   <Style Selector="Button.chrome.on /template/ ContentPresenter"><Setter Property="Background" Value="#1C2C6B"/><Setter Property="Foreground" Value="White"/></Style>
   <Style Selector="Button.chrome.x:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#D11F3E"/></Style>
+  <Style Selector="Button.tabx"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="CornerRadius" Value="3"/><Setter Property="Foreground" Value="#7F93D6"/></Style>
+  <Style Selector="Button.tabx:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#D11F3E"/><Setter Property="Foreground" Value="White"/></Style>
   <Style Selector="Button.menu"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="HorizontalAlignment" Value="Stretch"/><Setter Property="HorizontalContentAlignment" Value="Left"/><Setter Property="Height" Value="34"/><Setter Property="Padding" Value="10,0"/></Style>
   <Style Selector="Button.menu:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Sel}"/></Style>
 
@@ -52,6 +54,7 @@
   <Style Selector="CheckBox"><Setter Property="MinHeight" Value="26"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="Padding" Value="7,0,0,0"/><Setter Property="VerticalContentAlignment" Value="Center"/></Style>
   <Style Selector="RadioButton"><Setter Property="MinHeight" Value="26"/></Style>
   <Style Selector="ToolTip"><Setter Property="Background" Value="#071036"/><Setter Property="Foreground" Value="White"/><Setter Property="BorderThickness" Value="0"/><Setter Property="CornerRadius" Value="3"/><Setter Property="Padding" Value="9,6"/><Setter Property="MaxWidth" Value="380"/></Style>
+  <Style Selector="FlyoutPresenter"><Setter Property="Background" Value="{DynamicResource Paper}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="CornerRadius" Value="4"/><Setter Property="Padding" Value="6"/><Setter Property="MaxWidth" Value="560"/></Style>
   <Style Selector="MenuFlyoutPresenter, ContextMenu"><Setter Property="Background" Value="{DynamicResource Paper}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="CornerRadius" Value="4"/><Setter Property="Padding" Value="4"/></Style>
   <Style Selector="MenuItem"><Setter Property="Padding" Value="10,6"/><Setter Property="FontSize" Value="13"/></Style>
   <Style Selector="TabControl"><Setter Property="Padding" Value="0"/></Style>
@@ -63,4 +66,5 @@
   <Style Selector="ListBoxItem"><Setter Property="Padding" Value="8,5"/><Setter Property="CornerRadius" Value="3"/></Style>
   <Style Selector="ListBoxItem:selected /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Sel}"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Style>
   <Style Selector="ScrollBar"><Setter Property="AllowAutoHide" Value="False"/></Style>
+  <Style Selector="ScrollViewer"><Setter Property="AllowAutoHide" Value="False"/></Style>
 </Styles>

@@ -102,5 +102,5 @@ public sealed partial class Server
         });
         Sessions[s.Token] = s; return Me(s);
     }
-    public Rec Me(Session s) => Rec.Of("token", s.Token, "id", s.User, "name", s.Name, "role", s.RoleName, "perms", s.Perms.ToList(), "branch", s.Branch, "allBranches", s.AllBranches, "depts", s.Depts.ToList(), "must", s.Must, "server", Environment.MachineName);
+    public Rec Me(Session s) => Rec.Of("token", s.Token, "id", s.User, "name", s.Name, "role", s.RoleName, "perms", s.Perms.ToList(), "branch", s.Branch, "allBranches", s.AllBranches, "depts", s.Depts.ToList(), "must", s.Must, "server", Environment.MachineName, "server_ver", typeof(Server).Assembly.GetName().Version!.ToString(3));
 }

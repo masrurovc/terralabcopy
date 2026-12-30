@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><RootNamespace>JohaLab.Shots</RootNamespace><ServerGarbageCollection>false</ServerGarbageCollection></PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Avalonia.Headless" Version="11.3.24" />
+    <ProjectReference Include="../../src/JohaLab.Client/JohaLab.Client.csproj" />
+  </ItemGroup>
+</Project>

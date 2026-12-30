@@ -112,7 +112,7 @@ public static class Docs
                     {
                         double lh = b.D("h", 44); if (b.B("logo")) { if (cl.S("logo") != "") Img(doc.C, cl.S("logo"), m, y, lh * 2.2, lh); else DrawMark(doc.C, m, y, lh * 0.95); }
                         double tx = m + (b.B("logo") ? (cl.S("logo") != "" ? lh * 2.2 + 8 : lh * 1.45 + 8) : 0); T(doc.C, cl.S("name", "Laboratoriya"), tx, y + 14, Semi, 14, Navy);
-                        double yy = y + 27; foreach (var s in new[] { cl.S("address"), string.Join("   ", new[] { cl.S("phone"), cl.S("email"), cl.S("site") }.Where(s => s != "")), cl.S("license") }.Where(s => s != "")) { yy = Tb(doc.C, s, tx, yy, m + w - tx, Reg, 8, Mute, 1.35); }
+                        double yy = y + 27; foreach (var s in new[] { cl.S("address"), string.Join("   ", new[] { cl.S("phone"), cl.S("email"), cl.S("site") }.Where(s => s != "")), cl.S("license") is { Length: > 0 } lic && !lic.StartsWith("Lits") && !lic.StartsWith("Лиц") ? "Litsenziya " + lic : cl.S("license") }.Where(s => s != "")) { yy = Tb(doc.C, s, tx, yy, m + w - tx, Reg, 8, Mute, 1.35); }
                         y = Math.Max(y + lh, yy - 6) + 8; R(doc.C, m, y, w, 1.6, acc); y += 14; break;
                     }
                 case "title": T(doc.C, b.S("text", X("title")), m, y + 10, Semi, 13, Navy); y += 22; if (d.B("partial")) { T(doc.C, X("part"), m, y, Med, 8.5, Red); y += 12; } break;
@@ -237,7 +237,7 @@ public static class Docs
     {
         bool land = t.Cols.Sum(c => c.w) > 620; var doc = new Doc(land ? 297 : 210, land ? 210 : 297); double m = 34, w = doc.W - 2 * m, y = 0, fs = 8; int page = 0; double ws = t.Cols.Sum(c => c.w); var cx = new double[t.Cols.Count + 1]; for (int i = 0; i < t.Cols.Count; i++) cx[i + 1] = cx[i] + t.Cols[i].w / ws * w;
         void Foot() { T(doc.C, "JohaLAB   " + DateTime.Now.ToString("dd.MM.yyyy HH:mm"), m, doc.H - 18, Reg, 7, Mute); T(doc.C, page.ToString(), m + w, doc.H - 18, Reg, 7, Mute, SKTextAlign.Right); }
-        void Head() { double hh = 0; var l = t.Cols.Select((c, i) => Wrap(c.title, Med, 7.5, cx[i + 1] - cx[i] - 7)).ToList(); hh = l.Max(a => a.Count) * 9.5 + 6; R(doc.C, m, y, w, hh, Navy, 2); for (int i = 0; i < t.Cols.Count; i++) { double yy = y + 10; foreach (var s in l[i]) { T(doc.C, s, m + cx[i] + 4, yy, Med, 7.5, SKColors.White); yy += 9.5; } } y += hh + 3; }
+        void Head() { double hh = 0; var l = t.Cols.Select((c, i) => Wrap(c.title, Med, 7.5, cx[i + 1] - cx[i] - 7)).ToList(); hh = l.Max(a => a.Count) * 9.5 + 6; R(doc.C, m, y, w, hh, Navy, 2); for (int i = 0; i < t.Cols.Count; i++) { double yy = y + 10; foreach (var s in l[i]) { bool nm = t.Cols[i].fmt is "money" or "num" or "int" or "pct"; T(doc.C, s, nm ? m + cx[i + 1] - 4 : m + cx[i] + 4, yy, Med, 7.5, SKColors.White, nm ? SKTextAlign.Right : SKTextAlign.Left); yy += 9.5; } } y += hh + 3; }
         void New() { if (page > 0) Foot(); doc.Begin(); page++; y = m; }
         New(); if (clinic != null) { DrawMark(doc.C, m, y - 6, 26); T(doc.C, clinic.S("name"), m + 46, y + 4, Semi, 10, Navy); T(doc.C, string.Join("   ", new[] { clinic.S("address"), clinic.S("phone") }.Where(s => s != "")), m + 46, y + 16, Reg, 7.5, Mute); y += 34; }
         T(doc.C, t.Title, m, y + 10, Semi, 13, Navy); y += 18; if (t.Sub != "") { y = Tb(doc.C, t.Sub, m, y + 7, w, Reg, 8.5, Mute) + 2; } foreach (var s in before ?? new()) y = Tb(doc.C, s, m, y + 7, w, Reg, 9, Navy) + 1; y += 5; if (t.Cols.Count > 0) Head();

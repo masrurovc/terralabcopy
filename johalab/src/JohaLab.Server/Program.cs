@@ -15,10 +15,13 @@ var root = cl.GetValueOrDefault("data") ?? Environment.GetEnvironmentVariable("J
 Directory.CreateDirectory(root); var logDir = Directory.CreateDirectory(Path.Combine(root, "jurnal")).FullName; var logLock = new object();
 void Log(string s) { var l = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "  " + s; lock (logLock) { try { File.AppendAllText(Path.Combine(logDir, "server_" + DateTime.Now.ToString("yyyy-MM") + ".log"), l + "\n"); } catch { } if (Environment.UserInteractive || cl.ContainsKey("console")) Console.WriteLine(l); } }
 AppDomain.CurrentDomain.UnhandledException += (_, e) => Log("KUTILMAGAN XATO: " + e.ExceptionObject);
-int port = int.Parse(cl.GetValueOrDefault("port") ?? "47100");
+int port = int.Parse(cl.GetValueOrDefault("port") ?? cl.GetValueOrDefault("port-save") ?? (File.Exists(Path.Combine(root, "port.txt")) ? File.ReadAllText(Path.Combine(root, "port.txt")).Trim() : "47100"));
 
 if (cl.TryGetValue("restore", out var rf)) { try { Backup.Restore(rf, cl.GetValueOrDefault("pass") ?? "", Path.Combine(root, "baza", "johalab.db")); Console.WriteLine("Baza tiklandi"); } catch (Exception e) { Console.WriteLine("Tiklanmadi: " + e.Message); Environment.Exit(1); } return; }
-if (cl.TryGetValue("agent", out var agentTo)) { await Agent.Run(agentTo, root, cl.GetValueOrDefault("name") ?? Environment.MachineName, cl.GetValueOrDefault("key") ?? "", Log, cl.ContainsKey("console")); return; }
+// Agent kaliti xizmat buyruq satrida emas, himoyalangan papkadagi faylda turadi
+var af = Path.Combine(root, "agent.json"); if (cl.TryGetValue("agent-setup", out var ast)) { File.WriteAllText(af, Rec.Of("server", ast, "name", cl.GetValueOrDefault("name") is { Length: > 0 } an ? an : Environment.MachineName, "key", cl.GetValueOrDefault("key") ?? "").Json()); Console.WriteLine("Agent sozlandi"); return; }
+if (cl.TryGetValue("agent", out var agentTo)) { var ac = File.Exists(af) ? Rec.Parse(File.ReadAllText(af)) : new Rec(); if (agentTo is "1" or "") agentTo = ac.S("server"); if (agentTo == "") { Log("Agent sozlanmagan: JohaLAB.Server.exe --agent-setup=SERVER --name=NOM --key=KALIT"); Environment.Exit(3); } await Agent.Run(agentTo, root, cl.GetValueOrDefault("name") ?? ac.S("name", Environment.MachineName), cl.GetValueOrDefault("key") ?? ac.S("key"), Log, cl.ContainsKey("console")); return; }
+if (cl.ContainsKey("port-save")) { File.WriteAllText(Path.Combine(root, "port.txt"), port.ToString()); return; }
 
 var srv = new Server(root, Log);
 if (cl.TryGetValue("reset-admin", out var np)) { srv.Db.Write(x => { var (s, h) = Server.HashPass(np); x.X("UPDATE users SET salt=?,hash=?,must=1,active=1,locked=NULL,fails=0 WHERE login='admin'", s, h); x.Audit(0, "users", 0, "reset-admin"); return 0; }); Console.WriteLine("admin paroli almashtirildi"); return; }
@@ -63,7 +66,7 @@ public static class Tls
     {
         var f = Path.Combine(root, "server.pfx"); if (!File.Exists(f))
         {
-            using var k = ECDsa.Create(ECCurve.NamedCurves.nistP256); var r = new CertificateRequest("CN=JohaLAB Server", k, HashAlgorithmName.SHA256); var san = new SubjectAlternativeNameBuilder(); san.AddDnsName(Environment.MachineName); san.AddDnsName("localhost"); r.CertificateExtensions.Add(san.Build());
+            using var k = RSA.Create(3072); var r = new CertificateRequest("CN=JohaLAB Server", k, HashAlgorithmName.SHA256, RSASignaturePadding.Pkcs1); var san = new SubjectAlternativeNameBuilder(); san.AddDnsName(Environment.MachineName); san.AddDnsName("localhost"); r.CertificateExtensions.Add(san.Build());
             using var c = r.CreateSelfSigned(DateTimeOffset.UtcNow.AddDays(-2), DateTimeOffset.UtcNow.AddYears(20)); File.WriteAllBytes(f, c.Export(X509ContentType.Pfx));
         }
         return X509CertificateLoader.LoadPkcs12FromFile(f, null, X509KeyStorageFlags.Exportable);

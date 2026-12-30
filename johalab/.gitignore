@@ -1,7 +1,7 @@
+dist/
 bin/
 obj/
-/dist/
-*.user
 *.db
-*.db-wal
-*.db-shm
+*.db-*
+installer/rasm/
+installer/ochirish.nsh

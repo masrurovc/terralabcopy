@@ -28,7 +28,7 @@ public static class Perm
         ("doctor", "Shifokor-laborant", P("ord.view ord.allbranch pat.view res.view res.enter res.edit res.valid res.clinical res.reopen res.restricted res.noresult res.critical res.print res.send res.run res.micro qc.view qc.enter an.view an.apply smp.receive smp.reject rep.lab")),
         ("lab", "Laborant", P("ord.view pat.view smp.receive smp.reject smp.aliquot smp.store res.view res.enter res.edit res.valid res.noresult res.critical res.run res.print qc.view qc.enter an.view an.apply inv.view inv.out rep.lab")),
         ("micro", "Bakteriolog", P("ord.view pat.view smp.receive smp.reject smp.store res.view res.enter res.edit res.valid res.clinical res.noresult res.critical res.run res.print res.micro qc.view qc.enter an.view dir.micro rep.lab")),
-        ("reg", "Registrator", P("ord.view ord.new ord.edit ord.cancel ord.discount pat.view pat.edit pat.contacts smp.collect fin.pay fin.shift res.print res.send")),
+        ("reg", "Registrator", P("ord.view ord.new ord.edit ord.cancel ord.discount pat.view pat.edit pat.contacts smp.collect smp.ship fin.pay fin.shift res.print res.send")),
         ("cash", "Kassir", P("ord.view pat.view pat.contacts fin.pay fin.refund fin.shift fin.expense res.print")),
         ("nurse", "Namuna oluvchi", P("ord.view pat.view smp.collect smp.ship")),
         ("courier", "Kuryer", P("smp.ship")),

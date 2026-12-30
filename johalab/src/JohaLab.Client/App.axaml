@@ -7,8 +7,17 @@
       <x:Double x:Key="ControlContentThemeFontSize">13</x:Double>
       <CornerRadius x:Key="ControlCornerRadius">3</CornerRadius>
       <CornerRadius x:Key="OverlayCornerRadius">4</CornerRadius>
+
+      <ControlTheme x:Key="ScrThumb" TargetType="Thumb"><Setter Property="Template"><ControlTemplate><Border Background="Transparent"><Border Name="b" Margin="2" CornerRadius="4" Background="{DynamicResource Glass}"/></Border></ControlTemplate></Setter>
+        <Style Selector="^:pointerover /template/ Border#b"><Setter Property="Background" Value="{DynamicResource Ink3}"/></Style><Style Selector="^:pressed /template/ Border#b"><Setter Property="Background" Value="{DynamicResource Accent}"/></Style></ControlTheme>
+      <ControlTheme x:Key="ScrPage" TargetType="RepeatButton"><Setter Property="Focusable" Value="False"/><Setter Property="Template"><ControlTemplate><Border Background="Transparent"/></ControlTemplate></Setter></ControlTheme>
+      <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar"><Setter Property="Background" Value="{DynamicResource Tray}"/>
+        <Style Selector="^:vertical"><Setter Property="Width" Value="12"/><Setter Property="Template"><ControlTemplate><Border Background="{TemplateBinding Background}"><Track Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}" Orientation="Vertical" IsDirectionReversed="True" DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"><Track.DecreaseButton><RepeatButton Name="PART_PageUpButton" Theme="{StaticResource ScrPage}"/></Track.DecreaseButton><Track.IncreaseButton><RepeatButton Name="PART_PageDownButton" Theme="{StaticResource ScrPage}"/></Track.IncreaseButton><Thumb Theme="{StaticResource ScrThumb}" MinHeight="28"/></Track></Border></ControlTemplate></Setter></Style>
+        <Style Selector="^:horizontal"><Setter Property="Height" Value="12"/><Setter Property="Template"><ControlTemplate><Border Background="{TemplateBinding Background}"><Track Name="PART_Track" Minimum="{TemplateBinding Minimum}" Maximum="{TemplateBinding Maximum}" Value="{TemplateBinding Value, Mode=TwoWay}" ViewportSize="{TemplateBinding ViewportSize}" Orientation="Horizontal" DeferThumbDrag="{TemplateBinding ScrollViewer.IsDeferredScrollingEnabled}"><Track.DecreaseButton><RepeatButton Name="PART_PageUpButton" Theme="{StaticResource ScrPage}"/></Track.DecreaseButton><Track.IncreaseButton><RepeatButton Name="PART_PageDownButton" Theme="{StaticResource ScrPage}"/></Track.IncreaseButton><Thumb Theme="{StaticResource ScrThumb}" MinWidth="28"/></Track></Border></ControlTemplate></Setter></Style>
+      </ControlTheme>
       <ResourceDictionary.ThemeDictionaries>
         <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#7C88A8"/><SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#7C88A8"/><SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#7C88A8"/>
           <SolidColorBrush x:Key="Ink" Color="#0A1747"/><SolidColorBrush x:Key="Ink2" Color="#46537A"/><SolidColorBrush x:Key="Ink3" Color="#7C88A8"/>
           <SolidColorBrush x:Key="Paper" Color="#FFFFFF"/><SolidColorBrush x:Key="Bench" Color="#EDF1F8"/><SolidColorBrush x:Key="Tray" Color="#F6F8FC"/>
           <SolidColorBrush x:Key="Line" Color="#CFD8E9"/><SolidColorBrush x:Key="Line2" Color="#E5EAF4"/>
@@ -18,6 +27,7 @@
           <SolidColorBrush x:Key="Glass" Color="#BAC6DE"/>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#8290B8"/><SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#8290B8"/><SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#8290B8"/>
           <SolidColorBrush x:Key="Ink" Color="#E9EEFC"/><SolidColorBrush x:Key="Ink2" Color="#B3BFDF"/><SolidColorBrush x:Key="Ink3" Color="#8290B8"/>
           <SolidColorBrush x:Key="Paper" Color="#121C45"/><SolidColorBrush x:Key="Bench" Color="#0B1333"/><SolidColorBrush x:Key="Tray" Color="#172252"/>
           <SolidColorBrush x:Key="Line" Color="#2B3970"/><SolidColorBrush x:Key="Line2" Color="#1F2B5B"/>

@@ -1,0 +1,190 @@
+﻿# Header, don't edit
+NLF v6
+# Language ID
+1091
+# Font and size - dash (-) means default
+-
+-
+# Codepage - dash (-) means ASCII code page
+1252
+# RTL - anything else than RTL means LTR
+-
+# Translation by Emil Garipov [emil.garipov@gmail.com]
+# ^Branding
+Nullsoft Install System %s
+# ^SetupCaption
+$(^Name): o'rnatish
+# ^UninstallCaption
+$(^Name): o'chirish
+# ^LicenseSubCaption
+: litsenziya
+# ^ComponentsSubCaption
+: o'rnatish tarkibi
+# ^DirSubCaption
+: o'rnatish papkasi
+# ^InstallingSubCaption
+: o'rnatilmoqda
+# ^CompletedSubCaption
+: tayyor
+# ^UnComponentsSubCaption
+: o'chirish tarkibi
+# ^UnDirSubCaption
+: o'chiriladigan papka
+# ^ConfirmSubCaption
+: tasdiqlash
+# ^UninstallingSubCaption
+: o'chirilmoqda
+# ^UnCompletedSubCaption
+: tayyor
+# ^BackBtn
+< &Orqaga
+# ^NextBtn
+&Keyingi >
+# ^AgreeBtn
+&Roziman
+# ^AcceptBtn
+Shartlarga &roziman
+# ^DontAcceptBtn
+Shartlarga rozi &emasman
+# ^InstallBtn
+&O'rnatish
+# ^UninstallBtn
+&O'chirish
+# ^CancelBtn
+Bekor qilish
+# ^CloseBtn
+&Yopish
+# ^BrowseBtn
+&Tanlash...
+# ^ShowDetailsBtn
+&Tafsilotlar
+# ^ClickNext
+Davom etish uchun «Keyingi» tugmasini bosing.
+# ^ClickInstall
+O'rnatishni boshlash uchun «O'rnatish» tugmasini bosing.
+# ^ClickUninstall
+O'chirishni boshlash uchun «O'chirish» tugmasini bosing.
+# ^Name
+Nomi
+# ^Completed
+Tayyor
+# ^LicenseText
+$(^NameDA) dasturini o'rnatishdan oldin shartlar bilan tanishing. Rozi bo'lsangiz «Roziman» tugmasini bosing.
+# ^LicenseTextCB
+$(^NameDA) dasturini o'rnatishdan oldin shartlar bilan tanishing. Rozi bo'lsangiz katakchani belgilang. $_CLICK
+# ^LicenseTextRB
+$(^NameDA) dasturini o'rnatishdan oldin shartlar bilan tanishing. Rozi bo'lsangiz birinchi variantni tanlang. $_CLICK
+# ^UnLicenseText
+$(^NameDA) dasturini o'chirishdan oldin shartlar bilan tanishing. Rozi bo'lsangiz «Roziman» tugmasini bosing.
+# ^UnLicenseTextCB
+$(^NameDA) dasturini o'chirishdan oldin shartlar bilan tanishing. Rozi bo'lsangiz katakchani belgilang. $_CLICK
+# ^UnLicenseTextRB
+$(^NameDA) dasturini o'chirishdan oldin shartlar bilan tanishing. Rozi bo'lsangiz birinchi variantni tanlang. $_CLICK
+# ^Custom
+Tanlab o'rnatish
+# ^ComponentsText
+Bu kompyuterga nima o'rnatilishini belgilang. $_CLICK
+# ^ComponentsSubText1
+O'rnatish turi:
+# ^ComponentsSubText2_NoInstTypes
+Bu kompyuterga o'rnatiladi:
+# ^ComponentsSubText2
+Yoki tarkibini o'zingiz belgilang:
+# ^UnComponentsText
+O'chiriladigan qismlarni belgilang. $_CLICK
+# ^UnComponentsSubText1
+O'chirish turi:
+# ^UnComponentsSubText2_NoInstTypes
+O'chiriladigan qismlar:
+# ^UnComponentsSubText2
+Yoki tarkibini o'zingiz belgilang:
+# ^DirText
+$(^NameDA) shu papkaga o'rnatiladi. Boshqa papka kerak bo'lsa «Tanlash» tugmasini bosing. $_CLICK
+# ^DirSubText
+O'rnatish papkasi
+# ^DirBrowseText
+$(^NameDA) o'rnatiladigan papka:
+# ^UnDirText
+$(^NameDA) shu papkadan o'chiriladi. $_CLICK
+# ^UnDirSubText
+""
+# ^UnDirBrowseText
+$(^NameDA) o'chiriladigan papka:
+# ^SpaceAvailable
+"Diskda bo'sh: "
+# ^SpaceRequired
+"Kerakli joy: "
+# ^UninstallingText
+$(^NameDA) kompyuterdan o'chiriladi. $_CLICK
+# ^UninstallingSubText
+O'chiriladi:
+# ^FileError
+Faylga yozib bo'lmadi: \r\n\t"$0"\r\nEhtimol, dastur ochiq turibdi.\r\nAbort: to'xtatish, Retry: qayta urinish, Ignore: faylni o'tkazib yuborish.
+# ^FileError_NoIgnore
+Faylga yozib bo'lmadi: \r\n\t"$0"\r\nEhtimol, dastur ochiq turibdi. Uni yopib, qayta urining yoki o'rnatishni bekor qiling.
+# ^CantWrite
+"Yozib bo'lmadi: "
+# ^CopyFailed
+Ko'chirishda xato
+# ^CopyTo
+"Ko'chirish: "
+# ^Registering
+"Ro'yxatga olish: "
+# ^Unregistering
+"Ro'yxatdan chiqarish: "
+# ^SymbolNotFound
+"Topilmadi: "
+# ^CouldNotLoad
+"Yuklab bo'lmadi: "
+# ^CreateFolder
+"Papka: "
+# ^CreateShortcut
+"Yorliq: "
+# ^CreatedUninstaller
+"O'chirish dasturi: "
+# ^Delete
+"Fayl o'chirildi: "
+# ^DeleteOnReboot
+"Qayta yuklashda o'chiriladi: "
+# ^ErrorCreatingShortcut
+"Yorliq yaratilmadi: "
+# ^ErrorCreating
+"Yaratilmadi: "
+# ^ErrorDecompressing
+O'rnatgich fayli buzilgan. Uni qaytadan ko'chirib oling.
+# ^ErrorRegistering
+DLL ro'yxatga olinmadi
+# ^ExecShell
+"Buyruq: "
+# ^Exec
+"Bajarish: "
+# ^Extract
+"Ochish: "
+# ^ErrorWriting
+"Ochish: faylga yozib bo'lmadi "
+# ^InvalidOpcode
+O'rnatgich fayli buzilgan: noto'g'ri kod
+# ^NoOLE
+"OLE yo'q: "
+# ^OutputFolder
+"Papka: "
+# ^RemoveFolder
+"Papka o'chirildi: "
+# ^RenameOnReboot
+"Qayta yuklashda nomi o'zgaradi: "
+# ^Rename
+"Nomi o'zgardi: "
+# ^Skipped
+"O'tkazib yuborildi: "
+# ^CopyDetails
+Tafsilotlarni nusxalash
+# ^LogInstall
+O'rnatish jurnalini saqlash
+# byte
+B
+# kilo
+ K
+# mega
+ M
+# giga
+ G

@@ -11,7 +11,7 @@ namespace JohaLab.Client.Views;
 /// <summary>Kirish. Kolbadagi suyuqlik ulanish bosqichlari bilan ko'tariladi.</summary>
 public sealed class Login : Window
 {
-    static Login? me; readonly Mark mark = new(230) { Level = .12 }; readonly TextBox user = new(), pass = new() { PasswordChar = '•' }, server = new() { Watermark = "192.168.1.10" }; readonly TextBlock err = new() { TextWrapping = TextWrapping.Wrap, IsVisible = false }; readonly Button go; readonly StackPanel srv; double target = .12; readonly DispatcherTimer tm;
+    static Login? me; readonly Mark mark = new(230) { Level = .12 }; readonly TextBox user = new(), pass = new() { PasswordChar = '•' }, server = new() { Watermark = "192.168.1.10" }; readonly TextBlock err = new() { TextWrapping = TextWrapping.Wrap, IsVisible = false }; readonly Button go; readonly StackPanel srv; double target = .3; readonly DispatcherTimer tm;
     public Login()
     {
         me = this; Title = "JohaLAB"; Icon = new WindowIcon(AssetLoader.Open(new Uri("avares://JohaLAB/Assets/johalab.ico"))); Width = 860; Height = 520; CanResize = false; WindowStartupLocation = WindowStartupLocation.CenterScreen; ExtendClientAreaToDecorationsHint = true; ExtendClientAreaChromeHints = ExtendClientAreaChromeHints.NoChrome; ExtendClientAreaTitleBarHeightHint = -1;
@@ -21,15 +21,15 @@ public sealed class Login : Window
         KeyDown += (_, e) => { if (e.Key == Key.Enter) { U.Go(Try); e.Handled = true; } }; Opened += (_, _) => { if (user.Text == "") user.Focus(); else pass.Focus(); if (server.Text == "") U.Go(Find); }; tm = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(16) }; tm.Tick += (_, _) => { if (Math.Abs(mark.Level - target) > .002) mark.Level += (target - mark.Level) * .14; }; tm.Start(); Closed += (_, _) => { tm.Stop(); if (me == this) me = null; };
     }
     public static void Say(string t) { if (me != null) Dispatcher.UIThread.Post(() => me.Fail(t)); }
-    void Fail(string t) { err.Text = t; err.IsVisible = t != ""; target = .12; }
+    void Fail(string t) { err.Text = t; err.IsVisible = t != ""; target = .3; }
     async Task Find() { srv.IsVisible = true; var L = await Net.Discover(); if (L.Count == 0) { if (server.Text == "") Fail("Tarmoqda JohaLAB serveri topilmadi. Server kompyuteri IP manzilini kiriting."); return; } server.Text = L[0].S("ip") + (L[0].L("port") != 47100 ? ":" + L[0].L("port") : ""); Fail(""); if (L.Count > 1) { var m = new ContextMenu(); foreach (var s in L) { var i = new MenuItem { Header = $"{s.S("lab")} ({s.S("name")}, {s.S("ip")})" }; i.Click += (_, _) => server.Text = s.S("ip"); m.Items.Add(i); } m.Open(server); } }
     async Task Try()
     {
         Fail(""); var h = (server.Text ?? "").Trim(); if (h == "") { srv.IsVisible = true; Fail("Server manzilini kiriting"); return; } if (user.Text is not { Length: > 0 } || pass.Text is not { Length: > 0 }) { Fail("Login va parolni kiriting"); return; } target = .45; Net.Connect(h);
         try { await Net.Login(user.Text.Trim(), pass.Text); }
-        catch (NetError e) when (e.Code == "cert") { target = .12; if (await Dlg2("Server almashgan", "Bu manzildagi server avval eslab qolinganidan boshqa. Server qayta o'rnatilgan bo'lsa davom eting, aks holda administratorga ayting.\n\nYangi iz: " + Net.SeenPrint[..16], "Yangi serverga ishonish")) { Net.Trust(); await Try(); } return; }
+        catch (NetError e) when (e.Code == "cert") { target = .3; if (await Dlg2("Server almashgan", "Bu manzildagi server avval eslab qolinganidan boshqa. Server qayta o'rnatilgan bo'lsa davom eting, aks holda administratorga ayting.\n\nYangi iz: " + Net.SeenPrint[..16], "Yangi serverga ishonish")) { Net.Trust(); await Try(); } return; }
         catch (NetError e) { Fail(e.Message); if (e.Code == "net") srv.IsVisible = true; return; }
-        if (Net.KnownPrint == "") Net.Trust(); Cfg.Put("login", user.Text.Trim()); Cfg.Put("server", h); target = .8; if (Net.Me.B("must")) { if (!await ChangePass(this, true)) { Fail("Davom etish uchun yangi parol qo'ying"); return; } } await Net.LoadBoot(); target = 1; await Task.Delay(330); Net.StartEvents(); var s = new Shell(); if (Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime d) d.MainWindow = s; s.Show(); Close();
+        if (Net.KnownPrint == "") Net.Trust(); Cfg.Put("login", user.Text.Trim()); Cfg.Put("server", h); target = .8; if (Net.Me.B("must")) { if (!await ChangePass(this, true)) { Fail("Davom etish uchun yangi parol qo'ying"); return; } } await Net.LoadBoot(); target = 1; await Task.Delay(330); Net.StartEvents(); var s = new Shell(); if (Application.Current?.ApplicationLifetime is Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime d) d.MainWindow = s; s.Show(); if (Net.OldVer != "") Shell.Say($"Serverdagi versiya {Net.OldVer}, bu kompyuterda {typeof(Net).Assembly.GetName().Version!.ToString(3)}. Yangi o'rnatgichni shu kompyuterda ham ishga tushiring.", true); Close();
     }
     async Task<bool> Dlg2(string t, string x, string y) { var d = new Dlg(t, U.Tx(x, "wrap"), 460); d.Cancel().Main(y, () => Task.FromResult(true)); await d.ShowDialog(this); return d.Ok; }
     public static async Task<bool> ChangePass(Control? at, bool must)

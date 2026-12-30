@@ -25,4 +25,3 @@ public static class Bench
         var z = a.R("db.backup"); Console.WriteLine($"Siqilgan zaxira: {Fmt.Bytes(z.D("size"))}"); using var pr = Process.GetCurrentProcess(); Console.WriteLine($"Server xotirasi (RAM): {Fmt.Bytes(pr.WorkingSet64)}"); s.Analyzers.Stop();
     }
 }
-public static class Demo { public static void Run(string d) { } }

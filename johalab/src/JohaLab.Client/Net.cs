@@ -13,7 +13,7 @@ namespace JohaLab.Client;
 public static class Cfg
 {
     public static string Dir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "JohaLAB"); static Rec r = new(); static string F => Path.Combine(Dir, "sozlama.json");
-    public static void Load() { try { r = File.Exists(F) ? Rec.Parse(File.ReadAllText(F)) : new(); } catch { r = new(); } }
+    public static void Load() { try { r = File.Exists(F) ? Rec.Parse(File.ReadAllText(F)) : new(); } catch { r = new(); } try { var d = Path.Combine(AppContext.BaseDirectory, "server.txt"); if (r.S("server") == "" && File.Exists(d)) r["server"] = File.ReadAllText(d).Trim(); } catch { } }
     public static void Save() { try { Directory.CreateDirectory(Dir); File.WriteAllText(F + ".tmp", r.Json()); File.Move(F + ".tmp", F, true); } catch { } }
     public static string S(string k, string d = "") => r.S(k, d); public static bool B(string k) => r.B(k); public static Rec R(string k) => r.R(k) ?? new Rec();
     public static void Put(string k, object? v) { r[k] = v; Save(); }
@@ -24,7 +24,7 @@ public sealed class NetError(string m, string code) : Exception(m) { public stri
 /// <summary>Server bilan shifrlangan ulanish. Server sertifikati birinchi ulanishda eslab qolinadi, keyin almashsa ogohlantiriladi.</summary>
 public static class Net
 {
-    static HttpClient? http, wait; public static string Host = "", Token = "", SeenPrint = ""; public static Rec Me = new(), Boot = new(); static string login = "", pass = ""; static CancellationTokenSource loop = new(); public static bool Online = true; public static double Ping;
+    static HttpClient? http, wait; public static string Host = "", Token = "", SeenPrint = ""; public static Rec Me = new(), Boot = new(); static string login = "", pass = ""; static CancellationTokenSource loop = new(); public static bool Online = true; public static double Ping; static int warm;
     public static event Action<HashSet<string>>? Changed; public static event Action? State; public static event Action? Expired;
     public static bool Can(string p) => p == "" || p.Split('|').Any(k => perms.Contains(k)); static HashSet<string> perms = new();
     static HttpClient Make(int sec) { var h = new SocketsHttpHandler { PooledConnectionLifetime = TimeSpan.FromMinutes(10), ConnectTimeout = TimeSpan.FromSeconds(6), UseProxy = false }; h.SslOptions.RemoteCertificateValidationCallback = (_, c, _, _) => { SeenPrint = Convert.ToHexString(SHA256.HashData(c!.GetRawCertData())); var k = Cfg.R("prints").S(Host); return k == "" || k == SeenPrint; }; return new HttpClient(h) { Timeout = TimeSpan.FromSeconds(sec) }; }
@@ -35,7 +35,7 @@ public static class Net
     {
         var b = Encoding.UTF8.GetBytes(Rec.Of("m", m, "a", a).Json()); var q = new HttpRequestMessage(HttpMethod.Post, $"https://{Host}/rpc"); if (b.Length > 4000) { using var ms = new MemoryStream(); using (var z = new BrotliStream(ms, CompressionLevel.Fastest, true)) z.Write(b); b = ms.ToArray(); q.Headers.Add("X-Z", "1"); } q.Content = new ByteArrayContent(b); if (Token != "") q.Headers.Add("X-T", Token);
         var t = System.Diagnostics.Stopwatch.StartNew(); HttpResponseMessage r; try { r = await c.SendAsync(q, ct).ConfigureAwait(false); } catch (OperationCanceledException) when (!ct.IsCancellationRequested) { SetOnline(false); throw new NetError("Server javob bermadi. Tarmoqni tekshiring.", "net"); } catch (HttpRequestException e) { SetOnline(false); if (SeenPrint != "" && KnownPrint != "" && SeenPrint != KnownPrint) throw new NetError("Server sertifikati o'zgargan. Agar server qayta o'rnatilgan bo'lsa, ulanish oynasida ishonchni yangilang.", "cert"); throw new NetError("Serverga ulanib bo'lmadi: " + Host, "net"); }
-        using (r) { Stream s = await r.Content.ReadAsStreamAsync(ct).ConfigureAwait(false); if (r.Headers.Contains("X-Z")) s = new BrotliStream(s, CompressionMode.Decompress); if (!r.IsSuccessStatusCode) throw new NetError("Bu manzilda JohaLAB serveri yo'q", "net"); var o = await JsonSerializer.DeserializeAsync<Rec>(s, J.Opt, ct).ConfigureAwait(false) ?? new Rec(); if (m != "sys.wait") { Ping = Ping == 0 ? t.Elapsed.TotalMilliseconds : Ping * .8 + t.Elapsed.TotalMilliseconds * .2; } SetOnline(true); if (o.B("ok")) return o["d"]; throw new NetError(o.S("err"), o.S("code")); }
+        using (r) { Stream s = await r.Content.ReadAsStreamAsync(ct).ConfigureAwait(false); if (r.Headers.Contains("X-Z")) s = new BrotliStream(s, CompressionMode.Decompress); if (!r.IsSuccessStatusCode) throw new NetError("Bu manzilda JohaLAB serveri yo'q", "net"); var o = await JsonSerializer.DeserializeAsync<Rec>(s, J.Opt, ct).ConfigureAwait(false) ?? new Rec(); if (m != "sys.wait") { double e = t.Elapsed.TotalMilliseconds; Ping = warm < 3 ? e : Ping * .7 + e * .3; warm++; } SetOnline(true); if (o.B("ok")) return o["d"]; throw new NetError(o.S("err"), o.S("code")); }
     }
     static void SetOnline(bool v) { if (Online == v) return; Online = v; Dispatcher.UIThread.Post(() => State?.Invoke()); }
     public static async Task<object?> Call(string m, Rec? a = null)
@@ -47,7 +47,7 @@ public static class Net
     public static async Task<List<Rec>> L(string m, params object?[] kv) => (await Call(m, Rec.Of(kv)) as List<object?>)?.OfType<Rec>().ToList() ?? new();
     public static async Task<object?> C(string m, params object?[] kv) => await Call(m, Rec.Of(kv));
     static Rec LoginArgs() => Rec.Of("login", login, "pass", pass, "host", Environment.MachineName, "ver", typeof(Net).Assembly.GetName().Version!.ToString(3)); static void Apply(Rec r) { Me = r; Token = r.S("token"); perms = r.Arr("perms").Select(Val.S).ToHashSet(); }
-    public static async Task Login(string l, string p) { login = l; pass = p; Token = ""; Apply((Rec)(await Send(http!, "auth.login", LoginArgs()))!); }
+    public static async Task Login(string l, string p) { login = l; pass = p; Token = ""; Apply((Rec)(await Send(http!, "auth.login", LoginArgs()))!); var v = Me.S("server_ver"); var my = typeof(Net).Assembly.GetName().Version!.ToString(3); OldVer = v != "" && v != my ? v : ""; } public static string OldVer = "";
     public static void PassChanged(string p) => pass = p;
     public static async Task LoadBoot() { Boot = await R("sys.boot"); Tr.Load(Boot.Rs("translations")); }
     public static void StartEvents() { loop.Cancel(); loop = new(); var ct = loop.Token; _ = Task.Run(async () => { long rev = 0; while (!ct.IsCancellationRequested) { try { var r = await Send(wait!, "sys.wait", Rec.Of("rev", rev), ct) as Rec; bool first = rev == 0; rev = r!.L("rev"); var t = r.Arr("topics").Select(Val.S).ToHashSet(); if (t.Contains("dirs") || t.Contains("settings") || t.Contains("users")) await LoadBoot(); if (!first && t.Count > 0) Dispatcher.UIThread.Post(() => Changed?.Invoke(t)); } catch (NetError e) when (e.Code == "login") { try { await Call("auth.me"); } catch { } await Task.Delay(3000); } catch { if (!ct.IsCancellationRequested) await Task.Delay(4000); } } }); }

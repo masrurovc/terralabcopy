@@ -13,7 +13,7 @@ public sealed class Db : IDisposable
     {
         Path = path; Directory.CreateDirectory(System.IO.Path.GetDirectoryName(path)!); bool fresh = !File.Exists(path); wc = Open(false);
         if (fresh) { Raw(wc, "PRAGMA page_size=8192; PRAGMA auto_vacuum=INCREMENTAL;"); }
-        Raw(wc, "PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA wal_autocheckpoint=2000; PRAGMA journal_size_limit=67108864;"); writer = new Cx(wc, true); Migrate();
+        Raw(wc, "PRAGMA journal_mode=WAL; PRAGMA synchronous=FULL; PRAGMA wal_autocheckpoint=2000; PRAGMA journal_size_limit=67108864;"); writer = new Cx(wc, true); BeforeUpgrade(); Migrate();
     }
     SqliteConnection Open(bool ro)
     {
@@ -21,6 +21,9 @@ public sealed class Db : IDisposable
         Raw(c, $"PRAGMA busy_timeout=10000; PRAGMA cache_size=-{(ro ? 6000 : 24000)}; PRAGMA temp_store=FILE; PRAGMA foreign_keys=OFF; PRAGMA case_sensitive_like=ON;" + (ro ? "PRAGMA query_only=1;" : "")); return c;
     }
     static void Raw(SqliteConnection c, string s) { using var q = c.CreateCommand(); q.CommandText = s; q.ExecuteNonQuery(); }
+
+    /// <summary>Dastur yangilanib, baza tuzilmasi o'zgarishidan oldin to'liq nusxa olinadi.</summary>
+    void BeforeUpgrade() { var need = Read(x => x.L("SELECT COUNT(*) FROM sqlite_master WHERE type='table' AND name='orders'") > 0 && Schema.All.Any(t => { var h = x.Q($"PRAGMA table_info({t.Name})").Select(r => r.S("name")).ToHashSet(); return h.Count == 0 || t.Cols.Any(c => !h.Contains(c.Name)); })); if (!need) return; var f = Path + ".yangilashdan_oldin"; File.Delete(f); Backup(f); }
 
     void Migrate() => Write(x =>
     {
