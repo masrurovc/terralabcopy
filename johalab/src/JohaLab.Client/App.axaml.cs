@@ -10,8 +10,8 @@ namespace JohaLab.Client;
 
 public partial class App : Application
 {
-    public override void Initialize() { AvaloniaXamlLoader.Load(this); Cfg.Load(); Tr.Lang = Cfg.S("lang", "uz"); Theme(Cfg.S("theme", "Light")); }
-    public static void Theme(string t) { if (Current != null) Current.RequestedThemeVariant = t == "Dark" ? ThemeVariant.Dark : ThemeVariant.Light; }
+    public override void Initialize() { AvaloniaXamlLoader.Load(this); Cfg.Load(); Tr.Lang = Cfg.S("lang", "uz"); Skin.Apply(Cfg.S("skin", "blue")); Skin.Font(Cfg.S("font")); JGrid.Dens = Val.D(Cfg.S("dens", "1")) ?? 1; Theme(Cfg.S("theme", "Light")); }
+    public static void Theme(string t) { if (Current != null) Current.RequestedThemeVariant = t == "Dark" ? ThemeVariant.Dark : t == "Auto" ? ThemeVariant.Default : ThemeVariant.Light; U.Later(Shell.Repaint, 30); }
     public static bool IsDark => Current?.ActualThemeVariant == ThemeVariant.Dark;
     public override void OnFrameworkInitializationCompleted() { if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime d) { d.ShutdownMode = ShutdownMode.OnExplicitShutdown; d.MainWindow = new Login(); d.MainWindow.Show(); } base.OnFrameworkInitializationCompleted(); }
     public static void Quit() { if (Current?.ApplicationLifetime is IClassicDesktopStyleApplicationLifetime d) d.Shutdown(); }

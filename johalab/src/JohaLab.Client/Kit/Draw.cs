@@ -8,7 +8,8 @@ namespace JohaLab.Client;
 /// <summary>Laboratoriya tiliga xos chizmalar: probirka, holat idishi, me'yor chizig'i.</summary>
 public static class Dw
 {
-    public static readonly Typeface Tf = new("avares://JohaLAB/Assets/Fonts#Joha Text"), Tm = new("avares://JohaLAB/Assets/Fonts#Joha Text", weight: FontWeight.Medium), Tb = new("avares://JohaLAB/Assets/Fonts#Joha Text", weight: FontWeight.SemiBold), Td = new("avares://JohaLAB/Assets/Fonts#Joha Display");
+    public static Typeface Tf, Tm, Tb; static Dw() => Use(new FontFamily(Skin.Own)); public static void Use(FontFamily f) { Tf = new(f); Tm = new(f, weight: FontWeight.Medium); Tb = new(f, weight: FontWeight.SemiBold); }
+    public static readonly Typeface Td = new("avares://JohaLAB/Assets/Fonts#Joha Display");
     public static FormattedText Ft(string s, Typeface f, double size, IBrush b, double max = 0) { var t = new FormattedText(s, CultureInfo.InvariantCulture, FlowDirection.LeftToRight, f, size, b); if (max > 0) { t.MaxTextWidth = max; t.MaxLineCount = 1; t.Trimming = TextTrimming.CharacterEllipsis; } return t; }
     public static void Txt(DrawingContext c, string s, Rect r, Typeface f, double size, IBrush b, char al = 'l') { if (s == "" || r.Width < 4) return; var t = Ft(s, f, size, b, r.Width); double x = al == 'r' ? r.Right - Math.Min(t.Width, r.Width) : al == 'c' ? r.X + (r.Width - Math.Min(t.Width, r.Width)) / 2 : r.X; c.DrawText(t, new Point(x, r.Y + (r.Height - t.Height) / 2)); }
     static readonly Dictionary<string, (IBrush cap, IBrush liq)> cc = new(); static (IBrush, IBrush) Col(string h) { if (!cc.TryGetValue(h, out var v)) { var c = U.C(h); cc[h] = v = (new SolidColorBrush(c), new SolidColorBrush(c, .62)); } return v; }

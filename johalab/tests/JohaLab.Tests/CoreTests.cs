@@ -4,6 +4,8 @@ public static class CoreTests
     static Rec P(string s) => Rec.Parse(s);
     public static void Run()
     {
+        T.H("Kirill yozuvi"); foreach (var (l, c) in new[] { ("Yangi buyurtma", "Янги буюртма"), ("Bo'limlar yo'q", "Бўлимлар йўқ"), ("O'zgarishlar jurnali", "Ўзгаришлар журнали"), ("Shoshilinch (CITO)", "Шошилинч (CITO)"), ("Me'yordan tashqari", "Меъёрдан ташқари"), ("Eng ko'p, {0} ta", "Энг кўп, {0} та"), ("Natijani PDF ga chiqarish", "Натижани PDF га чиқариш"), ("Konsentratsiya", "Концентрация"), ("Yetkazib beruvchi", "Етказиб берувчи"), ("Parolni almashtiring", "Парольни алмаштиринг"), ("JohaLAB serveri ishlayapti", "JohaLAB сервери ишлаяпти"), ("10 daqiqa, https://a.uz/yo", "10 дақиқа, https://a.uz/yo"), ("Ro'yxatga olish", "Рўйхатга олиш"), ("Bemor e'tiborga", "Бемор эътиборга"), ("Hisob-faktura", "Ҳисоб-фактура"), ("2026-yil dekabr", "2026-йил декабрь"), ("HL7 va E411", "HL7 ва E411") }) T.Eq(l, Cyr.To(l), c);
+
         T.H("Me'yor tanlash"); var refs = Rec.ParseList("""[{"a0":6574,"lo":4,"hi":10},{"a1":6574,"lo":4,"hi":12},{"a1":365,"lo":4,"hi":20}]""");
         T.Eq("katta yosh", Lab.PickRef(refs, new(1, 12000))!.D("hi"), 10.0); T.Eq("bola", Lab.PickRef(refs, new(1, 2000))!.D("hi"), 12.0); T.Eq("chaqaloq (tor oraliq ustun)", Lab.PickRef(refs, new(1, 100))!.D("hi"), 20.0); T.Eq("18 yosh chegarasi", Lab.PickRef(refs, new(1, 6574))!.D("hi"), 10.0); T.Eq("yosh noma'lum: katta yosh me'yori", Lab.PickRef(refs, new(1, -1))!.D("hi"), 10.0);
         var horm = Rec.ParseList("""[{"sex":1,"lo":1,"hi":2},{"sex":2,"phase":1,"lo":3,"hi":4},{"sex":2,"phase":3,"lo":5,"hi":6},{"sex":2,"preg":1,"w0":1,"w1":13,"lo":7,"hi":8},{"sex":2,"preg":1,"w0":14,"w1":27,"lo":9,"hi":10}]""");

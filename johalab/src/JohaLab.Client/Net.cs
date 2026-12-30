@@ -63,6 +63,6 @@ public static class Tr
 {
     static Dictionary<string, Rec> d = new(); public static readonly HashSet<string> Seen = new(); public static string Lang = Cfg.S("lang", "uz");
     public static void Load(List<Rec> r) { var n = new Dictionary<string, Rec>(); foreach (var x in r) n[x.S("src")] = x; d = n; }
-    public static string T(string s) { if (s.Length > 1 && s.Any(char.IsLetter)) lock (Seen) Seen.Add(s); return Lang == "uz" || !d.TryGetValue(s, out var r) ? s : r.S(Lang) is { Length: > 0 } t ? t : s; }
+    public static string T(string s) { if (s.Length > 1 && s.Any(char.IsLetter)) lock (Seen) Seen.Add(s); if (Lang == "cyr") return Cyr.To(s); return Lang == "uz" || !d.TryGetValue(s, out var r) ? s : r.S(Lang) is { Length: > 0 } t ? t : s; }
     public static Rec? Get(string s) => d.GetValueOrDefault(s);
 }

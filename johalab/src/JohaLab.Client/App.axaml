@@ -1,6 +1,7 @@
 <Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="JohaLab.Client.App" RequestedThemeVariant="Light">
   <Application.Resources>
     <ResourceDictionary>
+      <SolidColorBrush x:Key="None" Color="Transparent"/>
       <FontFamily x:Key="F">avares://JohaLAB/Assets/Fonts#Joha Text</FontFamily>
       <FontFamily x:Key="FD">avares://JohaLAB/Assets/Fonts#Joha Display</FontFamily>
       <FontFamily x:Key="ContentControlThemeFontFamily">avares://JohaLAB/Assets/Fonts#Joha Text</FontFamily>
@@ -25,6 +26,7 @@
           <SolidColorBrush x:Key="Sel" Color="#DCE8FF"/><SolidColorBrush x:Key="Hover" Color="#EFF4FE"/>
           <SolidColorBrush x:Key="Crit" Color="#C81E3A"/><SolidColorBrush x:Key="CritBg" Color="#FCE9EC"/><SolidColorBrush x:Key="Warn" Color="#A65F00"/><SolidColorBrush x:Key="WarnBg" Color="#FFF1D6"/><SolidColorBrush x:Key="Ok" Color="#0B7F55"/><SolidColorBrush x:Key="OkBg" Color="#E0F4EB"/>
           <SolidColorBrush x:Key="Glass" Color="#BAC6DE"/><SolidColorBrush x:Key="Deep" Color="#143C8F"/>
+          <SolidColorBrush x:Key="Nav" Color="#0A1747"/><SolidColorBrush x:Key="Nav2" Color="#0F1E58"/><SolidColorBrush x:Key="NavField" Color="#17265F"/><SolidColorBrush x:Key="NavFieldOn" Color="#1D2F75"/><SolidColorBrush x:Key="NavLine" Color="#2E4291"/><SolidColorBrush x:Key="NavHover" Color="#1C2C6B"/><SolidColorBrush x:Key="NavPress" Color="#26398A"/><SolidColorBrush x:Key="NavInk" Color="#C9D5F5"/><SolidColorBrush x:Key="NavInk2" Color="#9FB0E0"/><SolidColorBrush x:Key="AccentHover" Color="#0847C9"/><SolidColorBrush x:Key="AccentPress" Color="#0637A0"/><SolidColorBrush x:Key="Go" Color="#0B5CFF"/>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#8290B8"/><SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#8290B8"/><SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#8290B8"/>
@@ -35,6 +37,7 @@
           <SolidColorBrush x:Key="Sel" Color="#23377F"/><SolidColorBrush x:Key="Hover" Color="#1A2760"/>
           <SolidColorBrush x:Key="Crit" Color="#FF7D92"/><SolidColorBrush x:Key="CritBg" Color="#431B34"/><SolidColorBrush x:Key="Warn" Color="#FFC266"/><SolidColorBrush x:Key="WarnBg" Color="#3D3024"/><SolidColorBrush x:Key="Ok" Color="#5FDCAB"/><SolidColorBrush x:Key="OkBg" Color="#123B44"/>
           <SolidColorBrush x:Key="Glass" Color="#45558F"/><SolidColorBrush x:Key="Deep" Color="#2A5BD0"/>
+          <SolidColorBrush x:Key="Nav" Color="#0A1747"/><SolidColorBrush x:Key="Nav2" Color="#0F1E58"/><SolidColorBrush x:Key="NavField" Color="#17265F"/><SolidColorBrush x:Key="NavFieldOn" Color="#1D2F75"/><SolidColorBrush x:Key="NavLine" Color="#2E4291"/><SolidColorBrush x:Key="NavHover" Color="#1C2C6B"/><SolidColorBrush x:Key="NavPress" Color="#26398A"/><SolidColorBrush x:Key="NavInk" Color="#C9D5F5"/><SolidColorBrush x:Key="NavInk2" Color="#9FB0E0"/><SolidColorBrush x:Key="AccentHover" Color="#0847C9"/><SolidColorBrush x:Key="AccentPress" Color="#0637A0"/><SolidColorBrush x:Key="Go" Color="#2A66E0"/>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>

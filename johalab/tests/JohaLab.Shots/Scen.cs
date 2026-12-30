@@ -65,6 +65,14 @@ public static class Scen
             {
                 var sv = (SqlPage)Shell.Go("sqls")!; await settle(900); shot(s, "x-sqls"); var sg = F<JGrid>(sv, "g"); await Dl("x-sql-edit", () => sg.Open!(sg.Items.First(r => r.S("kind") == "func"))); Shell.Go("funcs"); await settle(900); shot(s, "x-funcs"); Shell.Go("forms"); await settle(900); shot(s, "x-forms"); Shell.Go("orders"); await settle(1200); shot(s, "x-orders-cols"); break;
             }
+            case "x-skin":
+            {
+                foreach (var (q, _) in Skin.All) foreach (var dk in new[] { false, true }) { Avalonia.Media.Color C(string n) => Skin.Of(q, dk, n); var w = Avalonia.Media.Colors.White; var pr = new[] { ("Ink", "Paper", 7.0), ("Ink2", "Paper", 4.5), ("Ink3", "Paper", 3.0), ("Ink", "Sel", 4.5), ("Ink2", "Bench", 4.5), ("NavInk", "Nav", 4.5), ("NavInk", "Nav2", 4.5), ("Crit", "Paper", 4.5), ("Ok", "Paper", 4.5), ("Warn", "Paper", 4.5), ("AccentDeep", "Paper", 4.5) }.Select(p => (t: p.Item1 + "/" + p.Item2, v: Skin.Contrast(C(p.Item1), C(p.Item2)), p.Item3)).Where(p => p.v < p.Item3).ToList(); Must(pr.Count == 0, $"{q} {(dk ? "tungi" : "yorug'")} kontrast {string.Join(", ", pr.Select(p => $"{p.t}={p.v:0.0}"))}"); Must(Skin.Contrast(w, C("Go")) >= 4.5, $"{q} asosiy tugma {Skin.Contrast(w, C("Go")):0.0}"); } Shell.Go("results"); await settle(1100); foreach (var (sk, _) in Skin.All.Skip(1)) foreach (var th in new[] { "Light", "Dark" }) { Skin.Apply(sk); App.Theme(th); await settle(250); shot(s, $"x-skin-{sk}-{th.ToLower()}"); } Skin.Apply("blue"); App.Theme("Light"); await settle(200); await Dl("x-skin-dlg", () => Skin.Open()); JGrid.Dens = .86; Skin.Font("DejaVu Sans"); await settle(300); shot(s, "x-skin-font"); JGrid.Dens = 1; Skin.Font(""); break;
+            }
+            case "x-split":
+            {
+                Shell.Go("orders"); await settle(700); Shell.Go("results"); await settle(900); Shell.Pair("orders"); await settle(500); shot(s, "x-split"); Shell.Go("dash"); await settle(500); shot(s, "x-split2"); Shell.Tear("results"); await settle(600); var fw = F<Dictionary<View, FloatWin>>(s, "floats").Values.FirstOrDefault(); Console.WriteLine("alohida oyna: " + (fw != null)); if (fw != null) { shot(fw, "x-float"); fw.Close(); await settle(300); } shot(s, "x-float-back"); foreach (var v in new[] { "orders", "results" }) Shell.Shut((View)Shell.Go(v)!); await settle(400); shot(s, "x-split-end"); break;
+            }
             case "x-mgmt":
             {
                 var cv = (ControlPage)Shell.Go("control")!; await settle(700); var tc = F<TabControl>(cv, "tc"); tc.SelectedIndex = 1; await settle(400); shot(s, "x-ctl-fin"); tc.SelectedIndex = 3; await settle(300); shot(s, "x-ctl-staff"); var xv = (ExpensePage)Shell.Go("xp")!; await settle(600); F<TabControl>(xv, "tc").SelectedIndex = 1; await settle(400); shot(s, "x-xp-year");
