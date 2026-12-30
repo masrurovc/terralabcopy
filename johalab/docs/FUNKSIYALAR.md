@@ -296,7 +296,7 @@ TerraLab'da bular borligi ochiq manbalardan topilmagan. Bu TerraLab'da yo'q dega
 | Mobil ilova | Android 13 emulyatorida o'rnatildi, xodim bo'lib kirildi. Bemor, shifokor, hamkor va xodim sahifalari ekransiz rejimda 640 marta tasodifiy bosildi | bitta qulash topildi va tuzatildi |
 | Linux server | Shu yerda o'rnatilib ishga tushirildi | ishladi, `systemd` qismi sinalmagan |
 | Katta baza | 900 015 buyurtma, 24,3 mln natija (8,2 yil, kuniga 300), 1.1.0 da | baza 2,45 GB, kundalik amallar 50 ms dan tez, eng og'ir tahlil oynasi 0,5 s (Linux, 4 yadro) |
-| O'rnatgich va dastur | Wine 11 (Windows emulyatsiyasi) | @@WINE@@ |
+| O'rnatgich va dastur | Wine 11 (Windows emulyatsiyasi) | o'rnatildi (server va ishlash kompyuteri), 1.0.0 bazasi 1.1.0 orqali 1.2.0 ga ko'tarildi, 667 buyurtma va 10 116 natija saqlandi. Ishlash kompyuteri serverni o'zi topdi, registrator va kassir kirdi. O'chirish faqat dasturni olib tashladi |
 
 ## Nima sinalmagan
 
