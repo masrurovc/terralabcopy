@@ -435,7 +435,7 @@ Function YakunMatni
     ${If} $MANZIL == ""
       StrCpy $MANZIL "JohaLAB kirish oynasining chap pastida ko'rinadi"
     ${EndIf}
-    StrCpy $XULOSA "Server ishga tushdi. Boshqa kompyuterlar uni o'zi topadi. Topmasa, ularga shu manzilni yozing:$\r$\n$MANZIL$\r$\n$\r$\nBirinchi kirish: login admin, parol admin. Dastur darhol yangi parol so'raydi. Boshqa lavozimlarning tayyor hisoblari qo'llanmaning 3-bo'limida."
+    StrCpy $XULOSA "Server ishga tushdi. Boshqa kompyuterlar uni o'zi topadi. Topmasa, ularga shu manzilni yozing:$\r$\n$MANZIL$\r$\n$\r$\nBirinchi kirish: login admin, parol admin. Dastur darhol yangi parol so'raydi. Boshqa lavozimlarning tayyor hisoblari qo'llanmaning 4-bo'limida."
   ${Else}
     StrCpy $XULOSA "Dastur ochilganda serverni tarmoqdan o'zi qidirib topadi: simli, Wi-Fi va VPN tarmoqlardan.$\r$\n$\r$\nTopilmasa, server kompyuterida JohaLAB'ni oching. Kirish oynasining chap pastida turgan manzilni shu kompyuterga yozing."
   ${EndIf}

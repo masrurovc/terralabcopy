@@ -14,18 +14,26 @@ Muallif: Jahonbek Murodullayev
 
 2. SERVERNI O'RNATISH
 
-  1) JohaLAB-Setup ni ishga tushiring. "Server" va "Ishchi o'rin" belgilangan qoladi.
+  1) JohaLAB-Setup ni server bo'ladigan kompyuterda ishga tushiring va "Server kompyuteri"ni tanlang.
+     Server bitta bo'ladi. Shu kompyuterda ishlash ham mumkin.
   2) Windows "noma'lum nashriyot" deb ogohlantirsa: "Batafsil", so'ng "Baribir ishga tushirish".
      Bu o'rnatgichda pullik raqamli imzo yo'qligi uchun chiqadi.
-  3) Tugagach JohaLAB ochiladi. Login: admin, parol: admin.
-     Dastur darhol yangi parol so'raydi. Uni yozib, xavfsiz joyda saqlang.
-  4) Server kompyuterining IP manzilini o'zgarmas qilib qo'ying (tarmoq sozlamasida).
+  3) Oxirgi oynada boshqa kompyuterlar uchun manzil ko'rinadi. Uni yozib oling.
+     Keyin ham JohaLAB kirish oynasining chap pastida turadi.
+  4) JohaLAB ochiladi. Login: admin, parol: admin. Dastur darhol yangi parol so'raydi.
+     Uni yozib, xavfsiz joyda saqlang.
+  5) Server kompyuterining IP manzilini o'zgarmas qilib qo'ying (tarmoq sozlamasida).
 
 
 3. XODIMLAR KOMPYUTERI
 
-  Shu o'rnatgichni ishga tushirib, faqat "Ishchi o'rin"ni qoldiring va server IP manzilini yozing.
-  Manzil bo'sh qolsa, dastur serverni tarmoqdan o'zi qidiradi.
+  Shu o'rnatgichni ishga tushirib, "Ishlash kompyuteri"ni tanlang. Boshqa hech narsa so'ramaydi.
+  JohaLAB ochilganda serverni o'zi qidiradi: simli tarmoq, Wi-Fi, VPN va avval ulangan manzillar.
+  Topilmasa, kirish oynasida manzil maydoni chiqadi. Server kompyuterida JohaLAB'ni oching,
+  kirish oynasining chap pastida turgan manzilni shu maydonga yozib, "Ulash"ni bosing.
+  Server manzili keyin almashsa ham (router boshqa IP bersa), dastur uni o'zi qayta topadi.
+
+  Analizator shu kompyuterga COM-port bilan ulangan bo'lsa, o'rnatishda tegishli katakni belgilang.
 
   Ko'p kompyuterga jim o'rnatish (administrator buyruq satrida):
     JohaLAB-Setup-1.2.0.exe /S /TUR=mijoz /SERVER=192.168.1.10
@@ -64,76 +72,114 @@ Muallif: Jahonbek Murodullayev
 
   MUHIM: bu parollar shu qo'llanmada yozilgan, ya'ni hammaga ma'lum. Dastur 7 kun eslatadi,
   keyin parolni almashtirmasdan kiritmaydi. Kerak bo'lmagan hisoblarni birinchi kuniyoq o'chiring:
-  Boshqaruv > Xodimlar va huquqlar > "Ishlatilmagan tayyor hisoblar", so'ng "O'chirib qo'yish".
+  Sozlash > Xodimlar va huquqlar > "Ishlatilmagan tayyor hisoblar", so'ng "O'chirib qo'yish".
   1.0.0 dan yangilansa ham shu hisoblar qo'shiladi, eski xodimlar va parollar o'zgarmaydi.
 
 
 5. ISHNI BOSHLASHDAN OLDIN (TARTIB BILAN)
 
-  1) Boshqaruv > Sozlamalar: laboratoriya nomi, manzili, logotipi, muhri, chek ko'rinishi.
-  2) Boshqaruv > Xodimlar va huquqlar: har xodimga o'z ismi bilan alohida login va lavozim.
+  1) Sozlash > Sozlamalar: laboratoriya nomi, manzili, logotipi, muhri, chek ko'rinishi.
+  2) Sozlash > Xodimlar va huquqlar: har xodimga o'z ismi bilan alohida login va lavozim.
      Bitta loginni bir necha kishi ishlatmasin: jurnalda kim nima qilgani ko'rinadi.
-  3) Moliya > Narxlar: narxlarni tekshiring. Faol analizlardan 9 tasida narx yo'q. Excel'dan ikki ustun (kod, narx) qo'yish mumkin.
-  4) Boshqaruv > Tahlillar katalogi: ME'YOR, KRITIK CHEGARA VA FORMULALARNI
+     Lavozimni ikki marta bossangiz, menyusida qaysi oynalar ko'rinishi va nima qila olishi tanlanadi.
+  3) Sozlash > Kompyuter va printerlar. Xodim o'z kompyuterida bir marta kirsa, kompyuter ro'yxatda
+     o'zi paydo bo'ladi. Uni ikki marta bosing va tanlang: registratura, kassa yoki laboratoriya.
+     Kassa bo'lsa, qaysi kassa ekani va kassirini belgilang.
+  4) Shu oynada "Qaysi qog'oz qayerdan chiqadi" varag'i. Hech narsa tanlanmasa, har kompyuter
+     o'zidagi mos printerni o'zi topadi: GoDEX yorliqqa, chek printeri chekka, oddiy printer blankka.
+     Boshqacha kerak bo'lsa, hammaga, lavozimga, kompyuterga yoki bitta xodimga alohida tanlang.
+     Boshqa kompyuterdagi printerni ham tanlash mumkin, u yerda JohaLAB ochiq turishi kerak.
+     Xodim o'ziga: o'ng yuqoridagi ism > Printerlar.
+  5) Sozlash > Sozlamalar > Natija yuborish: Telegram bot kaliti (BotFather beradi).
+     Bot ulangach to'langan chekda QR kod chiqadi.
+  6) Moliya > Narxlar: narxlarni tekshiring. Faol analizlardan 9 tasida narx yo'q.
+     Excel'dan ikki ustun (kod, narx) qo'yish mumkin.
+  7) Sozlash > Tahlillar katalogi: ME'YOR, KRITIK CHEGARA VA FORMULALARNI
      SHIFOKOR-LABORANT TEKSHIRIB TASDIQLASIN. Dastur bilan kelgan qiymatlar boshlang'ich to'plam.
-  5) O'ng yuqoridagi ism > Printerlar: blank, chek va yorliq printerini tanlang.
-  6) Sozlamalar > Baza va saqlash: zaxira papkasini BOSHQA diskka yoki tarmoq papkasiga qo'ying.
-  7) Bir necha kun eski usul bilan yonma-yon ishlab, natijalarni solishtiring.
+  8) Sozlamalar > Baza va saqlash: zaxira papkasini BOSHQA diskka yoki tarmoq papkasiga qo'ying.
+  9) Tizim > Tizim holati: nima sozlanmay qolgani shu yerda yozilgan.
+  10) Bir necha kun eski usul bilan yonma-yon ishlab, natijalarni solishtiring.
 
 
 6. KUNDALIK ISH
 
-  Qabul > Yangi buyurtma (F2): bemor, analiz, to'lov bitta oynada. F10 saqlaydi, chek va yorliq chiqadi.
-    Analizlar chapdagi daraxtda, turlar tepadagi tugmalarda. Probel belgilaydi, yana Probel belgini oladi.
-    Tur, guruh va analizni shu oynaning o'zida qo'shish, tahrirlash, o'chirish mumkin (qalam tugmasi).
-    Nofaol analiz bu yerda ko'rinmaydi. Administrator Boshqaruv > Tahlillar katalogida faol qilsa, chiqadi.
-    Ishlatilgan analiz o'chirilsa, nofaol bo'ladi: eski natijalar buzilmaydi.
-  Namuna: shtrix-kodni skanerlang, olish usulini tanlang, "Olindi" yoki "Qabul qilish".
-  Natija > Natija kiritish: qiymatni yozing, Enter keyingisiga o'tadi. Blank yonida jonli ko'rinadi.
-    Ko'rsatkichda Probel: blankda chiqsin yoki chiqmasin. F10 saqlaydi, F9 tasdiqlaydi.
-  Natija > Natija berish: tayyor blanklar. F9 chop etadi, Ctrl+S PDF saqlaydi, "Yuborish" bemorga jo'natadi.
+  REGISTRATOR yozadi, pul olmaydi.
+    Yangi buyurtma (F2): 1) bemor, 2) tahlillar, 3) tekshirish va saqlash (F10).
+    Tahlil qatorini bossangiz, faqat kursor qo'yiladi. Probel belgilaydi va pastga tushadi,
+    belgilanganida yana Probel belgini oladi. Katakchani sichqoncha bilan bossa ham bo'ladi.
+    Saqlangach to'lanadigan summa yozilgan chek o'zi chiqadi. Keyin probirka yorliqlari oynasi ochiladi:
+    keraksizidan belgini olib, "Chop etish"ni bosing. Bemorni chek bilan kassaga yuboring.
+
+  KASSIR pul oladi.
+    Bemorni ro'yxatdan tanlang yoki chekidagi shtrix-kodni skanerlang. Naqd, karta yoki o'tkazma,
+    "To'lovni qabul qilish" (F10). "To'landi" cheki QR kod bilan o'zi chiqadi.
+    Bir qismi naqd, bir qismi karta bo'lsa "Aralash to'lov". Pul olinmay natija berilsin desangiz
+    "Qarzga ruxsat" (kim ruxsat bergani yoziladi). Tahlil bekor qilinsa, qaytariladigan summa ham shu ro'yxatda chiqadi.
+    Ish boshida smenani oching, oxirida yoping.
+
+  BEMOR chekdagi QR kodni telefonida skanerlaydi. Telegram bot ochiladi va o'zi ulanadi,
+    telefon raqami so'ralmaydi. Natija tasdiqlanishi bilan botga o'zi keladi.
+    To'lanmagan buyurtma natijasi yuborilmaydi va berilmaydi. Chek 30 kun va bitta Telegram hisobi uchun ishlaydi.
+    Chekni boshqa odam skanerlab qo'ygan bo'lsa: Bemorlar > bemor kartasi > "Telegramdan uzish".
+
+  LABORANT. Istalgan oynada probirkani pistolet bilan skanerlang: namuna o'zi qabul qilinadi,
+    natijasi ochiladi va kursor birinchi bo'sh katakda turadi. Qiymatni yozing, Enter keyingisiga o'tadi.
+    Keyingi probirkani skanerlasangiz, yozilgani saqlanib, navbatdagisi ochiladi.
+    Bitta baland ovoz: qabul qilindi. Ikkita past ovoz: xato, ekranga qarang.
+    F10 saqlaydi, F9 tasdiqlaydi. Ko'rsatkichda Probel: blankda chiqsin yoki chiqmasin.
+
+  NATIJA BERISH. Tayyor buyurtma tanlansa, blank o'ngda ochiladi. U yerning o'zida kattalashtirish,
+    matn qidirish, sahifani burish, PDF saqlash, yuborish va chop etish bor. F9 darhol chop etadi,
+    yonidagi kichik tugma printer, nusxa va sahifalarni tanlatadi.
+
   Kritik qiymat chiqsa, shifokorga xabar bering va "Kritik natijalar"da belgilang.
   Tasdiqlangan natijani tuzatish uchun "Qayta ochish" va sababi kerak.
-  Klinika: Vaqtga yozish, Shifokor qabuli, Diagnostika, Muolaja, Operatsiya, Qabul bo'limi, Statsionar.
-  Kassa: F6 naqd, F2 karta, F9 chek. Qarzdan kechish buyurtma kartasida (sababi yoziladi).
-  Skaner qaysi oynada bo'lsangiz ham ishlaydi: kod o'qilganda mos buyurtma ochiladi.
+  Shifokorlar bo'limi: Shifokor qabuli, Diagnostika, Muolaja, Operatsiya, Qabul bo'limi, Statsionar.
+  Nofaol analiz ro'yxatga olishda ko'rinmaydi. Administrator Sozlash > Tahlillar katalogida faol qilsa, chiqadi.
+  Ishlatilgan analiz o'chirilsa, nofaol bo'ladi: eski natijalar buzilmaydi.
+
+  OYNALAR. Bo'limlar tepadagi menyuda, ochilgan oynalar uning tagidagi qatorda turadi.
+    Har oyna Windows'dagidek: sarlavhasidan ushlab suriladi, chetidan tortib o'lchami o'zgaradi,
+    tugmalari yig'ish, to'liq ochish va X. Chap yoki o'ng chetga olib borsangiz yarim ekranga joylashadi.
+    Qatordagi nomi bosilsa oldinga chiqadi, yana bosilsa yig'iladi. Pastga tortilsa alohida oyna bo'ladi
+    (ikkinchi monitor uchun). Qatorning o'ng chetidagi tugma: yonma-yon yoki ustma-ust joylash.
 
   KLAVISHLAR. Istalgan oynada F1 bosing: shu oynaning klavishlari chiqadi.
     Hamma joyda    F2 yangi buyurtma, F3 qidiruv, F5 yangilash, F10 saqlash, Probel belgilash,
-                   Ctrl+A hammasi, Ctrl+Tab keyingi oyna, Ctrl+W oynani yopish, Esc yopish
+                   Ctrl+A hammasi, Ctrl+Tab keyingi oyna, Ctrl+W oynani yopish, Esc yopish,
+                   Alt+chap va Alt+o'ng yarim ekran, Alt+tepa to'liq, Alt+past kichraytirish
     Yangi buyurtma F4 bemor, F6 analiz qidiruvi, F8 CITO, F9 oxirgi chek, F10 saqlash
+    Kassa          F10 to'lovni qabul qilish, F6 naqd, F2 karta, F9 chek
     Natija kiritish F4 jonli blank, F6 qidiruv, F7 leykoformula, F8 butun buyurtma, F9 tasdiqlash, F10 saqlash
-    Natija berish  F6 to'lov, F9 chop etish, Ctrl+S PDF
-    Buyurtmalar    F6 to'lov, F8 yorliqlar, F9 chek
-    Kassa          F6 naqd, F2 karta, F9 chek
+    Natija berish  F9 chop etish, Ctrl+S PDF, Ctrl+F matn qidirish
+    Buyurtmalar    F8 yorliqlar, F9 chek
     Shifokor       F4 keyingi bemor, F2 matnda keyingi bo'sh joy, F9 chop etish, F10 yakunlash
 
-  Bemorga avtomatik xabar: Boshqaruv > Sozlamalar > Eslatmalar. Hammasi boshida o'chiq turadi.
+  Bemorga avtomatik xabar: Sozlash > Sozlamalar > Eslatmalar. Hammasi boshida o'chiq turadi.
   Rang, shrift va yozuv o'lchami: o'ng yuqoridagi ism > Ko'rinish. Til ham shu menyuda:
     o'zbekcha (lotin, kirill), ruscha, inglizcha. Til dastur qayta ochilganda almashadi.
     Bemor ismi va natija matni tarjima qilinmaydi.
-  Ikki oynani yonma-yon qo'yish yoki alohida oynaga chiqarish: varaq ustida sichqonchaning o'ng tugmasi.
 
 
 7. ANALIZATOR ULASH
 
   Analizator > Analizatorlar > Analizator qo'shish. Modelni ro'yxatdan tanlang.
   Tarmoqli analizatorga server IP manzilini va shu oynadagi portni yozing.
-  COM-portli analizator serverga ulanmagan bo'lsa, uning yonidagi kompyuterga o'rnatgichdan
-  "Analizator agenti"ni o'rnating (kalit: "Boshqa kompyuterdagi analizator" tugmasida).
+  COM-portli analizator serverga ulanmagan bo'lsa, uning yonidagi kompyuterga o'rnatgichni
+  ishga tushirib, "Ishlash kompyuteri" ostidagi COM-port katagini belgilang (kalit: "Boshqa kompyuterdagi analizator" tugmasida).
   Avval "Sinov xabari" bilan tekshiring, keyin bitta namunani qo'lda solishtiring.
   Tanilmagan namunalar "Kelgan xabarlar"da kutib turadi, yo'qolmaydi.
   Analizator HL7 yoki ASTM dan boshqa ko'rinishda yuborsa: "Format" varag'ida qoida yozing va
   haqiqiy xabarni qo'yib, "O'qib ko'rish" bilan tekshiring.
   Analizator chizgan grafik va gistogramma natijaga biriktiriladi, blankga chiqarish mumkin.
-  Antibiotik chegaralari: Boshqaruv > Ma'lumotnomalar > Chegaraviy qiymatlar > "CSV dan yuklash" (EUCAST Excel fayli ham shu yerda). Faylni eucast.org saytidan
+  Antibiotik chegaralari: Sozlash > Ma'lumotnomalar > Chegaraviy qiymatlar > "CSV dan yuklash" (EUCAST Excel fayli ham shu yerda). Faylni eucast.org saytidan
   o'zingiz yuklaysiz. CLSI jadvali pullik, uni qo'lda yoki CSV dan kiritasiz.
 
 
 8. ZAXIRA
 
   Har kuni soat 03:00 da (sozlanadi) siqilgan nusxa olinadi: 5 kunlik, 4 haftalik, 6 oylik.
-  Joy tugab qolmasligi uchun eskilari o'zi o'chadi. Hozir olish: Boshqaruv > Baza va zaxira.
+  Joy tugab qolmasligi uchun eskilari o'zi o'chadi. Hozir olish: Sozlash > Baza va zaxira.
   Nusxa yilda bir necha marta boshqa kompyuterda tiklab tekshirilsin.
 
   Tiklash (administrator buyruq satrida):
@@ -143,8 +189,8 @@ Muallif: Jahonbek Murodullayev
   Parol qo'yilmagan bo'lsa, --pass kerak emas.
 
   ZAXIRA SERVER (asosiy kompyuter buzilsa ham ish to'xtamasin):
-    1) Asosiy serverda: Boshqaruv > Baza va zaxira > Zaxira server > Zaxirani yoqish. Kalit chiqadi.
-    2) Ikkinchi kompyuterga "Server"ni o'rnating, so'ng administrator buyruq satrida:
+    1) Asosiy serverda: Sozlash > Baza va zaxira > Zaxira server > Zaxirani yoqish. Kalit chiqadi.
+    2) Ikkinchi kompyuterga "Server kompyuteri"ni o'rnating, so'ng administrator buyruq satrida:
          net stop "JohaLAB Server"
          "C:\Program Files\JohaLAB\JohaLAB.Server.exe" --replica-setup=ASOSIY_IP --key=KALIT --name=Zaxira
          net start "JohaLAB Server"
@@ -160,13 +206,15 @@ Muallif: Jahonbek Murodullayev
 
 9. YANGILASH
 
-  Yangi o'rnatgichni avval serverda, keyin ishchi o'rinlarda ishga tushiring.
+  Yangi o'rnatgichni avval serverda, keyin xodimlar kompyuterlarida ishga tushiring.
   Baza saqlanadi. Tuzilma o'zgarsa, oldin to'liq nusxa olinadi (baza papkasida).
 
 
 10. MUAMMO BO'LSA
 
-  "Serverga ulanib bo'lmadi": server yoqilganmi, tarmoq bitta-mi, manzil to'g'rimi.
+  "Server topilmadi": server yoqilganmi, ikkala kompyuter bitta tarmoqda yoki VPN'dami.
+     Server kompyuterida JohaLAB kirish oynasini oching, chap pastdagi manzilni qo'lda yozing.
+     Antivirus 47100 (TCP) va 47101 (UDP) portlarini to'smasin.
      Serverda "Xizmatlar" oynasida "JohaLAB Server" ishlab turgan bo'lsin.
   Port band (47100): administrator buyruq satrida
      "C:\Program Files\JohaLAB\JohaLAB.Server.exe" --port-save=47200
@@ -199,13 +247,13 @@ Muallif: Jahonbek Murodullayev
     "Kabinetga istalgan manzildan ulanish" yoqilgan bo'lishi kerak. Xodimlar baribir ro'yxatdagi manzildan kiradi.
   Hamkor klinika: Xodimlar va huquqlar > Xodim qo'shish, lavozimi "Hamkor yoki shifokor kabineti",
     tashkilotini tanlang. U Windows dasturi yoki ilova orqali buyurtma beradi, natija va hisobini ko'radi.
-  Xuddi shu ishlar Telegram botda ham bor: bemor botga raqamini yuborib ulanadi.
+  Xuddi shu ishlar Telegram botda ham bor: bemor chekdagi QR kod bilan yoki raqamini yuborib ulanadi.
   Maxfiy tahlil (masalan OIV) kabinet, ilova va botda hech qachon chiqmaydi.
 
 
 13. TASHQI ULANISHLAR
 
-  Boshqaruv > Tashqi ulanishlar > Ulanish qo'shish. Tayyor sozlamalar: klinika dasturlari (HL7, FHIR), DHP,
+  Sozlash > Tashqi ulanishlar > Ulanish qo'shish. Tayyor sozlamalar: klinika dasturlari (HL7, FHIR), DHP,
     Microsoft SQL Server, PostgreSQL, MySQL, Oracle, Firebird, Access, fayl papkasi, 1C, Bitrix24, amoCRM, Jira.
   Tartib: tayyorini tanlang, manzil va kalitni yozing, "Ulanishni sinash", keyin bitta buyurtmani yuborib ko'ring.
   Ketmagan xabar yo'qolmaydi, navbatda turadi va qayta yuboriladi.
@@ -224,15 +272,30 @@ Muallif: Jahonbek Murodullayev
 
 15. HISOBOT KUBI, SHAKLLAR, SQL
 
-  Hisobot > Ko'p o'lchamli tahlil: maydonlarni qator va ustunga qo'shing, katakni ikki marta bosing, tarkibi ochiladi.
-  Hisobot > Hisobot shakllari: o'zingizdagi (masalan davlat) Excel shaklni yuklang, kataklarga belgi qo'ying ("Belgi yasash" yordam beradi).
+  Hisobotlar > Kub tahlili: maydonlarni qator va ustunga qo'shing, katakni ikki marta bosing, tarkibi ochiladi.
+  Hisobotlar > Hisobot shakllari: o'zingizdagi (masalan davlat) Excel shaklni yuklang, kataklarga belgi qo'ying ("Belgi yasash" yordam beradi).
     Dasturdagi 4 ta namuna rasmiy shakl EMAS. Rasmiy shaklni sog'liqni saqlash boshqarmasidan oling.
-  Boshqaruv > Qo'shimcha ustun va so'rovlar: ro'yxatlarga SQL bilan ustun, shart va alohida hisobot qo'shish.
+  Tizim > Qo'shimcha so'rovlar: ro'yxatlarga SQL bilan ustun, shart va alohida hisobot qo'shish.
     SQL faqat o'qiydi, ma'lumotni o'zgartira olmaydi. Huquqni faqat ishonchli xodimga bering.
 
 
 16. LITSENZIYA VA YORDAM
 
-  Boshqaruv > Litsenziya: holat va server raqami. Muallif bergan .jlic faylini shu yerda yuklang.
+  Tizim > Litsenziya: holat va server raqami. Muallif bergan .jlic faylini shu yerda yuklang.
   Muddat tugasa, eski natijalar ochiq qoladi, faqat yangi buyurtma to'xtaydi.
-  Boshqaruv > Yordam markazi: shu qo'llanma, savol qidirish va muallifga murojaat (texnik ma'lumot bilan).
+  Tizim > Yordam markazi: shu qo'llanma, savol qidirish va muallifga murojaat (texnik ma'lumot bilan).
+
+
+17. GODEX YORLIQ PRINTERI VA PISTOLET
+
+  1) GoDEX drayverini o'rnating (printer Windows'da ko'rinsin), rulonni qo'ying va printerning o'z tugmasi
+     bilan qog'ozni moslang (kalibrlash, printer qo'llanmasida yozilgan).
+  2) JohaLAB nomidan taniydi va yorliqni to'g'ridan-to'g'ri GoDEX tilida (EZPL) yuboradi.
+     Tanimasa: o'ng yuqoridagi ism > Printerlar > printer nomi > turi "Yorliq printeri", tili "GoDEX (EZPL)".
+     Zichligi modelga bog'liq: 203 yoki 300 dpi. "Sinov chop etish" bilan tekshiring.
+  3) Yorliq o'lchami Sozlash > Blank va yorliqlar oynasida, boshida 50 x 30 mm. O'zingizdagi qog'ozga moslang.
+  Zebra (ZPL), Xprinter va TSC (TSPL) ham shunday ishlaydi.
+
+  PISTOLET. USB pistolet klaviatura kabi ishlaydi, drayver kerak emas. Kod oxirida Enter yuborsin
+  (ko'pchilik modelda boshidan shunday). Code 128 o'qiy olishi kerak.
+  Skanerlaganda o'zi qabul qilinmasin desangiz: Sozlamalar > Ish qoidalari.

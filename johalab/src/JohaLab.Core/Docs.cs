@@ -119,6 +119,8 @@ public static partial class Docs
     static void Dash(SKCanvas c, double x0, double y0, double x1, double y1, SKColor col) { using var p = new SKPaint { Color = col, StrokeWidth = .6f, IsStroke = true, IsAntialias = true, PathEffect = SKPathEffect.CreateDash(new[] { 2.4f, 2.2f }, 0) }; c.DrawLine((float)x0, (float)y0, (float)x1, (float)y1, p); }
     static SKColor Col(string s, SKColor d) => SKColor.TryParse(s, out var c) ? c : d;
 
+    /// <summary>Muharrir uchun: har elementning qog'ozdagi joyi (sahifa, tartib raqami, to'rtburchak pt da). Oddiy chop etishda bo'sh.</summary>
+    [ThreadStatic] public static List<(int page, int i, SKRect r)>? Marks; static SKRect Sr(double x, double y, double w, double h) => SKRect.Create((float)x, (float)y, (float)w, (float)h);
     /// <summary>Klassik blank ikkinchi betga ozgina o'tib ketsa, shrift bir oz kichrayib bitta betga sig'adi.</summary>
     public static Doc Blank(Rec lay, Rec d)
     {
@@ -126,20 +128,31 @@ public static partial class Docs
     }
     static Doc Draw(Rec lay, Rec d, int pages)
     {
-        bool a5 = lay.S("page") == "A5"; double W_ = a5 ? 148 : 210, H_ = a5 ? 210 : 297; var doc = new Doc(W_, H_); double m = lay.D("margin", 14) * Doc.Mm, w = doc.W - 2 * m, fs = lay.D("size", 9.5), y = 0; string lang = lay.S("lang", "uz"); var acc = Col(lay.S("accent"), Blue);
+        Marks?.Clear(); var all_ = lay.Rs("blocks"); bool a5 = lay.S("page") == "A5"; double W_ = a5 ? 148 : 210, H_ = a5 ? 210 : 297; var doc = new Doc(W_, H_); double m = lay.D("margin", 14) * Doc.Mm, w = doc.W - 2 * m, fs = lay.D("size", 9.5), y = 0; string lang = lay.S("lang", "uz"); var acc = Col(lay.S("accent"), Blue);
         string X(string k) => Tr(k, lang); var cl = d.R("clinic") ?? new Rec(); int page = 0; string foot = $"{X("no")} {d.S("no")}   {d.S("patient")}";
         void Foot() { if (d.B("draft")) { doc.C.Save(); doc.C.Translate((float)(doc.W / 2), (float)(doc.H * .56)); doc.C.RotateDegrees(-32); T(doc.C, X("draft"), 0, 0, Disp, 62, new SKColor(0x0B, 0x5C, 0xFF, 24), SKTextAlign.Center); doc.C.Restore(); } if (pages > 0) { T(doc.C, foot, m, doc.H - m + 13, Reg, 7.2, Mute); T(doc.C, lang == "uz" ? $"{page}-bet, jami {pages}" : lang == "ru" ? $"Стр. {page} из {pages}" : $"Page {page} of {pages}", m + w, doc.H - m + 13, Med, 7.6, Navy, SKTextAlign.Right); return; } L(doc.C, m, doc.H - m + 4, m + w, doc.H - m + 4, Line, 0.5); T(doc.C, foot, m, doc.H - m + 14, Reg, 7.5, Mute); T(doc.C, X("page") + " " + page, m + w, doc.H - m + 14, Reg, 7.5, Mute, SKTextAlign.Right); }
-        void New() { if (page > 0) Foot(); doc.Begin(); page++; y = m; }
+        void New() { if (page > 0) Foot(); doc.Begin(); page++; y = m; foreach (var q in lay.Rs("blocks")) if (q.S("t") == "free" && (q.S("pg") == "all" || q.S("pg") == "" && page == 1)) Free(q); }
         bool Need(double h) { if (y + h <= doc.H - m - 6) return false; New(); return true; }
-        New();
-        foreach (var b in lay.Rs("blocks"))
-            switch (b.S("t"))
+        string BF(string f) => System.Text.RegularExpressions.Regex.Replace(f, @"\{(\w+)\}", q => q.Groups[1].Value switch { "clinic" => cl.S("name"), "address" => cl.S("address"), "clinic_phone" => cl.S("phone"), "license" => cl.S("license"), "dob" => Dt.YmdStr(d.L("dob")), "sex" => d.I("sex") == 1 ? X("m") : d.I("sex") == 2 ? X("f") : "", "date" => Dt.Full(d.L("at")), "taken" => Dt.Full(d.L("taken")), "ready" => Dt.Full(d.L("ready")), "today" => Dt.Full(Dt.Now), var k => d.S(k) }); static SKTextAlign Al(Rec b) => b.S("a") switch { "c" => SKTextAlign.Center, "r" => SKTextAlign.Right, _ => SKTextAlign.Left }; double Ax(Rec b, double x, double box, double wd) => b.S("a") switch { "c" => x + (box - wd) / 2, "r" => x + box - wd, _ => x }; static SKTypeface Tf(Rec b) => b.B("b") ? Bold : Reg;
+        // sahifaning istalgan joyiga qo'yiladigan element: o'rni varaqning chap yuqori burchagidan, mm da
+        void Free(Rec b)
+        {
+            double fx = b.D("x") * Doc.Mm, fy = b.D("y") * Doc.Mm, bw = Math.Max(4, b.D("w", 40) * Doc.Mm), bh = Math.Max(2, b.D("h", 20) * Doc.Mm); Marks?.Add((page - 1, all_.IndexOf(b), Sr(fx, fy, bw, bh))); int al = (int)Math.Clamp(b.D("op", 100) * 2.55, 10, 255); if (al < 255) doc.C.SaveLayer(new SKPaint { Color = SKColors.White.WithAlpha((byte)al) }); switch (b.S("f", "text"))
+            { case "image": if (b.S("img") != "") Img(doc.C, b.S("img"), fx, fy, bw, bh, b.S("a") == "r", b.S("a") == "c"); break; case "qr": if (BF(b.S("text")).Trim() is { Length: > 0 } qv) Qr(doc.C, qv, fx, fy, Math.Min(bw, bh)); break; case "bar": if (BF(b.S("text", "{no}")).Trim() is { Length: > 0 } bv) Bar(doc.C, bv, fx, fy, bw, bh); break; case "line": R(doc.C, fx, fy, bw, Math.Max(.4, b.D("size", 1)), Col(b.S("color"), Navy)); break; case "rect": { using var pn = new SKPaint { Color = Col(b.S("color"), Navy), IsStroke = !b.B("b"), StrokeWidth = (float)Math.Max(.4, b.D("size", 1)), IsAntialias = true }; doc.C.DrawRoundRect((float)fx, (float)fy, (float)bw, (float)bh, 3, 3, pn); break; } default: { double sz = b.D("size", 9), ty = fy + sz; foreach (var ln in BF(b.S("text")).Split('\n')) ty = Tb(doc.C, ln == "" ? " " : ln, fx, ty, bw, Tf(b), sz, Col(b.S("color"), Navy), 1.3, Al(b)); break; } }
+            if (al < 255) doc.C.Restore();
+        }
+        New(); double w0 = w, zk = 1, zy = 0;
+        // bo'lak kattaligi: shu bo'lak o'z joyida kattalashtirib yoki kichraytirib chiziladi, eni sahifaga sig'averadi
+        void Zoom(Rec b, double least) { zk = Math.Clamp(b.D("k", 100), 40, 250) / 100; if (zk == 1) return; Need(least * zk); zy = y; doc.C.Save(); doc.C.Translate((float)m, (float)y); doc.C.Scale((float)zk); doc.C.Translate((float)-m, (float)-y); w = w0 / zk; } void Unzoom() { if (zk == 1) return; doc.C.Restore(); y = zy + (y - zy) * zk; w = w0; zk = 1; }
+        foreach (var b in all_)
+        {
+            int p0 = page; double yA = y; if (b.S("t") is "header" or "head3" or "title" or "patient" or "orderno" or "card" or "sign" or "sign2" or "qr") Zoom(b, b.S("t") switch { "header" or "head3" => b.D("h", 58) + 40, "patient" or "card" => 110, "sign" or "sign2" => 78, "qr" => 58, _ => 30 }); double fsWas = fs; if (b.S("t") == "results" && b.D("size") >= 5) fs = Math.Min(20, b.D("size")) * lay.D("tight", 1); switch (b.S("t"))
             {
                 case "header":
                     {
-                        double lh = b.D("h", 44); if (b.B("logo")) { if (cl.S("logo") != "") Img(doc.C, cl.S("logo"), m, y, lh * 2.2, lh); else DrawMark(doc.C, m, y, lh * 0.95); }
-                        double tx = m + (b.B("logo") ? (cl.S("logo") != "" ? lh * 2.2 + 8 : lh * 1.45 + 8) : 0); T(doc.C, cl.S("name", "Laboratoriya"), tx, y + 14, Semi, 14, Navy);
-                        double yy = y + 27; foreach (var s in new[] { cl.S("address"), string.Join("   ", new[] { cl.S("phone"), cl.S("email"), cl.S("site") }.Where(s => s != "")), cl.S("license") is { Length: > 0 } lic && !lic.StartsWith("Lits") && !lic.StartsWith("Лиц") ? "Litsenziya " + lic : cl.S("license") }.Where(s => s != "")) { yy = Tb(doc.C, s, tx, yy, m + w - tx, Reg, 8, Mute, 1.35); }
+                        double lh = b.D("h", 44), ns = b.D("ns", 14), ts = b.D("ts", 8); if (b.B("logo")) { if (cl.S("logo") != "") Img(doc.C, cl.S("logo"), m, y, lh * 2.2, lh); else DrawMark(doc.C, m, y, lh * 0.95); }
+                        double tx = m + (b.B("logo") ? (cl.S("logo") != "" ? lh * 2.2 + 8 : lh * 1.45 + 8) : 0); T(doc.C, cl.S("name", "Laboratoriya"), tx, y + ns, Semi, ns, Navy);
+                        double yy = y + ns * 1.35 + ts; foreach (var s in new[] { cl.S("address"), string.Join("   ", new[] { cl.S("phone"), cl.S("email"), cl.S("site") }.Where(s => s != "")), cl.S("license") is { Length: > 0 } lic && !lic.StartsWith("Lits") && !lic.StartsWith("Лиц") ? "Litsenziya " + lic : cl.S("license") }.Where(s => s != "")) { yy = Tb(doc.C, s, tx, yy, m + w - tx, Reg, ts, Mute, 1.35); }
                         y = Math.Max(y + lh, yy - 6) + 8; R(doc.C, m, y, w, 1.6, acc); y += 14; break;
                     }
                 case "title": T(doc.C, b.S("text", X("title")), m, y + 10, Semi, 13, Navy); y += 22; if (d.B("partial")) { T(doc.C, X("part"), m, y, Med, 8.5, Red); y += 12; } break;
@@ -153,11 +166,11 @@ public static partial class Docs
                     }
                 case "head3":
                     {
-                        double lh = b.D("h", 58), lw = w * .36, rw = w * .2, ly = y + 9; T(doc.C, cl.S("name"), m, ly, Semi, 10.5, Navy); ly = y + 9 + 13; if (Tw(cl.S("name"), Semi, 10.5) > lw) { ly = Tb(doc.C, "", m, y, lw, Semi, 10.5, Navy); R(doc.C, m - 1, y - 2, w * .5, 15, SKColors.White); ly = Tb(doc.C, cl.S("name"), m, y + 9, lw, Semi, 10.5, Navy, 1.2) + 1; }
-                        foreach (var (k, v) in new[] { ("addr", cl.S("address")), ("tel", cl.S("phone")), ("", string.Join("   ", new[] { cl.S("email"), cl.S("site") }.Where(q => q != ""))), ("lic", cl.S("license")) }) if (v != "") ly = Tb(doc.C, (k == "" ? "" : X(k) + (k == "tel" ? " " : ": ")) + v, m, ly, lw, Reg, 7.8, Mute, 1.32);
+                        double lh = b.D("h", 58), nz = b.D("ns", 10.5), ts = b.D("ts", 7.8), lw = w * .36, rw = w * .2, ly = Tb(doc.C, cl.S("name"), m, y + nz * .86, lw, Semi, nz, Navy, 1.2) + ts * .3;
+                        foreach (var (k, v) in new[] { ("addr", cl.S("address")), ("tel", cl.S("phone")), ("", string.Join("   ", new[] { cl.S("email"), cl.S("site") }.Where(q => q != ""))), ("lic", cl.S("license")) }) if (v != "") ly = Tb(doc.C, (k == "" ? "" : X(k) + (k == "tel" ? " " : ": ")) + v, m, ly, lw, Reg, ts, Mute, 1.32);
                         double cx0 = m + lw, cw = w - lw - rw; if (cl.S("logo") != "") Img(doc.C, cl.S("logo"), cx0, y - 2, cw, lh, false, true); else { DrawMark(doc.C, cx0 + cw / 2 - lh * .5, y - 2, lh * .72); var nm = cl.S("name") is { Length: > 0 and < 26 } z ? z : "JohaLAB"; double ns = 11.5; while (ns > 7 && Tw(nm, Disp, ns) > cw - 8) ns -= .4; T(doc.C, nm, cx0 + cw / 2, y + lh - 3, Disp, ns, Deep(acc, .15), SKTextAlign.Center); }
-                        if (cl.S("eqa") != "") Img(doc.C, cl.S("eqa"), m + w - rw, y - 2, rw, lh, true); else if (b.B("qr") && d.S("qr") != "") { double q = 46; Qr(doc.C, d.S("qr"), m + w - q + 3, y - 5, q); double qy = y + 6; foreach (var l in X("scan").Split('\n')) { T(doc.C, l, m + w - q - 2, qy, Reg, 6.6, Mute, SKTextAlign.Right); qy += 8.4; } T(doc.C, d.S("code"), m + w - q - 2, qy + 1, Med, 7, Navy, SKTextAlign.Right); }
-                        y = Math.Max(y + lh, ly - 7) + 7; R(doc.C, m, y, w, 1.8, acc); R(doc.C, m + w * .36, y, w * .44, 1.8, new SKColor(0x10, 0xB4, 0xF0)); y += 20; break;
+                        if (cl.S("eqa") != "") Img(doc.C, cl.S("eqa"), m + w - rw, y - 2, rw, lh, true); else if (b.B("qr") && d.S("qr") != "") { double q = Math.Clamp(b.D("qs", 46), 24, rw); Qr(doc.C, d.S("qr"), m + w - q + 3, y - 5, q); double qy = y + 6; foreach (var l in X("scan").Split('\n')) { T(doc.C, l, m + w - q - 2, qy, Reg, 6.6, Mute, SKTextAlign.Right); qy += 8.4; } T(doc.C, d.S("code"), m + w - q - 2, qy + 1, Med, 7, Navy, SKTextAlign.Right); }
+                        y = Math.Max(Math.Max(y + lh, ly - 7), b.B("qr") && d.S("qr") != "" && cl.S("eqa") == "" ? y + Math.Clamp(b.D("qs", 46), 24, rw) - 6 : 0) + 7; R(doc.C, m, y, w, 1.8, acc); R(doc.C, m + w * .36, y, w * .44, 1.8, new SKColor(0x10, 0xB4, 0xF0)); y += 20; break;
                     }
                 case "orderno": T(doc.C, X("no") + " " + d.S("no"), m + w / 2, y, Semi, 13, Navy, SKTextAlign.Center); y += 8; if (d.B("partial")) { T(doc.C, X("part"), m + w / 2, y + 5, Med, 8, Red, SKTextAlign.Center); y += 11; } break;
                 case "card":
@@ -169,22 +182,31 @@ public static partial class Docs
                     }
                 case "sign2":
                     {
-                        Need(72); y += 16; double hw = w * .5; int k = 0; foreach (var (lb, who, sg) in new[] { ("by", d.S("lab_by"), d.S("lab_sign")), ("okby", d.S("clin_by"), d.S("clin_sign")) }) { double x = m + 6 + k++ * hw; T(doc.C, X(lb), x, y, Reg, 8, Mute); T(doc.C, who == "" ? "" : who, x, y + 13, Semi, 9.6, Navy); if (sg != "") Img(doc.C, sg, x, y + 14, 92, 26); L(doc.C, x, y + 40, x + hw * .72, y + 40, Navy, .8); T(doc.C, X("signl"), x, y + 49, Reg, 7, Mute); }
-                        if (b.B("stamp") && cl.S("stamp") != "") Img(doc.C, cl.S("stamp"), m + w * .5 - 58, y - 10, 74, 74); y += 62; break;
+                        Need(72); y += 16; double hw = w * .5; int k = 0; foreach (var (lb, who, sg) in new[] { ("by", d.S("lab_by"), d.S("lab_sign")), ("okby", d.S("clin_by"), d.S("clin_sign")) }) { double x = m + 6 + k++ * hw; T(doc.C, X(lb), x, y, Reg, 8, Mute); T(doc.C, who == "" ? "" : who, x, y + 13, Semi, 9.6, Navy); if (sg != "") Img(doc.C, sg, x, y + 40 - b.D("sh", 26), 160, b.D("sh", 26)); L(doc.C, x, y + 40, x + hw * .72, y + 40, Navy, .8); T(doc.C, X("signl"), x, y + 49, Reg, 7, Mute); }
+                        if (b.B("stamp") && cl.S("stamp") != "") { double st = b.D("st", 74); Img(doc.C, cl.S("stamp"), m + w * .5 - 21 - st / 2, y + 27 - st / 2, st, st); } y += 62; break;
                     }
                 case "results": if (b.S("style") == "band") Band(b); else Results(b); break;
                 case "sign":
                     {
-                        Need(64); y += 6; double x = m; foreach (var (k, who, sg) in new[] { ("lab", d.S("lab_by"), d.S("lab_sign")), ("clin", d.S("clin_by"), d.S("clin_sign")) }) { if (who == "") continue; T(doc.C, X(k), x, y + 10, Reg, 8, Mute); if (sg != "") Img(doc.C, sg, x, y + 8, 90, 28); L(doc.C, x, y + 38, x + w * 0.3, y + 38, Line, 0.8); T(doc.C, who, x, y + 49, Med, 9, Navy); x += w * 0.36; }
-                        if (b.B("stamp") && cl.S("stamp") != "") Img(doc.C, cl.S("stamp"), m + w - 74, y - 6, 70, 70); y += 62; break;
+                        Need(64); y += 6; double x = m; foreach (var (k, who, sg) in new[] { ("lab", d.S("lab_by"), d.S("lab_sign")), ("clin", d.S("clin_by"), d.S("clin_sign")) }) { if (who == "") continue; T(doc.C, X(k), x, y + 10, Reg, 8, Mute); if (sg != "") Img(doc.C, sg, x, y + 38 - b.D("sh", 28), 160, b.D("sh", 28)); L(doc.C, x, y + 38, x + w * 0.3, y + 38, Line, 0.8); T(doc.C, who, x, y + 49, Med, 9, Navy); x += w * 0.36; }
+                        if (b.B("stamp") && cl.S("stamp") != "") { double st = b.D("st", 70); Img(doc.C, cl.S("stamp"), m + w - 39 - st / 2, y + 29 - st / 2, st, st); } y += 62; break;
                     }
                 case "qr": if (d.S("qr") != "") { Need(58); Qr(doc.C, d.S("qr"), m, y, 48); T(doc.C, X("check"), m + 56, y + 14, Med, 8.5, Navy); Tb(doc.C, d.S("qr_text", d.S("qr")), m + 56, y + 27, w - 60, Reg, 7.5, Mute); y += 58; } break;
-                case "text": { var s = b.S("text"); if (b.B("note")) s = s == "" ? X("note") : s + "\n" + X("note"); if (s == "") break; double sz = b.D("size", 8); var n = Wrap(s, Reg, sz, w).Count; Need(n * sz * 1.35 + 4); y = Tb(doc.C, s, m, y + sz, w, Reg, sz, Mute, 1.35) + 4; break; }
-                case "image": if (b.S("img") != "") { double h = b.D("h", 60); Need(h); Img(doc.C, b.S("img"), m, y, w, h); y += h + 6; } break;
-                case "line": y += 4; L(doc.C, m, y, m + w, y, Line); y += 6; break;
+                case "text": { var s = BF(b.S("text")); if (b.B("note")) s = s == "" ? X("note") : s + "\n" + X("note"); if (s == "") break; double sz = b.D("size", 8); if (sz < 3) sz = 8; foreach (var ln in s.Split('\n')) { var one = ln == "" ? " " : ln; Need(Wrap(one, Tf(b), sz, w).Count * sz * 1.35 + 4); y = Tb(doc.C, one, m, y + sz, w, Tf(b), sz, Col(b.S("color"), Mute), 1.35, Al(b)) - sz; } y += sz + 4; break; }
+                case "image": if (b.S("img") != "") { double h = b.D("h", 60); Need(h); Img(doc.C, b.S("img"), m, y, w, h, b.S("a") == "r", b.S("a") == "c"); y += h + 6; } break;
+                case "myqr": if (BF(b.S("text")).Trim() is { Length: > 0 } qv) { double q = Math.Clamp(b.D("h", 60), 20, 300); var cap = BF(b.S("cap")); Need(q + (cap != "" ? 14 : 4)); double qx = Ax(b, m, w, q); Qr(doc.C, qv, qx, y, q); y += q + 4; if (cap != "") y = Tb(doc.C, cap, m, y + 6, w, Reg, 7.6, Mute, 1.3, Al(b)); y += 4; } break;
+                case "mybar": if (BF(b.S("text", "{no}")).Trim() is { Length: > 0 } bv) { double h = Math.Clamp(b.D("h", 30), 10, 200), bw = Math.Clamp(b.D("w", 50) * Doc.Mm, 40, w); Need(h + 16); double bx = Ax(b, m, w, bw); Bar(doc.C, bv, bx, y, bw, h); T(doc.C, bv, bx + bw / 2, y + h + 9, Med, 7.6, Navy, SKTextAlign.Center); y += h + 16; } break;
+                case "table":
+                    {
+                        var rows = BF(b.S("text")).Split('\n').Where(q => q.Trim() != "").Select(q => q.Split('|').Select(z => z.Trim()).ToList()).ToList(); if (rows.Count == 0) break; int nc = rows.Max(q => q.Count); double cw = w / nc, sz = Math.Clamp(b.D("size", 8.6), 5, 24); for (int ri = 0; ri < rows.Count; ri++) { bool hd = ri == 0 && b.B("head"); var cs = Enumerable.Range(0, nc).Select(i => Wrap(i < rows[ri].Count ? rows[ri][i] : "", hd ? Semi : Reg, sz, cw - 10)).ToList(); double rh = cs.Max(q => Math.Max(1, q.Count)) * sz * 1.28 + 6; Need(rh); if (hd) R(doc.C, m, y, w, rh, acc, 2); for (int i = 0; i < nc; i++) { double ty = y + sz + 2.4; foreach (var l in cs[i]) { T(doc.C, l, m + i * cw + 5, ty, hd ? Semi : Reg, sz, hd ? SKColors.White : Navy); ty += sz * 1.28; } } y += rh; if (!hd) L(doc.C, m, y, m + w, y, Line, .6); } y += 8; break;
+                    }
+                case "line": y += 4; if (b.B("dash")) Dash(doc.C, m, y, m + w, y, Col(b.S("color"), Line)); else R(doc.C, m, y, w, Math.Clamp(b.D("size", .8), .3, 20), Col(b.S("color"), Line)); y += 6 + Math.Clamp(b.D("size", .8), .3, 20); break;
                 case "space": y += b.D("h", 10); break;
                 case "break": New(); break;
             }
+            Unzoom(); fs = fsWas; if (Marks != null && b.S("t") is not ("free" or "break")) { int ix = all_.IndexOf(b); if (page == p0) Marks.Add((page - 1, ix, Sr(m - 3, yA - 9, w + 6, Math.Max(10, y - yA)))); else for (int g = p0; g <= page; g++) Marks.Add((g - 1, ix, g == p0 ? Sr(m - 3, yA - 6, w + 6, Math.Max(8, doc.H - m - yA)) : g == page ? Sr(m - 3, m - 6, w + 6, Math.Max(8, y - m)) : Sr(m - 3, m - 6, w + 6, doc.H - 2 * m))); }
+        }
+        foreach (var q in lay.Rs("blocks")) if (q.S("t") == "free" && q.S("pg") == "last") Free(q);
         Foot(); doc.End(); return doc;
 
         void Band(Rec b)
@@ -268,14 +290,14 @@ public static partial class Docs
     }
     public static void LabelTo(SKCanvas c, Rec lay, Rec d)
     {
-        foreach (var i in lay.Rs("items"))
+        Marks?.Clear(); var its = lay.Rs("items"); foreach (var i in its)
         {
-            double x = i.D("x") * Doc.Mm, y = i.D("y") * Doc.Mm, w = i.D("w", 40) * Doc.Mm, h = i.D("h", 8) * Doc.Mm; var s = Fill(i.S("f"), d); if (s == "" && i.S("t") != "line") continue;
+            double x = i.D("x") * Doc.Mm, y = i.D("y") * Doc.Mm, w = i.D("w", 40) * Doc.Mm, h = i.D("h", 8) * Doc.Mm; var s = Fill(i.S("f"), d); Marks?.Add((0, its.IndexOf(i), Sr(x, y, w, i.S("t") is "text" or "" ? i.D("s", 7) * 1.25 : i.S("t") == "line" ? Math.Max(2, i.D("h", .3) * Doc.Mm) : h))); if (s == "" && i.S("t") is not ("line" or "image")) continue;
             switch (i.S("t"))
             {
                 case "bar": Bar(c, s, x, y, w, h, true); break;
                 case "qr": Qr(c, s, x, y, Math.Min(w, h)); break;
-                case "line": L(c, x, y, x + w, y, SKColors.Black, 0.8); break;
+                case "line": R(c, x, y, w, i.ContainsKey("h") && i.D("h") > 0 ? Math.Min(20, i.D("h") * Doc.Mm) : .8, SKColors.Black); break; case "image": if (i.S("img") != "") Img(c, i.S("img"), x, y, w, h, i.S("a") == "r", i.S("a") == "c"); break;
                 default:
                     var tf = i.B("b") ? Bold : Med; double sz = i.D("s", 7); while (sz > 4 && Tw(s, tf, sz) > w) sz -= 0.25; while (s.Length > 3 && Tw(s, tf, sz) > w) s = s[..^2] + "…"; var a = i.S("a") == "r" ? SKTextAlign.Right : i.S("a") == "c" ? SKTextAlign.Center : SKTextAlign.Left; T(c, s, a == SKTextAlign.Right ? x + w : a == SKTextAlign.Center ? x + w / 2 : x, y + sz * 0.95, tf, sz, SKColors.Black, a); break;
             }

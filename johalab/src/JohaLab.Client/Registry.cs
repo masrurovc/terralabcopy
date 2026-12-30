@@ -82,7 +82,7 @@ public static class Registry
             new("users", "Xodimlar va huquqlar", "user-cog", "sys.users", "Xodim qo'shish, lavozim va huquqlari", () => new Users()),
             new("tests", "Tahlillar katalogi", "library-big", "dir.catalog", "Tahlillar, narxi, me'yorlari", () => new Catalog()),
             new("dirs", "Ma'lumotnomalar", "book-open", "dir.catalog|dir.partners|dir.micro|dir.org|dir.prices|inv.manage|fin.manage|smp.store|qc.manage", "Filial, shifokor, idish, sabab va boshqalar", () => new Dirs()),
-            new("blanks", "Blank va yorliqlar", "layout-template", "dir.blanks", "Natija blanki va probirka yorlig'i", () => new Designer()),
+            new("blanks", "Blank va cheklar", "layout-template", "dir.blanks|sys.settings", "Blank, chek, talon va yorliq ko'rinishi: elementni bosing, suring, kattalashtiring", () => new Designer()),
             new("settings", "Sozlamalar", "settings", "sys.settings", "Laboratoriya nomi, logotip, chek, Telegram va qoidalar", () => new SettingsPage()),
             new("links", "Tashqi ulanishlar", "plug", "sys.api", "Klinika dasturi, 1C, davlat tizimi, CRM, oraliq baza", () => new LinksPage()),
             new("db", "Baza va zaxira", "database", "sys.backup|sys.settings", "Hajm, prognoz, zaxira nusxalar", () => new DbPage()) }),
