@@ -24,7 +24,7 @@
           <SolidColorBrush x:Key="Accent" Color="#0B5CFF"/><SolidColorBrush x:Key="AccentDeep" Color="#0847C9"/><SolidColorBrush x:Key="Cyan" Color="#10B4F0"/>
           <SolidColorBrush x:Key="Sel" Color="#DCE8FF"/><SolidColorBrush x:Key="Hover" Color="#EFF4FE"/>
           <SolidColorBrush x:Key="Crit" Color="#C81E3A"/><SolidColorBrush x:Key="CritBg" Color="#FCE9EC"/><SolidColorBrush x:Key="Warn" Color="#A65F00"/><SolidColorBrush x:Key="WarnBg" Color="#FFF1D6"/><SolidColorBrush x:Key="Ok" Color="#0B7F55"/><SolidColorBrush x:Key="OkBg" Color="#E0F4EB"/>
-          <SolidColorBrush x:Key="Glass" Color="#BAC6DE"/>
+          <SolidColorBrush x:Key="Glass" Color="#BAC6DE"/><SolidColorBrush x:Key="Deep" Color="#143C8F"/>
         </ResourceDictionary>
         <ResourceDictionary x:Key="Dark">
           <SolidColorBrush x:Key="TextControlPlaceholderForeground" Color="#8290B8"/><SolidColorBrush x:Key="TextControlPlaceholderForegroundPointerOver" Color="#8290B8"/><SolidColorBrush x:Key="TextControlPlaceholderForegroundFocused" Color="#8290B8"/>
@@ -34,7 +34,7 @@
           <SolidColorBrush x:Key="Accent" Color="#4C8DFF"/><SolidColorBrush x:Key="AccentDeep" Color="#7FB0FF"/><SolidColorBrush x:Key="Cyan" Color="#2CC8FF"/>
           <SolidColorBrush x:Key="Sel" Color="#23377F"/><SolidColorBrush x:Key="Hover" Color="#1A2760"/>
           <SolidColorBrush x:Key="Crit" Color="#FF7D92"/><SolidColorBrush x:Key="CritBg" Color="#431B34"/><SolidColorBrush x:Key="Warn" Color="#FFC266"/><SolidColorBrush x:Key="WarnBg" Color="#3D3024"/><SolidColorBrush x:Key="Ok" Color="#5FDCAB"/><SolidColorBrush x:Key="OkBg" Color="#123B44"/>
-          <SolidColorBrush x:Key="Glass" Color="#45558F"/>
+          <SolidColorBrush x:Key="Glass" Color="#45558F"/><SolidColorBrush x:Key="Deep" Color="#2A5BD0"/>
         </ResourceDictionary>
       </ResourceDictionary.ThemeDictionaries>
     </ResourceDictionary>

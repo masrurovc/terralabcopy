@@ -4,6 +4,8 @@ namespace JohaLab.Client;
 public static class Registry
 {
     public static readonly Item Dash = new("dash", "Bosh sahifa", "activity", "", "", () => new Dash());
+    /// <summary>Lavozim kirganda ochiladigan asosiy ish joyi.</summary>
+    public static readonly Dictionary<string, string> Home = new() { ["reg"] = "neworder", ["cash"] = "cash", ["nurse"] = "samples", ["lab"] = "results", ["doctor"] = "results", ["micro"] = "micro", ["courier"] = "ships", ["stock"] = "stock", ["clindoc"] = "doctor", ["diag"] = "diag", ["procnurse"] = "proc", ["ward"] = "inpat", ["surgeon"] = "oper", ["ornurse"] = "oper", ["erdoc"] = "er", ["callop"] = "appt", ["quality"] = "qc", ["tech"] = "analyzers", ["market"] = "market", ["account"] = "orgfin" };
     static DirPage D(string t, string? note = null) => new(t, note);
     public static Module[] All() => new Module[]
     {
@@ -18,7 +20,8 @@ public static class Registry
             new("store", "Namuna arxivi", "grid-3x3", "smp.store", "Shtativ joylari, saqlash muddati, yo'q qilish", () => new Store()),
             new("tubes", "Hamkorlardagi probirkalar", "test-tube", "smp.store", "Berilgan, ishlatilgan va qolgan idishlar", () => new TubeBalance()) }),
         new("Natija", "flask-conical", new Item[] {
-            new("results", "Natijalar", "flask-conical", "res.view", "Kiritish, tekshirish va tasdiqlash", () => new Results()),
+            new("results", "Natija kiritish", "flask-conical", "res.enter|res.valid|res.clinical|res.view", "Jurnal, ko'rsatkichlar va jonli blank bitta oynada", () => new Results()),
+            new("issue", "Natija berish", "printer-check", "res.print|res.send", "Tayyor natijalarni chop etish, PDF va yuborish", () => new IssuePage()),
             new("runs", "Seriya va ish ro'yxatlari", "rows-3", "res.run", "Planshet, IFA, PZR, qo'lda bajariladigan ishlar", () => new Runs()),
             new("micro", "Mikrobiologiya", "biohazard", "res.micro", "Izolyatlar va antibiogramma", () => new MicroPage()),
             new("crit", "Kritik natijalar", "siren", "res.view", "Kimga, qachon xabar berildi", () => new CritPage()) }),

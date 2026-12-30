@@ -2,6 +2,7 @@ using JohaLab; using JohaLab.Server; using JohaLab.Tests;
 Console.OutputEncoding = System.Text.Encoding.UTF8;
 var what = args.Length > 0 ? args[0] : "all"; var dir = args.Length > 1 ? args[1] : Path.Combine(Path.GetTempPath(), "jltest_" + Environment.ProcessId);
 if (what is "bench") { Bench.Run(dir, args.Length > 2 ? int.Parse(args[2]) : 100000); return 0; }
+if (what is "blank") { BlankShot.Run(dir); return 0; }
 if (what is "demo") { Demo.Run(dir); return 0; }
 if (what is "all" or "core") CoreTests.Run(); if (what is "all" or "wire") WireTests.Run(); if (what is "all" or "flow") FlowTests.Run(dir);
 Console.WriteLine($"\n{(T.Bad == 0 ? "HAMMASI O'TDI" : "XATO BOR")}: {T.Good} o'tdi, {T.Bad} xato"); return T.Bad;

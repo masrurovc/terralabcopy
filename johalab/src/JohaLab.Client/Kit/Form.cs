@@ -28,7 +28,9 @@ public sealed class RefBox : Grid
 /// <summary>Forma quruvchi: maydonlar panjarada, yorliq tepada.</summary>
 public sealed class Form : Grid
 {
-    readonly int cols; int cx, cy; readonly Dictionary<string, (Func<object?> get, Action<object?> set, Control c, string label, bool req)> f = new(); public Action? Changed;
+    readonly int cols; int cx, cy; readonly Dictionary<string, (Func<object?> get, Action<object?> set, Control c, string label, bool req)> f = new(); public Action? Changed, Last;
+    /// <summary>Enter keyingi maydonga o'tkazadi, oxirgisidan keyin Last chaqiriladi.</summary>
+    public Form EnterNext() { AddHandler(KeyDownEvent, (_, e) => { if (e.Key != Key.Enter || e.KeyModifiers != KeyModifiers.None || e.Handled || e.Source is TextBox { AcceptsReturn: true } or Button) return; var L = f.Where(p => !p.Key.EndsWith("~")).Select(p => p.Value.c).Where(c => c.IsEffectivelyVisible && c.IsEffectivelyEnabled).ToList(); int i = L.FindIndex(c => c.IsKeyboardFocusWithin); if (i < 0) return; e.Handled = true; if (i + 1 >= L.Count) { Last?.Invoke(); return; } var n = L[i + 1]; Control t = n is RefBox b ? b.Box : n is DateBox d ? d.Box : n; t.Focus(NavigationMethod.Tab); (t as TextBox)?.SelectAll(); }, RoutingStrategies.Bubble, true); return this; }
     public Form(int n = 2) { cols = n; for (int i = 0; i < n; i++) { if (i > 0) ColumnDefinitions.Add(new ColumnDefinition(14, GridUnitType.Pixel)); ColumnDefinitions.Add(new ColumnDefinition(1, GridUnitType.Star)); } }
     public Form Put(Control c, int span = 1, string label = "", bool req = false)
     {

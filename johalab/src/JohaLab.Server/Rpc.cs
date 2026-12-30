@@ -8,7 +8,7 @@ namespace JohaLab.Server;
 [AttributeUsage(AttributeTargets.Method)]
 public sealed class RpcAttribute(string name, string perm = "", bool write = false) : Attribute { public string Name => name; public string Perm => perm; public bool Write => write; public bool Open { get; set; } public string Topics { get; set; } = ""; }
 
-public sealed class Session { public string Token = "", Host = "", Ip = "", Ver = ""; public long User, Branch; public string Name = "", RoleName = ""; public HashSet<string> Perms = new(); public HashSet<long> Depts = new(); public bool AllBranches, Must; public DateTime Last = DateTime.UtcNow, Start = DateTime.UtcNow; }
+public sealed class Session { public string Token = "", Host = "", Ip = "", Ver = ""; public long User, Branch; public int Soft; public string RoleCode = ""; public string Name = "", RoleName = ""; public HashSet<string> Perms = new(); public HashSet<long> Depts = new(); public bool AllBranches, Must; public DateTime Last = DateTime.UtcNow, Start = DateTime.UtcNow; }
 
 /// <summary>So'rov muhiti. Huquq doim shu yerda, serverda tekshiriladi.</summary>
 public sealed class Ctx
@@ -43,7 +43,7 @@ public sealed partial class Server
     {
         Dir = dir; Directory.CreateDirectory(dir); Log = log ?? (_ => { }); Db = new Db(Path.Combine(dir, "baza", "johalab.db"));
         foreach (var m in typeof(Server).Assembly.GetTypes().Where(t => t.IsAbstract && t.IsSealed).SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public))) if (m.GetCustomAttribute<RpcAttribute>() is { } a) { if (!map.TryAdd(a.Name, (a, m))) throw new Exception("Takror RPC: " + a.Name); }
-        Seeder.Run(this); Raws = new Raws(this); Analyzers = new AnalyzerHost(this); Notifier = new Notifier(this); Backups = new Backup(this);
+        Seeder.Run(this); Upgrade.Run(this, Environment.GetEnvironmentVariable("JOHALAB_HISOBSIZ") == null); Raws = new Raws(this); Analyzers = new AnalyzerHost(this); Notifier = new Notifier(this); Backups = new Backup(this);
     }
     public IEnumerable<string> Methods => map.Keys;
 
@@ -76,9 +76,9 @@ public sealed partial class Server
 
     public void LoadPerms(Cx x, Session s, Rec u)
     {
-        var role = x.Get("roles", u.L("role_id")); s.User = u.L("id"); s.Name = u.S("name"); s.RoleName = role?.S("name") ?? ""; var p = role?.S("code") == "admin" ? new HashSet<string>(Perm.All) : (J.Any(role?.S("perms", "[]") ?? "[]") as List<object?>)!.Select(Val.S).ToHashSet();
+        var role = x.Get("roles", u.L("role_id")); s.User = u.L("id"); s.Name = u.S("name"); s.RoleName = role?.S("name") ?? ""; s.RoleCode = role?.S("code") ?? ""; var p = role?.S("code") == "admin" ? new HashSet<string>(Perm.All) : (J.Any(role?.S("perms", "[]") ?? "[]") as List<object?>)!.Select(Val.S).ToHashSet();
         if (role?.S("code") != "admin") { foreach (var k in (J.Any(u.S("extra", "[]")) as List<object?>)!) p.Add(Val.S(k)); foreach (var k in (J.Any(u.S("deny", "[]")) as List<object?>)!) p.Remove(Val.S(k)); }
-        p.IntersectWith(Perm.All); s.Perms = p; s.Depts = (J.Any(u.S("depts", "[]")) as List<object?>)!.Select(v => Val.L(v)).ToHashSet(); s.Branch = u.L("branch_id"); s.AllBranches = u.B("all_branches") || p.Contains("ord.allbranch"); s.Must = u.B("must");
+        p.IntersectWith(Perm.All); s.Perms = p; s.Depts = (J.Any(u.S("depts", "[]")) as List<object?>)!.Select(v => Val.L(v)).ToHashSet(); s.Branch = u.L("branch_id"); s.AllBranches = u.B("all_branches") || p.Contains("ord.allbranch"); s.Must = u.I("must") == 1;
     }
     public void Refresh(long uid) { foreach (var s in Sessions.Values.Where(s => uid == 0 || s.User == uid).ToList()) Db.Read(x => { var u = x.Get("users", s.User); if (u == null || !u.B("active")) Sessions.TryRemove(s.Token, out _); else LoadPerms(x, s, u); return 0; }); }
 
@@ -97,10 +97,10 @@ public sealed partial class Server
         ipFails.TryRemove(ip, out _); var s = new Session { Token = NewToken(), Host = a.S("host"), Ip = ip, Ver = a.S("ver") }; if (Val.B(Cached("one_device", "0"))) foreach (var o in Sessions.Values.Where(o => o.User == u!.L("id") && o.Host != s.Host).ToList()) Sessions.TryRemove(o.Token, out _);
         Db.Write(x =>
         {
-            LoadPerms(x, s, u!); int days = (int)Val.L(x.Set("password_days", "0")); if (days > 0 && Dt.Now - u!.L("pass_at") > days * 86400L) { x.X("UPDATE users SET must=1 WHERE id=?", s.User); s.Must = true; }
+            LoadPerms(x, s, u!); s.Soft = 0; if (u!.I("must") == 2) { int left = 7 - (int)((Dt.Now - u.L("pass_at")) / 86400); if (left <= 0) { x.X("UPDATE users SET must=1 WHERE id=?", s.User); s.Must = true; } else { s.Must = false; s.Soft = left; } } int days = (int)Val.L(x.Set("password_days", "0")); if (days > 0 && Dt.Now - u!.L("pass_at") > days * 86400L) { x.X("UPDATE users SET must=1 WHERE id=?", s.User); s.Must = true; }
             x.X("UPDATE users SET last=?, fails=0, locked=NULL WHERE id=?", Dt.Now, s.User); var day = Dt.Ymd(DateTime.Today); x.X("INSERT INTO timesheet(user_id,day,in_at,out_at) VALUES(?,?,?,?) ON CONFLICT(user_id,day) DO UPDATE SET out_at=excluded.out_at", s.User, day, Dt.Now, Dt.Now); x.Audit(s.User, "auth", s.User, "login", Rec.Of("ip", ip, "host", s.Host)); return 0;
         });
         Sessions[s.Token] = s; return Me(s);
     }
-    public Rec Me(Session s) => Rec.Of("token", s.Token, "id", s.User, "name", s.Name, "role", s.RoleName, "perms", s.Perms.ToList(), "branch", s.Branch, "allBranches", s.AllBranches, "depts", s.Depts.ToList(), "must", s.Must, "server", Environment.MachineName, "server_ver", typeof(Server).Assembly.GetName().Version!.ToString(3));
+    public Rec Me(Session s) => Rec.Of("token", s.Token, "id", s.User, "name", s.Name, "role", s.RoleName, "role_code", s.RoleCode, "perms", s.Perms.ToList(), "branch", s.Branch, "allBranches", s.AllBranches, "depts", s.Depts.ToList(), "must", s.Must, "soft", s.Soft, "server", Environment.MachineName, "server_ver", typeof(Server).Assembly.GetName().Version!.ToString(3));
 }

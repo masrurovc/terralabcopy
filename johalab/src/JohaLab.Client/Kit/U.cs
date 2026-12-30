@@ -43,7 +43,7 @@ public static class U
 {
     public static T Res<T>(this T c, AvaloniaProperty p, string key) where T : StyledElement { c[!p] = new DynamicResourceExtension(key); return c; }
     public static TextBlock Fg(this TextBlock t, string k) => t.Res(TextBlock.ForegroundProperty, k); public static Border Bg(this Border b, string k) => b.Res(Border.BackgroundProperty, k); public static T Bgp<T>(this T b, string k) where T : Panel => b.Res(Panel.BackgroundProperty, k); public static Border Ln(this Border b, string k, Thickness t) { b.BorderThickness = t; return b.Res(Border.BorderBrushProperty, k); }
-    public static IBrush Br(this Control c, string k) => c.TryFindResource(k, c.ActualThemeVariant, out var v) && v is IBrush b ? b : Brushes.Magenta;
+    public static IBrush Br(this Control c, string k) => c is JGrid { Inv: true } && JGrid.InvBr.TryGetValue(k, out var iv) ? iv : c.TryFindResource(k, c.ActualThemeVariant, out var v) && v is IBrush b ? b : Brushes.Magenta;
     public static TextBlock T(string s, string cls = "", string fg = "") { var t = new TextBlock { Text = Tr.T(s), VerticalAlignment = VerticalAlignment.Center }; foreach (var c in cls.Split(' ', StringSplitOptions.RemoveEmptyEntries)) t.Classes.Add(c); if (fg != "") t.Fg(fg); return t; }
     public static TextBlock Tx(string s, string cls = "", string fg = "") { var t = T("", cls, fg); t.Text = s; return t; }
     public static StackPanel H(double gap, params Control?[] c) { var p = new StackPanel { Orientation = Orientation.Horizontal, Spacing = gap }; foreach (var x in c) if (x != null) p.Children.Add(x); return p; }
