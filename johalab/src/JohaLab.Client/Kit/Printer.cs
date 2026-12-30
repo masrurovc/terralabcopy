@@ -1,0 +1,46 @@
+using System.Runtime.InteropServices;
+using Avalonia;
+using Avalonia.Controls;
+using Avalonia.Media.Imaging;
+using Avalonia.Platform.Storage;
+
+namespace JohaLab.Client;
+
+/// <summary>Chop etish: blank va chek Windows drayveri orqali, yorliq esa xohishga ko'ra ZPL yoki TSPL tilida to'g'ridan-to'g'ri.</summary>
+public static class Printer
+{
+    public static List<string> All() { var L = new List<string>(); if (OperatingSystem.IsWindows()) try { foreach (string s in System.Drawing.Printing.PrinterSettings.InstalledPrinters) L.Add(s); } catch { } return L; }
+    public static string For(string kind) => Cfg.R("printer").S(kind);
+    public static async Task Print(Doc d, string kind, string title, int copies = 1)
+    {
+        var p = For(kind); if (!OperatingSystem.IsWindows()) { var f = Path.Combine(Path.GetTempPath(), "johalab_" + kind + ".pdf"); await File.WriteAllBytesAsync(f, d.Pdf(title)); Shell.Say("Chop etish faylga: " + f); return; }
+        if (p == "") { await Setup(); p = For(kind); if (p == "") throw new JohaException("Printer tanlanmagan"); } var lang = kind == "label" ? For("label_lang") : ""; await Task.Run(() => { if (lang is "zpl" or "tspl") for (int i = 0; i < copies; i++) RawPrint(p, title, Docs.Raw(d, lang, (int)Val.L(For("label_dpi")) is > 100 and var dp ? dp : 203)); else Gdi(d, p, title, copies); });
+    }
+    [System.Runtime.Versioning.SupportedOSPlatform("windows")]
+    static void Gdi(Doc d, string printer, string title, int copies)
+    {
+        d.End(); using var pd = new System.Drawing.Printing.PrintDocument { DocumentName = title, PrintController = new System.Drawing.Printing.StandardPrintController() }; pd.PrinterSettings.PrinterName = printer; if (!pd.PrinterSettings.IsValid) throw new JohaException("Printer topilmadi: " + printer); pd.PrinterSettings.Copies = (short)copies; pd.DefaultPageSettings.Margins = new(0, 0, 0, 0); double wi = d.W / 72 * 100, hi = d.H / 72 * 100; System.Drawing.Printing.PaperSize? ps = null; foreach (System.Drawing.Printing.PaperSize s in pd.PrinterSettings.PaperSizes) if (Math.Abs(s.Width - wi) < 6 && Math.Abs(s.Height - hi) < 6) ps = s; pd.DefaultPageSettings.PaperSize = ps ?? new System.Drawing.Printing.PaperSize("JohaLAB", (int)Math.Round(wi), (int)Math.Round(hi)); int pg = 0;
+        pd.PrintPage += (_, e) => { double dpi = Math.Clamp(e.Graphics!.DpiX, 203, 300); using var b = d.Bitmap(pg, dpi); using var img = new System.Drawing.Bitmap(b.Width, b.Height, b.RowBytes, System.Drawing.Imaging.PixelFormat.Format32bppPArgb, b.GetPixels()); e.Graphics.PageUnit = System.Drawing.GraphicsUnit.Display; e.Graphics.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic; e.Graphics.DrawImage(img, new System.Drawing.RectangleF(-e.PageSettings.HardMarginX, -e.PageSettings.HardMarginY, (float)wi, (float)hi)); pg++; e.HasMorePages = pg < d.Pages.Count; }; pd.Print();
+    }
+    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)] struct DI { public string Doc; public string? Out; public string Type; }
+    [DllImport("winspool.drv", CharSet = CharSet.Unicode, SetLastError = true)] static extern bool OpenPrinterW(string n, out IntPtr h, IntPtr d); [DllImport("winspool.drv", CharSet = CharSet.Unicode, SetLastError = true)] static extern int StartDocPrinterW(IntPtr h, int l, ref DI d); [DllImport("winspool.drv")] static extern bool StartPagePrinter(IntPtr h); [DllImport("winspool.drv")] static extern bool WritePrinter(IntPtr h, byte[] b, int n, out int w); [DllImport("winspool.drv")] static extern bool EndPagePrinter(IntPtr h); [DllImport("winspool.drv")] static extern bool EndDocPrinter(IntPtr h); [DllImport("winspool.drv")] static extern bool ClosePrinter(IntPtr h);
+    static void RawPrint(string p, string title, byte[] b) { if (!OpenPrinterW(p, out var h, IntPtr.Zero)) throw new JohaException("Printer ochilmadi: " + p); try { var d = new DI { Doc = title, Type = "RAW" }; if (StartDocPrinterW(h, 1, ref d) == 0) throw new JohaException("Printer ishni qabul qilmadi"); StartPagePrinter(h); if (!WritePrinter(h, b, b.Length, out var n) || n != b.Length) throw new JohaException("Printerga to'liq yozilmadi"); EndPagePrinter(h); EndDocPrinter(h); } finally { ClosePrinter(h); } }
+    public static async Task Setup()
+    {
+        var L = All().Select(p => (p, p)).Prepend(("", "Tanlanmagan")).ToList(); var f = new Form(2); f.Combo("blank", "Natija blanki va hisobotlar (A4, A5)", L, 2).Combo("receipt", "Chek printeri", L, 2).Combo("label", "Yorliq printeri", L, 2).Combo("label_lang", "Yorliqni yuborish usuli", new[] { ("", "Windows drayveri orqali"), ("zpl", "ZPL (Zebra, Godex GZPL)"), ("tspl", "TSPL (Xprinter, TSC)") }).Combo("label_dpi", "Yorliq printeri zichligi", new[] { ("203", "203 dpi"), ("300", "300 dpi") }).Set(Cfg.R("printer")); var d = new Dlg("Printerlar", U.V(12, f, U.T("Sozlama faqat shu kompyuterga tegishli.", "dim")), 520, icon: "printer"); d.Cancel().Main("Saqlash", () => { Cfg.Put("printer", f.Get()); return Task.FromResult(true); }); await d.Open();
+    }
+    public static Bitmap Img(Doc d, int page, double dpi) => new(new MemoryStream(d.Png(page, dpi)));
+    /// <summary>Oldindan ko'rish oynasi.</summary>
+    public static async Task Preview(Doc d, string kind, string title, Func<Task>? printed = null, Func<string, Task<Doc>>? lang = null)
+    {
+        d.End(); var pages = new StackPanel { Spacing = 14, Margin = new Thickness(20) }; var cur = d; void Fill() { pages.Children.Clear(); for (int i = 0; i < cur.Pages.Count; i++) pages.Children.Add(new Border { BoxShadow = Avalonia.Media.BoxShadows.Parse("0 1 6 0 #22000A30"), HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center, Child = new Image { Source = Img(cur, i, kind == "label" ? 300 : 150), Width = cur.W * (kind == "label" ? 2.4 : 1.25), Height = cur.H * (kind == "label" ? 2.4 : 1.25) } }); } Fill();
+        var w = new Dlg(title, new ScrollViewer { Content = pages, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Auto }.Bgs("Bench"), kind == "blank" || kind == "table" ? 860 : 620, 820, 0, "printer"); w.Side(U.Btn("PDF saqlash", "file-down", () => SaveAs(cur.Pdf(title), title + ".pdf"))); if (lang != null) foreach (var (k, n) in new[] { ("uz", "O'zbekcha"), ("ru", "Русский"), ("en", "English") }) w.Side(U.Btn(n, "", async () => { cur = await lang(k); cur.End(); Fill(); }, "flat")); w.Side(U.Btn("", "settings-2", Setup, "flat", "Printerlar")); w.Cancel("Yopish").Main("Chop etish", async () => { await Print(cur, kind == "table" ? "blank" : kind, title); if (printed != null) await printed(); }, "printer"); await w.Open();
+    }
+    static ScrollViewer Bgs(this ScrollViewer s, string k) => s.Res(ScrollViewer.BackgroundProperty, k);
+    static readonly char[] BadCh = Path.GetInvalidFileNameChars().Concat("/\\:*?\"<>|").Distinct().ToArray();
+    public static async Task SaveAs(byte[] b, string name) { name = string.Concat(name.Select(c => BadCh.Contains(c) ? '_' : c)); var top = Shell.Me ?? throw new JohaException("Oyna yo'q"); var f = await top.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions { SuggestedFileName = name, DefaultExtension = Path.GetExtension(name).TrimStart('.') }); if (f == null) return; await using var s = await f.OpenWriteAsync(); s.SetLength(0); await s.WriteAsync(b); Shell.Say("Saqlandi: " + f.Name); }
+    public static async Task<(string name, byte[] data)?> OpenFile(string title, params string[] ext) { var r = await Shell.Me!.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = Tr.T(title), FileTypeFilter = ext.Length == 0 ? null : new[] { new FilePickerFileType(string.Join(", ", ext)) { Patterns = ext.Select(e => "*." + e).ToList() } } }); if (r.Count == 0) return null; await using var s = await r[0].OpenReadAsync(); using var m = new MemoryStream(); await s.CopyToAsync(m); return (r[0].Name, m.ToArray()); }
+    public static async Task Table(TableDoc t) { var c = Rec.Of("name", Net.Set("clinic_name"), "address", Net.Set("clinic_address"), "phone", Net.Set("clinic_phone")); await Preview(Docs.TableDocument(t, c), "table", t.Title); }
+    /// <summary>Jadvalni 8 formatdan biriga chiqarish menyusi.</summary>
+    public static Button ExportBtn(Func<TableDoc> doc) { var b = new Button { Content = U.H(7, new Ico("download", 15), U.T("Chiqarish"), new Ico("chevron-down", 13)) }; b.Click += (_, _) => { var m = new ContextMenu(); foreach (var (f, n, ic) in new[] { ("xlsx", "Excel (.xlsx)", "file-spreadsheet"), ("pdf", "PDF", "file-text"), ("docx", "Word (.docx)", "file-text"), ("csv", "CSV", "table"), ("xml", "XML", "file-text"), ("json", "JSON", "file-text"), ("html", "HTML fayl", "file-text"), ("txt", "Matn (.txt)", "type") }) { var it = new MenuItem { Header = n, Icon = new Ico(ic, 15) }; it.Click += (_, _) => U.Go(async () => { if (!Net.Can("rep.export")) throw new JohaException("Faylga chiqarish huquqingiz yo'q"); var d = doc(); await SaveAs(Export.Make(d, f), $"{d.Title}_{DateTime.Now:yyyyMMdd}.{f}"); }); m.Items.Add(it); } m.Items.Add(new Separator()); var p = new MenuItem { Header = Tr.T("Chop etish"), Icon = new Ico("printer", 15) }; p.Click += (_, _) => U.Go(() => Table(doc())); m.Items.Add(p); m.Open(b); }; return b; }
+}

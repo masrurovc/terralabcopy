@@ -1,0 +1,41 @@
+<Application xmlns="https://github.com/avaloniaui" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" x:Class="JohaLab.Client.App" RequestedThemeVariant="Light">
+  <Application.Resources>
+    <ResourceDictionary>
+      <FontFamily x:Key="F">avares://JohaLAB/Assets/Fonts#Joha Text</FontFamily>
+      <FontFamily x:Key="FD">avares://JohaLAB/Assets/Fonts#Joha Display</FontFamily>
+      <FontFamily x:Key="ContentControlThemeFontFamily">avares://JohaLAB/Assets/Fonts#Joha Text</FontFamily>
+      <x:Double x:Key="ControlContentThemeFontSize">13</x:Double>
+      <CornerRadius x:Key="ControlCornerRadius">3</CornerRadius>
+      <CornerRadius x:Key="OverlayCornerRadius">4</CornerRadius>
+      <ResourceDictionary.ThemeDictionaries>
+        <ResourceDictionary x:Key="Light">
+          <SolidColorBrush x:Key="Ink" Color="#0A1747"/><SolidColorBrush x:Key="Ink2" Color="#46537A"/><SolidColorBrush x:Key="Ink3" Color="#7C88A8"/>
+          <SolidColorBrush x:Key="Paper" Color="#FFFFFF"/><SolidColorBrush x:Key="Bench" Color="#EDF1F8"/><SolidColorBrush x:Key="Tray" Color="#F6F8FC"/>
+          <SolidColorBrush x:Key="Line" Color="#CFD8E9"/><SolidColorBrush x:Key="Line2" Color="#E5EAF4"/>
+          <SolidColorBrush x:Key="Accent" Color="#0B5CFF"/><SolidColorBrush x:Key="AccentDeep" Color="#0847C9"/><SolidColorBrush x:Key="Cyan" Color="#10B4F0"/>
+          <SolidColorBrush x:Key="Sel" Color="#DCE8FF"/><SolidColorBrush x:Key="Hover" Color="#EFF4FE"/>
+          <SolidColorBrush x:Key="Crit" Color="#C81E3A"/><SolidColorBrush x:Key="CritBg" Color="#FCE9EC"/><SolidColorBrush x:Key="Warn" Color="#A65F00"/><SolidColorBrush x:Key="WarnBg" Color="#FFF1D6"/><SolidColorBrush x:Key="Ok" Color="#0B7F55"/><SolidColorBrush x:Key="OkBg" Color="#E0F4EB"/>
+          <SolidColorBrush x:Key="Glass" Color="#BAC6DE"/>
+        </ResourceDictionary>
+        <ResourceDictionary x:Key="Dark">
+          <SolidColorBrush x:Key="Ink" Color="#E9EEFC"/><SolidColorBrush x:Key="Ink2" Color="#B3BFDF"/><SolidColorBrush x:Key="Ink3" Color="#8290B8"/>
+          <SolidColorBrush x:Key="Paper" Color="#121C45"/><SolidColorBrush x:Key="Bench" Color="#0B1333"/><SolidColorBrush x:Key="Tray" Color="#172252"/>
+          <SolidColorBrush x:Key="Line" Color="#2B3970"/><SolidColorBrush x:Key="Line2" Color="#1F2B5B"/>
+          <SolidColorBrush x:Key="Accent" Color="#4C8DFF"/><SolidColorBrush x:Key="AccentDeep" Color="#7FB0FF"/><SolidColorBrush x:Key="Cyan" Color="#2CC8FF"/>
+          <SolidColorBrush x:Key="Sel" Color="#23377F"/><SolidColorBrush x:Key="Hover" Color="#1A2760"/>
+          <SolidColorBrush x:Key="Crit" Color="#FF7D92"/><SolidColorBrush x:Key="CritBg" Color="#431B34"/><SolidColorBrush x:Key="Warn" Color="#FFC266"/><SolidColorBrush x:Key="WarnBg" Color="#3D3024"/><SolidColorBrush x:Key="Ok" Color="#5FDCAB"/><SolidColorBrush x:Key="OkBg" Color="#123B44"/>
+          <SolidColorBrush x:Key="Glass" Color="#45558F"/>
+        </ResourceDictionary>
+      </ResourceDictionary.ThemeDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+  <Application.Styles>
+    <FluentTheme DensityStyle="Compact">
+      <FluentTheme.Palettes>
+        <ColorPaletteResources x:Key="Light" Accent="#0B5CFF" RegionColor="#FFFFFF" ErrorText="#C81E3A"/>
+        <ColorPaletteResources x:Key="Dark" Accent="#4C8DFF" RegionColor="#121C45" ErrorText="#FF7D92"/>
+      </FluentTheme.Palettes>
+    </FluentTheme>
+    <StyleInclude Source="avares://JohaLAB/Theme.axaml"/>
+  </Application.Styles>
+</Application>
