@@ -16,7 +16,7 @@ public static class Perm
         ("Ombor", new[] { ("inv.view", "Qoldiqni ko'rish"), ("inv.in", "Kirim va ko'chirish"), ("inv.out", "Hisobdan chiqarish"), ("inv.count", "Inventarizatsiya"), ("inv.manage", "Material va sarf me'yorlari") }),
         ("Hisobot", new[] { ("rep.lab", "Laboratoriya hisobotlari"), ("rep.fin", "Moliyaviy hisobotlar"), ("rep.staff", "Xodimlar hisoboti"), ("rep.control", "Tahlil va nazorat"), ("rep.market", "Marketing"), ("rep.share", "Mutaxassislar ulushi"), ("rep.builder", "Hisobot tuzuvchi"), ("rep.export", "Faylga chiqarish") }),
         ("Ma'lumotnoma", new[] { ("dir.catalog", "Tahlillar katalogi"), ("dir.prices", "Narxlar"), ("dir.partners", "Shifokor va tashkilotlar"), ("dir.micro", "Mikrobiologiya ma'lumotnomalari"), ("dir.org", "Filial va bo'limlar"), ("dir.blanks", "Blank va yorliq dizayni") }),
-        ("Boshqaruv", new[] { ("sys.users", "Xodimlar va huquqlar"), ("sys.settings", "Tizim sozlamalari"), ("sys.audit", "O'zgarishlar jurnali"), ("sys.backup", "Zaxira nusxa"), ("sys.api", "Tashqi tizimlar bilan bog'lanish"), ("sys.tasks", "Vazifa berish"), ("sys.timesheet", "Tabelni ko'rish") }),
+        ("Boshqaruv", new[] { ("sys.users", "Xodimlar va huquqlar"), ("sys.settings", "Tizim sozlamalari"), ("sys.audit", "O'zgarishlar jurnali"), ("sys.backup", "Zaxira nusxa"), ("sys.api", "Tashqi tizimlar bilan bog'lanish"), ("sys.sql", "Qo'shimcha ustun, shart va so'rov (SQL) yozish"), ("sys.tasks", "Vazifa berish"), ("sys.timesheet", "Tabelni ko'rish") }),
     };
     public static readonly HashSet<string> All = Groups.SelectMany(g => g.items.Select(i => i.key)).ToHashSet();
     public static string Title(string k) => Groups.SelectMany(g => g.items).FirstOrDefault(i => i.key == k).title ?? k;

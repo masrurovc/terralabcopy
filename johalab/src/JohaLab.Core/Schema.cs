@@ -152,6 +152,8 @@ public static class Schema
         T("an_out", "Analizatorga yuborilgan buyurtmalar", "at:S", "analyzer_id:I", "sample_id:I", "sent:S", "note:T").Ix("sent,at");
         T("settings", "Sozlamalar", "val:T").Pk("key");
         T("translations", "Tarjimalar", "src:T", "ru:T", "en:T").Ix("u:src");
+        T("sqls", "Qo'shimcha ustun, shart va so'rovlar", "kind:T", "place:T", "grp:T", "name*", "note:T", "sql:X", "params:J", "roles:J", "w=120:I", "fmt:T", "sort=0:I", "active=1:B", "by:I", "at:S");
+        T("forms", "Hisobot shakllari", "name*", "note:T", "period=1:I", "roles:J", "active=1:B", "by:I", "at:S");
         T("saved", "Saqlangan ko'rinishlar", "user_id:I", "kind:T", "name:T", "data:J").Ix("kind");
         T("epays", "Onlayn to'lovlar", "at:S", "order_id:I", "prov:T", "amount:M", "phone:T", "ext:T", "pay_id:T", "state=0:I", "checked:S", "paid:S", "by:I", "note:T").Ix("state,at", "order_id");
         T("fiscals", "Fiskal cheklar", "at:S", "order_id:I", "kind=0:I", "sum:M", "ok=0:B", "num:T", "sign:T", "term:T", "url:T", "err:T", "raw:X", "by:I").Ix("order_id");
