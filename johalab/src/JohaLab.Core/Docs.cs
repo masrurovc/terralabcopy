@@ -205,6 +205,7 @@ public static partial class Docs
                     y += rh; Dash(doc.C, m, y - .4, m + w, y - .4, dash); for (int i = 1; i < uc.Count; i++) Dash(doc.C, m + cx[i], y - rh, m + cx[i], y, Tint(dash, .6));
                 }
                 y += 3; foreach (var (k, v) in new[] { ("method", b.B("method") ? sec.S("method") : ""), ("concl", sec.S("comment")) }) if (v != "") { var n = Wrap(X(k) + ": " + v, Reg, fs - .4, w - 16).Count; Need(n * fs * 1.3 + 10); if (k == "concl") { R(doc.C, m, y, 2.4, n * fs * 1.28 + 6, acc); y = Tb(doc.C, X(k) + ": " + v, m + 9, y + fs + 1, w - 16, Med, fs - .4, Navy, 1.28) + 1; } else y = Tb(doc.C, X(k) + ": " + v, m + 6, y + fs, w - 12, Reg, fs - 1.4, Mute, 1.25); }
+                { var gs = sec.Arr("graphs").Select(Val.S).ToList(); int per = gs.Count == 2 ? 2 : gs.Count == 1 ? 2 : Math.Min(4, gs.Count == 4 ? 4 : 3); double gw = (w - 8 * (per - 1)) / per, gh = Math.Min(92, gw * .55); for (int gi = 0; gi < gs.Count; gi += per) { Need(gh + 8); y += 4; for (int k = 0; k < per && gi + k < gs.Count; k++) Img(doc.C, gs[gi + k], m + k * (gw + 8), y, gw, gh); y += gh + 4; } }
                 foreach (var im in sec.Arr("images").Select(Val.S)) { Need(130); Img(doc.C, im, m + 6, y, w - 12, 124); y += 130; } y += 9;
             }
             if (anyAb) { Need(14); T(doc.C, "!", m + 6, y + 4, Bold, 9, Red); T(doc.C, X("legend"), m + 13, y + 4, Reg, 7.6, Mute); y += 10; }
@@ -245,6 +246,7 @@ public static partial class Docs
                     foreach (var a in S) { if (Need(15)) { y += fs; H2(); } var c = a.S("sir") switch { "R" => Red, "S" => new SKColor(0x0E, 0x8A, 0x5F), _ => new SKColor(0xB4, 0x6A, 0) }; T(doc.C, a.S("name"), m + 6, y + 3, Reg, fs - 0.4, Navy); T(doc.C, a.S("mic"), m + 6 + .46 * w, y + 3, Reg, fs - 0.6, Mute); T(doc.C, a.S("zone"), m + 6 + .62 * w, y + 3, Reg, fs - 0.6, Mute); T(doc.C, a.S("sir"), m + 6 + .78 * w, y + 3, Bold, fs, c); y += fs + 4; } y += 6;
                 }
                 foreach (var (k, v) in new[] { ("method", b.B("method") ? sec.S("method") : ""), ("comment", sec.S("comment")) }) if (v != "") { var n = Wrap(X(k) + ": " + v, Reg, fs - 1, w - 12).Count; Need(n * fs * 1.25); y = Tb(doc.C, X(k) + ": " + v, m + 6, y + fs - 1, w - 12, Reg, fs - 1, k == "comment" ? Navy : Mute, 1.25) - 4; }
+                { var gs = sec.Arr("graphs").Select(Val.S).ToList(); int per = gs.Count == 2 ? 2 : gs.Count == 1 ? 2 : Math.Min(4, gs.Count == 4 ? 4 : 3); double gw = (w - 8 * (per - 1)) / per, gh = Math.Min(92, gw * .55); for (int gi = 0; gi < gs.Count; gi += per) { Need(gh + 8); y += 4; for (int k = 0; k < per && gi + k < gs.Count; k++) Img(doc.C, gs[gi + k], m + k * (gw + 8), y, gw, gh); y += gh + 4; } }
                 foreach (var im in sec.Arr("images").Select(Val.S)) { Need(130); Img(doc.C, im, m + 6, y, w - 12, 124); y += 130; }
                 y += 7;
             }

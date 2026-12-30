@@ -105,8 +105,13 @@ public static class SysApi
     [Rpc("file.put", "", true)]
     public static object FilePut(Ctx c, Rec a)
     {
-        c.Need("ord.edit|ord.new|res.enter|dir.catalog|qc.manage|res.edit"); var b = Convert.FromBase64String(a.S("data")); if (b.Length > 25_000_000) throw new JohaException("Fayl 25 MB dan katta"); var sha = Convert.ToHexString(SHA256.HashData(b)); var p = FilePath(c.S, sha); if (!File.Exists(p)) { Directory.CreateDirectory(Path.GetDirectoryName(p)!); using var f = File.Create(p + ".tmp"); using (var z = new System.IO.Compression.BrotliStream(f, System.IO.Compression.CompressionLevel.Optimal, true)) z.Write(b); f.Close(); File.Move(p + ".tmp", p, true); }
-        var id = c.X.Ins("files", Rec.Of("at", c.Now, "ent", a.S("ent"), "ent_id", a.L("ent_id"), "name", a.S("name"), "size", b.Length, "sha", sha, "by", c.Uid, "print", a.B("print"))); c.Audit(a.S("ent"), a.L("ent_id"), "file+", a.S("name")); return id;
+        c.Need("ord.edit|ord.new|res.enter|dir.catalog|qc.manage|res.edit"); var b = Convert.FromBase64String(a.S("data")); if (b.Length > 25_000_000) throw new JohaException("Fayl 25 MB dan katta"); var id = Store(c, a.S("ent"), a.L("ent_id"), a.S("name"), b, a.B("print")); c.Audit(a.S("ent"), a.L("ent_id"), "file+", a.S("name")); return id;
+    }
+    /// <summary>Faylni saqlaydi. Bir xil mazmun diskda bir marta turadi.</summary>
+    public static long Store(Ctx c, string ent, long entId, string name, byte[] b, bool print, string k = "")
+    {
+        var sha = Convert.ToHexString(SHA256.HashData(b)); var p = FilePath(c.S, sha); if (!File.Exists(p)) { Directory.CreateDirectory(Path.GetDirectoryName(p)!); using var f = File.Create(p + ".tmp"); using (var z = new System.IO.Compression.BrotliStream(f, System.IO.Compression.CompressionLevel.Optimal, true)) z.Write(b); f.Close(); File.Move(p + ".tmp", p, true); }
+        return c.X.Ins("files", Rec.Of("at", c.Now, "ent", ent, "ent_id", entId, "name", name, "size", b.Length, "sha", sha, "by", c.Uid, "print", print, "k", k));
     }
     public static string FilePath(Server s, string sha) => Path.Combine(s.Dir, "fayllar", sha[..2], sha + ".br");
     public static byte[]? FileRead(Server s, string sha) { var p = FilePath(s, sha); if (!File.Exists(p)) return null; using var z = new System.IO.Compression.BrotliStream(File.OpenRead(p), System.IO.Compression.CompressionMode.Decompress); using var m = new MemoryStream(); z.CopyTo(m); return m.ToArray(); }

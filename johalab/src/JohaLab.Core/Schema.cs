@@ -85,7 +85,7 @@ public static class Schema
         D("currencies", "Valyuta kurslari", "Narxlar", "badge-dollar-sign", "dir.prices", "day desc", "code*+:T:Valyuta", "day*+:D:Sana", "rate*+:N:Kurs (so'm)");
         // ---- buyurtma va namuna ----
         T("orders", "Buyurtmalar", "no:T", "at:S", "branch_id:I", "lab_id:I", "patient_id:I", "doctor_id:I", "org_id:I", "pay_org=0:B", "price_list_id:I", "discount_id:I", "card_id:I", "disc_pct=0:N", "status=0:I", "cito=0:B", "icd:T", "phase=0:I", "preg_week=0:I", "age_days:I", "context:J", "ext_no:T", "ext_src:T", "note:X", "total=0:M", "disc=0:M", "wo=0:M", "wo_at:S", "wo_by:I", "wo_note:T", "paid=0:M", "due_at:S", "ready_at:S", "issued_at:S", "sent=0:I", "by:I", "cancel:T").Ix("at", "patient_id", "org_id,at", "doctor_id,at", "u:no", "ext_no", "status,at");
-        T("order_items", "Buyurtma tahlillari", "order_id:I", "test_id:I", "sample_id:I", "dept_id:I", "price:M", "disc=0:M", "status=0:I", "cito=0:B", "due_at:S", "run_id:I", "run_pos:I", "method_id:I", "org_id:I", "reflex_of:I", "entered_by:I", "entered_at:S", "tech_by:I", "tech_at:S", "clin_by:I", "clin_at:S", "auto=0:B", "crit=0:I", "abn=0:I", "comment:T", "reason:T", "sig:T", "title:T", "extra:J").Ix("order_id", "sample_id", "status,dept_id", "test_id", "run_id");
+        T("order_items", "Buyurtma tahlillari", "order_id:I", "test_id:I", "sample_id:I", "dept_id:I", "price:M", "disc=0:M", "status=0:I", "cito=0:B", "due_at:S", "run_id:I", "run_pos:I", "method_id:I", "org_id:I", "reflex_of:I", "entered_by:I", "entered_at:S", "tech_by:I", "tech_at:S", "clin_by:I", "clin_at:S", "auto=0:B", "crit=0:I", "abn=0:I", "comment:T", "reason:T", "sig:T", "title:T", "extra:J", "an_note:T").Ix("order_id", "sample_id", "status,dept_id", "test_id", "run_id");
         T("samples", "Namunalar", "barcode:T", "how:T", "order_id:I", "container_id:I", "parent_id:I", "branch_id:I", "status=0:I", "at:S", "col_at:S", "col_by:I", "rec_at:S", "rec_by:I", "volume:N", "reject_id:I", "reject_note:T", "reject_at:S", "reject_by:I", "shipment_id:I", "rack_id:I", "pos:I", "store_till:S", "disposed:S", "note:T", "temp:N", "dept_id:I").Ix("u:barcode", "order_id", "status", "rack_id,pos", "shipment_id", "store_till");
         T("results", "Natijalar", "item_id:I", "param_id:I", "num:N", "txt:T", "flag=0:I", "ref_id:I", "src=0:I", "delta:N", "hide=0:I").Pk("item_id,param_id");
         T("ref_texts", "Me'yor matnlari", "txt:T").Ix("u:txt");
@@ -148,7 +148,8 @@ public static class Schema
         T("tasks", "Vazifalar", "at:S", "text*", "note:X", "from_id:I", "to_id:I", "check_id:I", "due:S", "status=0:I", "done:S", "order_id:I").Ix("to_id,status");
         T("notices", "Bildirishnomalar", "at:S", "user_id:I", "kind:T", "text:T", "link:T", "read:S").Ix("user_id,read");
         T("outbox", "Yuboriladigan xabarlar", "at:S", "channel:T", "addr:T", "text:T", "order_id:I", "status=0:I", "tries=0:I", "err:T", "sent:S", "kind:T", "next:S").Ix("status,next", "order_id");
-        T("files", "Biriktirilgan fayllar", "at:S", "ent:T", "ent_id:I", "name:T", "size:I", "sha:T", "by:I", "print=0:B").Ix("ent,ent_id");
+        T("files", "Biriktirilgan fayllar", "at:S", "ent:T", "ent_id:I", "name:T", "size:I", "sha:T", "by:I", "print=0:B", "k:T").Ix("ent,ent_id");
+        T("an_out", "Analizatorga yuborilgan buyurtmalar", "at:S", "analyzer_id:I", "sample_id:I", "sent:S", "note:T").Ix("sent,at");
         T("settings", "Sozlamalar", "val:T").Pk("key");
         T("translations", "Tarjimalar", "src:T", "ru:T", "en:T").Ix("u:src");
         T("saved", "Saqlangan ko'rinishlar", "user_id:I", "kind:T", "name:T", "data:J").Ix("kind");

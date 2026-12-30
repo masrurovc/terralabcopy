@@ -32,7 +32,7 @@ public sealed partial class Server
     readonly CancellationTokenSource stop = new(); public string Fingerprint = "";
     public void Start()
     {
-        Analyzers.Reload(); Notifier.Start(); _ = Task.Run(async () =>
+        Analyzers.Reload(); Analyzers.StartPush(); Notifier.Start(); _ = Task.Run(async () =>
         {
             string day = "", hour = ""; while (!stop.IsCancellationRequested)
             {

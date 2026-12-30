@@ -16,8 +16,12 @@
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.0" />
     <PackageReference Include="Microsoft.Extensions.Hosting.WindowsServices" Version="10.0.0" />
     <PackageReference Include="System.IO.Ports" Version="10.0.0" />
+    <PackageReference Include="System.Data.Odbc" Version="10.0.0" />
+    <PackageReference Include="Npgsql" Version="9.0.4" />
+    <PackageReference Include="MySqlConnector" Version="2.4.0" />
     <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="2.88.9" Condition="'$(RuntimeIdentifier)' == '' Or '$(RuntimeIdentifier)' == 'linux-x64'" />
     <EmbeddedResource Include="Seed/seed.json" LogicalName="seed.json" />
+    <EmbeddedResource Include="Seed/models.json" LogicalName="models.json" />
     <EmbeddedResource Include="Seed/klinika.json" LogicalName="klinika.json" />
   </ItemGroup>
 </Project>

@@ -93,6 +93,7 @@ public static class LabProto
                     var id = G(f, 2).Split('^'); var code = id.Skip(3).FirstOrDefault(x => x.Trim() != "") ?? id.FirstOrDefault(x => x.Trim() != "") ?? "";
                     var val = G(f, 3); if (val.Contains('^')) val = val.Split('^').LastOrDefault(x => x.Trim() != "") ?? "";
                     s.Results.Add(new LabResult { Code = code.Trim(), Name = code.Trim(), Value = val.Trim(), Unit = G(f, 4).Trim(), Flag = G(f, 6).Trim(), Type = "NM" }); s.At = Ts(G(f, 12)) ?? s.At; break;
+                case "M": { var pos = Array.FindIndex(f, z => z.Contains("base64", StringComparison.OrdinalIgnoreCase)); if (pos > 0) { if (s == null) { s = new LabSample { Patient = pat }; m.Samples.Add(s); } s.Results.Add(new LabResult { Code = G(f, 3), Name = (G(f, 3) != "" ? G(f, 3).Replace("^", " ").Trim() : G(f, 2)) + " Histogram. Binary", Value = f[pos], Type = "ED" }); } break; }
                 case "Q": m.Query = true; m.QueryKind = "ASTM"; var q = G(f, 2).Split('^'); m.QuerySid = PickSid(q.Reverse()); m.Raw["Q"] = ln; break;
             }
         }
@@ -138,6 +139,11 @@ public static class LabProto
         }
         return L;
     }
+    /// <summary>So'rovsiz buyurtma: HL7 OML^O21. Bitta namuna, bir nechta tahlil.</summary>
+    public static string Hl7Push(Rec w, string to, int no)
+    {
+        var m = new LabMessage { Sender = to, Facility = "", Control = Now + no, Version = "2.5.1" }; string sid = w.S("sid"), sex = w.I("sex") == 1 ? "M" : w.I("sex") == 2 ? "F" : "U"; var b = new StringBuilder(Msh(m, "OML^O21^OML_O21", m.Version)); b.Append($"PID|1||{w.S("card")}^^^JohaLAB||{w.S("patient").Replace(' ', '^')}||{(w.L("dob") > 0 ? w.L("dob").ToString() : "")}|{sex}\r"); int i = 1; foreach (var c in w.Arr("codes").Select(Val.S)) b.Append($"ORC|NW|{sid}-{i}||{sid}|||||{Now}\rTQ1|1||||||||{(w.B("cito") ? "S" : "R")}\rOBR|{i}|{sid}-{i++}||{c}^{c}|||{Now}\rSPM|1|{sid}||{w.S("material", "SER")}\r"); return b.ToString();
+    }
     public static List<string> AstmOrders(LabMessage m, Rec? w)
     {
         var L = new List<string> { @"H|\^&|||JohaLAB|||||" + m.Sender + "||P|1|" + Now };
@@ -160,6 +166,9 @@ public sealed class Wire
     /// <param name="onMsg">(xabar baytlari, tinch holatda yopilganmi) → HL7 javoblari yoki ASTM yozuvlari</param>
     public Wire(Action<byte[]> send, Func<byte[], bool, (List<string>? hl7, List<string>? astm)> onMsg, Action<string> log) { this.send = send; this.onMsg = onMsg; this.log = log; }
 
+    /// <summary>Server tashabbusi bilan yuborish: buyurtmani middleware yoki analizatorga oldindan berish.</summary>
+    public void Push(List<string>? hl7, List<string>? astm) { if (hl7 != null) foreach (var x in hl7) { var u = Encoding.UTF8.GetBytes(x); var o = new byte[u.Length + 3]; o[0] = VT; u.CopyTo(o, 1); o[^2] = FS; o[^1] = CR; send(o); } if (astm != null) { if (txWait == null) txWait = astm.ToList(); else txWait.AddRange(astm); if (!astmOpen && tx == null) StartTx(); } }
+    public bool Busy => tx != null || astmOpen || txWait != null;
     public void Feed(ReadOnlySpan<byte> d) { foreach (var b in d) buf.Add(b); LastRx = DateTime.UtcNow; Run(); }
     static string Cs(IEnumerable<byte> b) { int s = 0; foreach (var x in b) s += x; return (s % 256).ToString("X2"); }
     int Next(params byte[] m) => buf.FindIndex(b => m.Contains(b));
@@ -248,6 +257,6 @@ public sealed class Wire
         }
         txI = -1; txTry = 0; txAt = DateTime.UtcNow; send(new[] { ENQ });
     }
-    void TxAck() { if (tx == null) return; txI++; txTry = 0; txAt = DateTime.UtcNow; if (txI >= tx.Count) { send(new[] { EOT }); tx = null; } else send(tx[txI]); }
+    void TxAck() { if (tx == null) return; txI++; txTry = 0; txAt = DateTime.UtcNow; if (txI >= tx.Count) { send(new[] { EOT }); tx = null; if (txWait != null && !astmOpen) StartTx(); } else send(tx[txI]); }
     void TxNak() { if (tx == null) return; txAt = DateTime.UtcNow; if (++txTry > 6) { send(new[] { EOT }); tx = null; log("Analizator javobni qabul qilmadi (NAK)"); } else send(txI < 0 ? new[] { ENQ } : tx[txI]); }
 }
