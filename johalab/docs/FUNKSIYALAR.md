@@ -6,15 +6,15 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 
 | Guruh | Bor | Qisman | Yo'q |
 |---|--:|--:|--:|
-| Yadro | 33 | 1 | 0 |
+| Yadro | 34 | 0 | 0 |
 | Kengaytirilgan klinik imkoniyatlar | 25 | 2 | 0 |
-| Tarmoq va biznes | 22 | 4 | 2 |
-| Integratsiyalar | 10 | 6 | 7 |
-| Avtomatlashtirish | 18 | 0 | 1 |
+| Tarmoq va biznes | 24 | 3 | 1 |
+| Integratsiyalar | 10 | 7 | 6 |
+| Avtomatlashtirish | 19 | 0 | 0 |
 | Hisobot | 14 | 1 | 1 |
 | Xavfsizlik | 10 | 0 | 3 |
-| Boshqaruv | 6 | 5 | 4 |
-| **Jami** | **138** | **19** | **18** |
+| Boshqaruv | 8 | 3 | 4 |
+| **Jami** | **144** | **16** | **15** |
 
 ## Yadro
 
@@ -25,7 +25,7 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 | COR-003 | Add-on test | bor |  |
 | COR-004 | Pozitsiyani bekor qilish | bor |  |
 | COR-005 | Klinik kontekst | bor |  |
-| COR-006 | Kvitansiya va yo'llanma blanki | qisman | Kvitansiya bor. Alohida yo'llanma blanki yo'q |
+| COR-006 | Kvitansiya va yo'llanma blanki | bor | Chek (58 va 80 mm), bo'sh va to'ldirilgan yo'llanma, navbat taloni |
 | COR-007 | Bemor kartasi | bor |  |
 | COR-008 | Dublikat qidirish | bor |  |
 | COR-009 | Test katalogi | bor |  |
@@ -44,7 +44,7 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 | COR-022 | Qo'lda ish ro'yxati | bor |  |
 | COR-023 | Jadvalda kiritish | bor |  |
 | COR-024 | Skaner bilan ketma-ket kiritish | bor |  |
-| COR-025 | Blank ko'rinishida kiritish | bor |  |
+| COR-025 | Blank ko'rinishida kiritish | bor | Natija yozilganda blank yonida jonli ko'rinadi |
 | COR-026 | Ommaviy qiymat | bor |  |
 | COR-027 | Tavsifiy natija va shablon | bor |  |
 | COR-028 | Ikki darajali natija | bor | Izolyat va antibiotiklar |
@@ -97,7 +97,7 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 | ENT-004 | Uzilishda ishlash | qisman | Analizator agenti uzilishda navbatga yozadi. Ishchi o'rin serversiz ishlamaydi |
 | ENT-005 | Kontragentlardagi probirka balansi | bor |  |
 | ENT-006 | Tashkilot, guruh, punkt narxi | bor |  |
-| ENT-007 | Shifokor bonuslari | bor |  |
+| ENT-007 | Shifokor bonuslari | bor | Bonus turlari: xizmat turi, guruh yoki analiz bo'yicha foiz yoki so'm; ko'p shifokorga birdan beriladi |
 | ENT-008 | Chegirma kartalari va dasturlari | bor |  |
 | ENT-009 | Kassir ish joyi | bor |  |
 | ENT-010 | Aralash to'lov, qaytim, qaytarish | bor |  |
@@ -114,8 +114,8 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 | ENT-021 | Tabel | bor | Kirish va chiqish vaqtidan o'zi to'ladi |
 | ENT-022 | Vazifalar jurnali | bor |  |
 | ENT-023 | Yuklama tahlili | bor |  |
-| ENT-024 | TerraLab Pro qabulxonasi | qisman | Buyurtma, to'lov va jadval bor. Shifokor qabuli jadvali yo'q |
-| ENT-025 | Shifokor qabuli kanbani | yo'q | Laboratoriyadan tashqari qism |
+| ENT-024 | TerraLab Pro qabulxonasi | bor | Buyurtma, to'lov, vaqtga yozish, xonalar ish jadvali |
+| ENT-025 | Shifokor qabuli kanbani | bor | Navbat, chaqirish, tablo, ko'rik bayoni, shablonlar |
 | ENT-026 | Qo'shimcha test taklifi | bor |  |
 | ENT-027 | Bemor va shifokor portali | qisman | Bemor va shifokorga natija Telegram bot orqali boradi. Web portal ataylab qilinmagan |
 | ENT-028 | Mijoz klinika kabineti | qisman | Hamkor klinika API orqali buyurtma yuborib, natija oladi. Alohida kabinet yo'q |
@@ -145,7 +145,7 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 | INT-019 | Mobil ilova | yo'q | Mobil ilova yo'q |
 | INT-020 | Fiskal registrator | yo'q | Fiskal registrator uchun qurilma va sertifikat kerak |
 | INT-021 | Buxgalteriya (1C) | qisman | Hujjatlar Excel, XML va CSV ga chiqadi. 1C bilan to'g'ridan aloqa yo'q |
-| INT-022 | Onlayn to'lov, telefoniya, marketing | yo'q | Onlayn to'lov va telefoniya uchun shartnoma kerak |
+| INT-022 | Onlayn to'lov, telefoniya, marketing | qisman | Marketing tahlili, eslatmalar va baho so'rash bor. Onlayn to'lov va telefoniya uchun shartnoma kerak |
 | INT-023 | cobas infinity | yo'q |  |
 
 ## Avtomatlashtirish
@@ -154,7 +154,7 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 |---|---|---|---|
 | AUT-001 | Probirka turi va sonini hisoblash | bor |  |
 | AUT-002 | Minimal hajm | bor |  |
-| AUT-003 | Manipulyatsiya turini tanlash | yo'q | Olish usulini tanlash yo'q |
+| AUT-003 | Manipulyatsiya turini tanlash | bor | Venadan, barmoqdan, kateterdan, bemor o'zi topshirdi, surtma |
 | AUT-004 | Shtativ pozitsiyasi | bor |  |
 | AUT-005 | Saqlash muddati qoidalari | bor |  |
 | AUT-006 | Rejadagi tayyor sana | bor |  |
@@ -178,9 +178,9 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 |---|---|---|---|
 | REP-001 | Shablonlar | bor |  |
 | REP-002 | Testlarni blankka taqsimlash | bor |  |
-| REP-003 | Ommaviy chop | bor | Buyurtmalar oynasida belgilab |
+| REP-003 | Ommaviy chop | bor | «Natija berish» oynasida Probel bilan belgilab |
 | REP-004 | Chop vaqti | bor |  |
-| REP-005 | O'rnatilgan dizayner | bor | Jonli ko'rinish bilan |
+| REP-005 | O'rnatilgan dizayner | bor | Jonli ko'rinish bilan, blank bo'laklari almashtiriladi |
 | REP-006 | Yorliq dizayneri | bor |  |
 | REP-007 | Shablon versiyalari | bor |  |
 | REP-008 | 8 format | bor |  |
@@ -189,15 +189,15 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 | REP-011 | Patologik natijalar | bor |  |
 | REP-012 | Bakteriologik natijalar | bor |  |
 | REP-013 | Davlat shakllari | yo'q | Rasmiy shakl namunalari berilmagan |
-| REP-014 | TerraLab Cube | qisman | Ichki hisobot tuzuvchi: 3 qator, 1 ustun, 11 ko'rsatkich. To'liq OLAP kub emas |
-| REP-015 | Daromad/xarajat tahlili | bor |  |
+| REP-014 | TerraLab Cube | qisman | Hisobot tuzuvchi: 3 qator, 1 ustun, 11 ko'rsatkich, 24 tayyor shablon. To'liq OLAP kub emas |
+| REP-015 | Daromad/xarajat tahlili | bor | Moddalar, oldingi davr bilan solishtirish, yillik jadval, rentabellik |
 | REP-016 | Aylanma-saldo | bor |  |
 
 ## Xavfsizlik
 
 | ID | Funksiya | Holat | Izoh |
 |---|---|---|---|
-| SEC-001 | Guruhlar va 70+ huquq | bor | 70 ta huquq, 13 tayyor lavozim |
+| SEC-001 | Guruhlar va 70+ huquq | bor | 83 ta huquq, 25 tayyor lavozim, har biriga tayyor login |
 | SEC-002 | Bo'lim, jadval, funksiya, hisobot darajasi | bor |  |
 | SEC-003 | Texnik va klinik validatsiya alohida | bor |  |
 | SEC-004 | Tahrir muddati | bor |  |
@@ -219,17 +219,45 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 | ADM-002 | Numeratorlar | bor |  |
 | ADM-003 | Standart qiymatlar, rang belgilari | bor |  |
 | ADM-004 | Bayram va ish kunlari | bor |  |
-| ADM-005 | Skin, shrift, MDI, til | qisman | Yorug' va tungi ko'rinish, ko'p oynali ish. Shrift tanlash yo'q |
+| ADM-005 | Skin, shrift, MDI, til | qisman | Yorug' va tungi ko'rinish, ko'p oynali ish, yozuv o'lchami 90–140%. Shrift turini tanlash yo'q |
 | ADM-006 | Ustunlarni sozlash | bor |  |
 | ADM-007 | Ko'p tilli interfeys va blank | qisman | Blank o'zbek, rus, ingliz tilida. Oynalar o'zbekcha, boshqa til uchun «Tarjimon» oynasi tayyor, tarjimaning o'zi kiritilmagan |
 | ADM-008 | Qo'shimcha funksiyalar (SQL) | yo'q | Xavfsizlik uchun SQL bajarish ochilmagan |
 | ADM-009 | Qo'shimcha ustun va shart (SQL) | yo'q | Xavfsizlik uchun SQL bajarish ochilmagan |
-| ADM-010 | Ochiq tuzilma, import/eksport | qisman | Baza SQLite, tuzilmasi ochiq. Narx va talqin chegarasi yuklanadi, bemorlarni ommaviy yuklash yo'q |
+| ADM-010 | Ochiq tuzilma, import/eksport | bor | Baza SQLite, tuzilmasi ochiq. Narx, talqin chegarasi, bemorlar va eski natijalar CSV dan yuklanadi |
 | ADM-011 | Repozitoriy | bor | Sifat menejmenti yozuvlariga SOP va hujjat fayllari |
-| ADM-012 | SMS va e-mail kampaniyalari | qisman | Telegram va SMS bor. E-mail kampaniya yo'q |
+| ADM-012 | SMS va e-mail kampaniyalari | bor | Telegram, SMS, e-mail; faqat rozilik bergan bemorga |
 | ADM-013 | Bulut yoki lokal | qisman | Lokal server. Bulutga VPN orqali qo'yish mumkin, sinalmagan |
 | ADM-014 | Ulanish, qurilma, modul bo'yicha | yo'q | Litsenziya cheklovi qo'yilmagan |
 | ADM-015 | 24/7, Jira portali, Viber/Telegram bot | yo'q | Tashkiliy xizmat |
+
+## Klinika dasturidan ko'chirilgan bo'limlar
+
+Hammasi JohaLAB oynasi sifatida qaytadan yozilgan, web emas.
+
+| Klinikadagi bo'lim | JohaLAB'da | Qo'shilgani |
+|---|---|---|
+| Bosh sahifa, vazifalar | Bosh sahifa, Vazifalar | Bugungi oqim, e'tibor talab qiladigan ishlar |
+| Bemorlar | Bemorlar | Klinika tarixi: ko'rik, muolaja, operatsiya, yotish va eski arxiv bitta ro'yxatda; CSV dan yuklash |
+| Registratura | Yangi buyurtma, Buyurtmalar | Analizlar daraxti va turlari shu oynada qo'shiladi, tahrirlanadi, o'chiriladi; pasport skaneri |
+| Vaqtga yozish | Vaqtga yozish | Xonalar ustuni, tanaffus, sudrab ko'chirish |
+| Shifokor qabuli, diagnostika | Shifokor qabuli, Diagnostika xonalari | Navbat, tablo, 238 ta bayon shabloni va tayyor ibora |
+| Namuna olish, jo'natma | Namuna olish va qabul qilish, Jo'natmalar | Olish usuli, shtativ arxivi |
+| Natija kiritish, laboratoriya | Natija kiritish, Natija berish | Jonli blank, Probel bilan belgilash, blankdan yashirish |
+| Muolaja, operatsiya | Muolaja xonasi, Operatsiya bloki | O'rinlar xaritasi, xavfsizlik ro'yxati, sterilizatsiya jurnali |
+| Qabul bo'limi, statsionar | Qabul bo'limi, Kunduzgi statsionar | Triaj, koyka xaritasi, hamshira posti |
+| Kassa, xarajatlar | Kassa, Xarajat va rentabellik | Qarzdan kechish (sabab va jurnal bilan), yillik jadval |
+| Bonus, mutaxassislar ulushi, marketing | Shifokor bonuslari, Mutaxassislar ulushi, Marketing | Bonus turlari, kim kamaydi va kim yangi |
+| Hisobot, hisobot tuzuvchi | Tayyor hisobotlar (24), Hisobot tuzuvchi | 24 tayyor shablon |
+| Tahlil va nazorat, bajarilish vaqti | Tahlil va nazorat, Bajarilish vaqti | Muhim o'zgarishlar o'zi topiladi, bosqichlar vaqti |
+| Sifat nazorati, sifat menejmenti | Ichki nazorat, Solishtirish, Sifat menejmenti | Westgard, EWMA, CUSUM |
+| LIS ko'prigi | Analizatorlar, Kelgan xabarlar | Brauzer va ko'prik dasturisiz, serverning o'zida |
+| Narxlar, ombor | Narxlar, Qoldiq va xarid rejasi, Hujjatlar, Aylanma-saldo | Test bo'yicha avtomatik sarf |
+| Terra arxivi | Eski natijalar arxivi | CSV dan yuklash, familiya va sana bo'yicha topish, chop etish |
+| Telegram | Sozlamalar: Natija yuborish, Eslatmalar | Qabul eslatmasi tugmalar bilan, baho, narx so'rovi |
+| Tizim holati | Tizim holati | Har muammoning yechimi va tegishli oynasi |
+
+Katalog: 925 ta analiz va xizmat, 360 tasi faol. Klinikada nofaol bo'lgani JohaLAB'da ham nofaol: faqat «Tahlillar katalogi» ro'yxatida turadi, administrator faol qilsa daraxt va tanlovlarda ko'rinadi. Nofaol xizmat turi va xonalar ham shunday.
 
 ## Katalogda «tasdiqlanmagan» deb qolgan, JohaLAB'da bor narsalar
 
@@ -248,16 +276,17 @@ TerraLab'da bular borligi ochiq manbalardan topilmagan. Bu TerraLab'da yo'q dega
 
 | Nima | Qanday | Natija |
 |---|---|---|
-| Hisob-kitob va qoidalar | 331 ta avtomatik sinov | hammasi o'tdi |
-| Oynalar | 38 oyna va 25 muloqot ochilib, suratdan tekshirildi; buyurtma, natija, tasdiq, namuna va ekma klaviatura bilan sinaldi | xatosiz |
-| Katta baza | 900 015 buyurtma, 24,3 mln natija (8,2 yil, kuniga 300) | baza 2,45 GB, kundalik amallar 40 ms dan tez (Linux, 4 yadro) |
+| Hisob-kitob va qoidalar | 504 ta avtomatik sinov | hammasi o'tdi |
+| 1.0.0 dan yangilanish | 665 buyurtmali 1.0.0 bazasi | ma'lumot saqlandi, oldin nusxa olindi |
+| Oynalar | 54 oyna va asosiy muloqotlar ochilib, suratdan tekshirildi; buyurtma, natija, tasdiq, namuna, navbat, muolaja va operatsiya ish qadamlari sinaldi | xatosiz |
+| Katta baza | 900 015 buyurtma, 24,3 mln natija (8,2 yil, kuniga 300) | baza 2,45 GB, kundalik amallar 50 ms dan tez, eng og'ir tahlil oynasi 0,5 s (Linux, 4 yadro) |
 | O'rnatgich va dastur | Wine 11 (Windows emulyatsiyasi) | o'rnatildi, xizmat va oynalar ishladi |
 
 ## Nima sinalmagan
 
 - Haqiqiy Windows 10/11 yoki Windows Server. Wine ikki joyda Windows'dan farq qildi (parol hisoblash va sertifikat yaratish), ular sinov uchun aylanib o'tildi.
 - Haqiqiy analizator, chek printeri, yorliq printeri, skaner.
-- Telegram, SMS va pochta orqali haqiqiy yuborish.
+- Telegram, SMS va pochta orqali haqiqiy yuborish. Eslatma va tugmalar mantig'i serverda sinalgan, haqiqiy bot bilan emas.
 - Bir vaqtda ko'p kompyuterdan uzoq ishlash (server ichida 16 parallel yozuv sinalgan).
 
 ## Klinik ma'lumotlar

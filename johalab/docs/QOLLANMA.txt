@@ -28,15 +28,52 @@ Muallif: Jahonbek Murodullayev
   Manzil bo'sh qolsa, dastur serverni tarmoqdan o'zi qidiradi.
 
   Ko'p kompyuterga jim o'rnatish (administrator buyruq satrida):
-    JohaLAB-Setup-1.0.0.exe /S /TUR=mijoz /SERVER=192.168.1.10
+    JohaLAB-Setup-1.1.0.exe /S /TUR=mijoz /SERVER=192.168.1.10
 
 
-4. ISHNI BOSHLASHDAN OLDIN (TARTIB BILAN)
+4. TAYYOR LOGIN VA PAROLLAR
 
-  1) Boshqaruv > Sozlamalar: laboratoriya nomi, manzili, logotipi, muhri.
-  2) Boshqaruv > Xodimlar va huquqlar: har xodimga alohida login va lavozim.
+  Har lavozimga bitta tayyor hisob bor. Parol: loginning o'zi, birinchi harfi katta, oxirida 2026.
+
+    Login          Parol               Lavozim
+    admin          admin               Administrator (birinchi kirishda darhol almashtiriladi)
+    registrator    Registrator2026     Registrator
+    kassir         Kassir2026          Kassir
+    hamshira       Hamshira2026        Namuna oluvchi
+    kuryer         Kuryer2026          Kuryer
+    laborant       Laborant2026        Laborant
+    bakteriolog    Bakteriolog2026     Bakteriolog
+    shifokor       Shifokor2026        Shifokor-laborant
+    mudir          Mudir2026           Laboratoriya mudiri
+    terapevt       Terapevt2026        Qabul shifokori
+    diagnost       Diagnost2026        Diagnostika shifokori
+    muolaja        Muolaja2026         Muolaja hamshirasi
+    jarroh         Jarroh2026          Jarroh
+    operblok       Operblok2026        Operatsiya hamshirasi
+    qabul          Qabul2026           Qabul bo'limi shifokori
+    post           Post2026            Post hamshirasi
+    boshshifokor   Boshshifokor2026    Bosh shifokor
+    omborchi       Omborchi2026        Omborchi
+    buxgalter      Buxgalter2026       Buxgalter
+    marketolog     Marketolog2026      Marketolog
+    operator       Operator2026        Operator (qo'ng'iroqlar)
+    sifat          Sifat2026           Sifat menejeri
+    texnik         Texnik2026          Texnik administrator
+    menejer        Menejer2026         Klinika menejeri
+    rahbar         Rahbar2026          Rahbar
+
+  MUHIM: bu parollar shu qo'llanmada yozilgan, ya'ni hammaga ma'lum. Dastur 7 kun eslatadi,
+  keyin parolni almashtirmasdan kiritmaydi. Kerak bo'lmagan hisoblarni birinchi kuniyoq o'chiring:
+  Boshqaruv > Xodimlar va huquqlar > "Ishlatilmagan tayyor hisoblar", so'ng "O'chirib qo'yish".
+  1.0.0 dan yangilansa ham shu hisoblar qo'shiladi, eski xodimlar va parollar o'zgarmaydi.
+
+
+5. ISHNI BOSHLASHDAN OLDIN (TARTIB BILAN)
+
+  1) Boshqaruv > Sozlamalar: laboratoriya nomi, manzili, logotipi, muhri, chek ko'rinishi.
+  2) Boshqaruv > Xodimlar va huquqlar: har xodimga o'z ismi bilan alohida login va lavozim.
      Bitta loginni bir necha kishi ishlatmasin: jurnalda kim nima qilgani ko'rinadi.
-  3) Moliya > Narxlar: narxlarni tekshiring. Excel'dan ikki ustun (kod, narx) qo'yish mumkin.
+  3) Moliya > Narxlar: narxlarni tekshiring. Faol analizlardan 9 tasida narx yo'q. Excel'dan ikki ustun (kod, narx) qo'yish mumkin.
   4) Boshqaruv > Tahlillar katalogi: ME'YOR, KRITIK CHEGARA VA FORMULALARNI
      SHIFOKOR-LABORANT TEKSHIRIB TASDIQLASIN. Dastur bilan kelgan qiymatlar boshlang'ich to'plam.
   5) O'ng yuqoridagi ism > Printerlar: blank, chek va yorliq printerini tanlang.
@@ -44,20 +81,38 @@ Muallif: Jahonbek Murodullayev
   7) Bir necha kun eski usul bilan yonma-yon ishlab, natijalarni solishtiring.
 
 
-5. KUNDALIK ISH
+6. KUNDALIK ISH
 
-  Qabul > Yangi buyurtma (F2): bemor, tahlil, to'lov bitta oynada. F10 saqlaydi, yorliq chiqadi.
-  Namuna: shtrix-kodni skanerlang, "Olindi" yoki "Qabul qilish".
-  Natija > Natijalar: qiymatni yozing, Enter keyingisiga o'tadi. F10 saqlaydi, F9 tasdiqlaydi.
+  Qabul > Yangi buyurtma (F2): bemor, analiz, to'lov bitta oynada. F10 saqlaydi, chek va yorliq chiqadi.
+    Analizlar chapdagi daraxtda, turlar tepadagi tugmalarda. Probel belgilaydi, yana Probel belgini oladi.
+    Tur, guruh va analizni shu oynaning o'zida qo'shish, tahrirlash, o'chirish mumkin (qalam tugmasi).
+    Nofaol analiz bu yerda ko'rinmaydi. Administrator Boshqaruv > Tahlillar katalogida faol qilsa, chiqadi.
+    Ishlatilgan analiz o'chirilsa, nofaol bo'ladi: eski natijalar buzilmaydi.
+  Namuna: shtrix-kodni skanerlang, olish usulini tanlang, "Olindi" yoki "Qabul qilish".
+  Natija > Natija kiritish: qiymatni yozing, Enter keyingisiga o'tadi. Blank yonida jonli ko'rinadi.
+    Ko'rsatkichda Probel: blankda chiqsin yoki chiqmasin. F10 saqlaydi, F9 tasdiqlaydi.
+  Natija > Natija berish: tayyor blanklar. F9 chop etadi, Ctrl+S PDF saqlaydi, "Yuborish" bemorga jo'natadi.
   Kritik qiymat chiqsa, shifokorga xabar bering va "Kritik natijalar"da belgilang.
-  Tasdiqlangan natija blankda chiqadi. Tuzatish uchun "Qayta ochish" va sababi kerak.
+  Tasdiqlangan natijani tuzatish uchun "Qayta ochish" va sababi kerak.
+  Klinika: Vaqtga yozish, Shifokor qabuli, Diagnostika, Muolaja, Operatsiya, Qabul bo'limi, Statsionar.
+  Kassa: F6 naqd, F2 karta, F9 chek. Qarzdan kechish buyurtma kartasida (sababi yoziladi).
   Skaner qaysi oynada bo'lsangiz ham ishlaydi: kod o'qilganda mos buyurtma ochiladi.
 
-  Klavishlar: F2 yangi buyurtma, F3 qidiruv, F5 yangilash, F9 tasdiqlash, F10 saqlash,
-  Ctrl+Tab keyingi oyna, Ctrl+W oynani yopish, Probel qatorni belgilash.
+  KLAVISHLAR. Istalgan oynada F1 bosing: shu oynaning klavishlari chiqadi.
+    Hamma joyda    F2 yangi buyurtma, F3 qidiruv, F5 yangilash, F10 saqlash, Probel belgilash,
+                   Ctrl+A hammasi, Ctrl+Tab keyingi oyna, Ctrl+W oynani yopish, Esc yopish
+    Yangi buyurtma F4 bemor, F6 analiz qidiruvi, F8 CITO, F9 oxirgi chek, F10 saqlash
+    Natija kiritish F4 jonli blank, F6 qidiruv, F7 leykoformula, F8 butun buyurtma, F9 tasdiqlash, F10 saqlash
+    Natija berish  F6 to'lov, F9 chop etish, Ctrl+S PDF
+    Buyurtmalar    F6 to'lov, F8 yorliqlar, F9 chek
+    Kassa          F6 naqd, F2 karta, F9 chek
+    Shifokor       F4 keyingi bemor, F2 matnda keyingi bo'sh joy, F9 chop etish, F10 yakunlash
+
+  Bemorga avtomatik xabar: Boshqaruv > Sozlamalar > Eslatmalar. Hammasi boshida o'chiq turadi.
+  Yozuv kichik bo'lsa: o'ng yuqoridagi ism > Yozuv o'lchami.
 
 
-6. ANALIZATOR ULASH
+7. ANALIZATOR ULASH
 
   Analizator > Analizatorlar > Analizator qo'shish. Modelni ro'yxatdan tanlang.
   Tarmoqli analizatorga server IP manzilini va shu oynadagi portni yozing.
@@ -67,7 +122,7 @@ Muallif: Jahonbek Murodullayev
   Tanilmagan namunalar "Kelgan xabarlar"da kutib turadi, yo'qolmaydi.
 
 
-7. ZAXIRA
+8. ZAXIRA
 
   Har kuni soat 03:00 da (sozlanadi) siqilgan nusxa olinadi: 5 kunlik, 4 haftalik, 6 oylik.
   Joy tugab qolmasligi uchun eskilari o'zi o'chadi. Hozir olish: Boshqaruv > Baza va zaxira.
@@ -80,13 +135,13 @@ Muallif: Jahonbek Murodullayev
   Parol qo'yilmagan bo'lsa, --pass kerak emas.
 
 
-8. YANGILASH
+9. YANGILASH
 
   Yangi o'rnatgichni avval serverda, keyin ishchi o'rinlarda ishga tushiring.
   Baza saqlanadi. Tuzilma o'zgarsa, oldin to'liq nusxa olinadi (baza papkasida).
 
 
-9. MUAMMO BO'LSA
+10. MUAMMO BO'LSA
 
   "Serverga ulanib bo'lmadi": server yoqilganmi, tarmoq bitta-mi, manzil to'g'rimi.
      Serverda "Xizmatlar" oynasida "JohaLAB Server" ishlab turgan bo'lsin.
@@ -101,7 +156,7 @@ Muallif: Jahonbek Murodullayev
   Ishchi o'rin xatolari: %AppData%\JohaLAB\xato.log
 
 
-10. XAVFSIZLIK
+11. XAVFSIZLIK
 
   Serverni internetga to'g'ridan ochmang. Filiallar VPN orqali ulansin.
   Baza papkasini (C:\ProgramData\JohaLAB) faqat administrator ko'ra oladi. Disk uchun BitLocker yoqing.

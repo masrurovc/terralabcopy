@@ -8,7 +8,7 @@ Target amd64-unicode
 !include WinVer.nsh
 !include Sections.nsh
 !ifndef VER
-  !define VER 1.0.0
+  !define VER 1.1.0
 !endif
 !ifndef SRC
   !define SRC ..\dist\app
@@ -348,7 +348,7 @@ Function Ochish
 FunctionEnd
 
 Function XulosaMatni
-  StrCpy $XULOSA "Yangi serverda birinchi kirish: login admin, parol admin. Dastur darhol yangi parol so'raydi.$\r$\n$\r$\nBoshqa kompyuterlar shu serverga ulanishi uchun ular bitta tarmoqda bo'lishi kerak."
+  StrCpy $XULOSA "Yangi serverda birinchi kirish: login admin, parol admin. Dastur darhol yangi parol so'raydi.$\r$\nBoshqa lavozimlar tayyor: masalan registrator / Registrator2026, laborant / Laborant2026. To'liq ro'yxat qo'llanmaning 3-bo'limida.$\r$\n$\r$\nBoshqa kompyuterlar shu serverga ulanishi uchun ular bitta tarmoqda bo'lishi kerak."
 FunctionEnd
 
 Function un.onInit

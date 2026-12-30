@@ -25,8 +25,11 @@
 - **Huquq serverda tekshiriladi.** Mijoz tugmani yashirishi faqat qulaylik uchun.
 - **Jurnal hash-zanjirda.** Bazaga tashqaridan tegilsa, tekshiruv ko'rsatadi.
 - **Sertifikat.** Server birinchi ishga tushganda o'zi yaratadi, ishchi o'rin izini eslab qoladi, almashsa ogohlantiradi.
+- **Nofaol narsa ish oynasida ko'rinmaydi.** Nofaol analiz, tur, xona va xodim faqat ma'lumotnomada turadi. Ishlatilgan yozuv o'chirilmaydi, nofaol qilinadi.
+- **Buyurtma holati hisoblanadi.** Holat tahlillar holatidan chiqariladi; muolaja va operatsiyada blank yo'q, bajarilishi bilan yopiladi.
+- **Yangilanish.** `Upgrade.cs` bazani bir marta ko'taradi, oldin to'liq nusxa olinadi. Qo'lda o'zgartirilgan nom va narxlarga tegilmaydi.
 - **Shablon va me'yorlar ma'lumot, kod emas.** Tahlil, me'yor, formula, refleks, avtotasdiq, blank va yorliq dastur ichida o'zgartiriladi.
 
 ## Raqamlar (Linux, 4 yadro; Windows'da o'lchanmagan)
 
-900 015 buyurtma, 24,29 mln natija: baza 2,45 GB, siqilgan zaxira 722 MB, kundalik amallar o'rtacha 11 ms gacha (eng ko'pi 36 ms), yillik hisobot 0,47 s, server xotirasi 206 MB.
+900 015 buyurtma, 24,29 mln natija: baza 2,45 GB, siqilgan zaxira 722 MB, kundalik amallar o'rtacha 48 ms gacha, yangi buyurtma 2 ms, yillik hisobot 0,5 s. Eng og'ir boshqaruv oynasi (bajarilish vaqti, 30 kun) 0,4 s. Server xotirasi 1.0.0 da 206 MB edi, 1.1.0 da qayta o'lchanmagan.
