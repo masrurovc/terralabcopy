@@ -32,6 +32,7 @@ public static class Registry
             new("issue", "Natija berish", "printer-check", "res.print|res.send", "Tayyor natijalarni chop etish, PDF va yuborish", () => new IssuePage()),
             new("runs", "Seriya va ish ro'yxatlari", "rows-3", "res.run", "Planshet, IFA, PZR, qo'lda bajariladigan ishlar", () => new Runs()),
             new("micro", "Mikrobiologiya", "biohazard", "res.micro", "Izolyatlar va antibiogramma", () => new MicroPage()),
+            new("archive", "Eski natijalar arxivi", "archive", "res.archive", "Avvalgi dasturdan ko'chirilgan natijalar", () => new ArchivePage()),
             new("crit", "Kritik natijalar", "siren", "res.view", "Kimga, qachon xabar berildi", () => new CritPage()) }),
         new("Sifat", "chart-line", new Item[] {
             new("qc", "Ichki nazorat", "chart-line", "qc.view", "Levey-Jennings, Westgard, EWMA, Sigma", () => new QcPage()),
@@ -43,8 +44,10 @@ public static class Registry
             new("anmsgs", "Kelgan xabarlar", "message-square", "an.view", "Biriktirilmaganlarini qo'lda bog'lash", () => new AnalyzerMsgs()) }),
         new("Moliya", "wallet", new Item[] {
             new("cash", "Kassa", "wallet", "fin.pay|fin.shift", "Smena, to'lovlar, xarajat, X va Z hisobot", () => new Cash()),
+            new("xp", "Xarajat va rentabellik", "trending-up", "rep.fin|fin.manage", "Moddalar, oldingi davr bilan solishtirish, yillik jadval", () => new ExpensePage()),
             new("orgfin", "Tashkilotlar hisobi", "handshake", "fin.org", "Qoldiq, to'lov, dalolatnoma, hisob-faktura", () => new OrgFin()),
             new("bonus", "Shifokor bonuslari", "percent", "fin.bonus", "Davr bo'yicha hisob va to'lash", () => new BonusPage()),
+            new("share", "Mutaxassislar ulushi", "hand-coins", "rep.share", "Bajargan xizmatidan foiz hisobi", () => new SharePage()),
             new("money", "Pul harakati", "arrow-left-right", "fin.all|rep.fin", "Hamma kassa va hisoblar", () => new Money()),
             new("prices", "Narxlar", "tags", "dir.prices", "Narx turlari va ommaviy o'zgartirish", () => new Prices()) }),
         new("Ombor", "package", new Item[] {
@@ -52,6 +55,9 @@ public static class Registry
             new("stockdocs", "Hujjatlar", "file-text", "inv.view", "Kirim, ko'chirish, chiqim, inventarizatsiya", () => new StockDocs()),
             new("stockturn", "Aylanma-saldo", "scale", "inv.view", "Davr boshi, kirim, chiqim, davr oxiri", () => new StockTurn()) }),
         new("Hisobot", "chart-column", new Item[] {
+            new("control", "Tahlil va nazorat", "gauge", "rep.control", "Davr oldingisi bilan, filial va xodimlar", () => new ControlPage()),
+            new("tatpage", "Bajarilish vaqti", "alarm-clock", "rep.lab", "Vaqtida tayyor bo'lish, bosqichlar", () => new TatPage()),
+            new("market", "Marketing", "megaphone", "rep.market", "Yo'llovchi shifokorlar va marketologlar", () => new MarketPage()),
             new("reports", "Tayyor hisobotlar", "chart-column", "rep.lab|rep.fin|rep.staff|inv.view|fin.pay", "Laboratoriya, moliya, xodim, ombor", () => new Reports()),
             new("cube", "Hisobot tuzuvchi", "chart-pie", "rep.builder", "Qator, ustun va ko'rsatkichni o'zingiz tanlang", () => new CubePage()) }),
         new("Boshqaruv", "settings", new Item[] {
@@ -61,6 +67,7 @@ public static class Registry
             new("blanks", "Blank va yorliq dizayni", "layout-template", "dir.blanks", "Natija blanki va probirka yorlig'i", () => new Designer()),
             new("users", "Xodimlar va huquqlar", "user-cog", "sys.users", "Profillar, lavozimlar, faol seanslar", () => new Users()),
             new("settings", "Sozlamalar", "settings", "sys.settings", "Laboratoriya, qoidalar, xabar kanallari", () => new SettingsPage()),
+            new("health", "Tizim holati", "heart-pulse", "sys.settings|sys.backup", "Server, analizator, xavfsizlik va ma'lumot tekshiruvi", () => new HealthPage()),
             new("db", "Baza va zaxira", "database", "sys.backup|sys.settings", "Hajm, prognoz, zaxira nusxalar", () => new DbPage()),
             new("audit", "O'zgarishlar jurnali", "history", "sys.audit", "Kim, nimani, qachon o'zgartirgan", () => new AuditPage()),
             new("translate", "Tarjimon", "languages", "sys.settings", "Oynalar matnini ruscha va inglizchaga", () => new Translate()),

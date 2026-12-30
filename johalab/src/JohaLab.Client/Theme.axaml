@@ -45,6 +45,7 @@
 
   <!-- kiritish maydonlari -->
   <Style Selector="TextBox"><Setter Property="Background" Value="{DynamicResource Paper}"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="BorderBrush" Value="{DynamicResource Line}"/><Setter Property="BorderThickness" Value="1"/><Setter Property="CornerRadius" Value="3"/><Setter Property="MinHeight" Value="30"/><Setter Property="Padding" Value="8,5,8,5"/><Setter Property="VerticalContentAlignment" Value="Center"/><Setter Property="CaretBrush" Value="{DynamicResource Accent}"/><Setter Property="SelectionBrush" Value="{DynamicResource Accent}"/></Style>
+  <Style Selector="TextBox"><Setter Property="SelectionForegroundBrush" Value="White"/><Setter Property="SelectionBrush" Value="#0B5CFF"/></Style>
   <Style Selector="TextBox:pointerover /template/ Border#PART_BorderElement"><Setter Property="Background" Value="{DynamicResource Paper}"/><Setter Property="BorderBrush" Value="{DynamicResource Ink3}"/></Style>
   <Style Selector="TextBox:focus /template/ Border#PART_BorderElement"><Setter Property="Background" Value="{DynamicResource Paper}"/><Setter Property="BorderBrush" Value="{DynamicResource Accent}"/><Setter Property="BorderThickness" Value="1"/></Style>
   <Style Selector="TextBox:disabled /template/ Border#PART_BorderElement"><Setter Property="Background" Value="{DynamicResource Tray}"/><Setter Property="BorderBrush" Value="{DynamicResource Line2}"/></Style>

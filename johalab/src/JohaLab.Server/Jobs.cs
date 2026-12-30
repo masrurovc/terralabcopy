@@ -51,7 +51,7 @@ public sealed partial class Server
     {
         var d = new DriveInfo(Path.GetPathRoot(Path.GetFullPath(Dir))!); double lim = Val.D(Cached("disk_min_gb", "5")) ?? 5; Db.Write(x =>
         {
-            var c = Sys(x); if (d.AvailableFreeSpace < lim * 1e9 && x.L("SELECT COUNT(*) FROM notices WHERE kind='disk' AND at>?", c.Now - 20 * 3600) == 0) SysApi.NoticePerm(c, "sys.backup", "disk", $"Server diskida joy kam qoldi: {Fmt.Bytes(d.AvailableFreeSpace)}", "db"); long late = x.L("SELECT COUNT(*) FROM order_items i JOIN orders o ON o.id=i.order_id WHERE i.status BETWEEN 2 AND 5 AND i.due_at<? AND i.due_at>? AND o.status<>5", c.Now, c.Now - 3600); if (late > 0 && DateTime.Now.Hour is >= 7 and <= 20) SysApi.NoticePerm(c, "res.clinical", "late", $"Oxirgi bir soatda {late} ta tahlil muddati o'tdi", "late"); return 0;
+            var c = Sys(x); if (d.AvailableFreeSpace < lim * 1e9 && x.L("SELECT COUNT(*) FROM notices WHERE kind='disk' AND at>?", c.Now - 20 * 3600) == 0) SysApi.NoticePerm(c, "sys.backup", "disk", $"Server diskida joy kam qoldi: {Fmt.Bytes(d.AvailableFreeSpace)}", "db"); long late = x.L("SELECT COUNT(*) FROM order_items i JOIN orders o ON o.id=i.order_id WHERE i.status BETWEEN 2 AND 5 AND i.due_at<? AND i.due_at>? AND o.status<>5", c.Now, c.Now - 3600); if (late > 0 && DateTime.Now.Hour is >= 7 and <= 20) SysApi.NoticePerm(c, "res.clinical", "late", $"Oxirgi bir soatda {late} ta tahlil muddati o'tdi", "late"); Reminder.Run(this, x, DateTime.Now); return 0;
         });
     }
     void Daily()
