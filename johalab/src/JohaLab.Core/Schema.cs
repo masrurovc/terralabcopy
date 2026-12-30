@@ -51,7 +51,7 @@ public static class Schema
         D("cats", "Xizmat turlari", "Katalog", "layout-list", "dir.catalog", "sort,id", "name*+:T:Nomi", "name_ru+:T:Nomi (ruscha)", "kind*+=0:E:Ish tartibi:0=Laboratoriya (namuna olinadi);3=Shifokor qabuli (navbat);4=Diagnostika (navbat va xulosa);5=Muolaja (navbat);7=Operatsiya", "icon=layers:T:", "sort=0:I:Tartib", "active+=1:B:Faol");
         D("test_groups", "Tahlil guruhlari", "Katalog", "folder-tree", "dir.catalog", "sort,name", "name*+:T:Nomi", "name_ru+:T:Nomi (ruscha)", "parent_id+:I>test_groups:Yuqori guruh", "sort=0:I:Tartib", "active+=1:B:Faol");
         D("methods", "Metodikalar", "Katalog", "microscope", "dir.catalog", "name", "name*+:T:Nomi", "name_ru:T:Nomi (ruscha)", "analyzer_id+:I>analyzers:Analizator", "principle+:T:Usul", "note:X:Izoh", "active+=1:B:Faol");
-        T("tests", "Tahlillar", "code*+", "name*+", "name_ru", "name_en", "group_id:I", "dept_id:I", "container_id:I", "method_id:I", "blank_id:I", "kind=0:I", "price=0:M", "cito_pct=0:I", "tat=24:I", "run_days:T", "min_vol=0:N", "store_days=7:I", "restricted=0:B", "aliquot=0:B", "outsource_id:I", "loinc:T", "cost=0:M", "sort=0:I", "active=1:B", "note:X", "prep:X", "skey:T", "cat_id:I", "room_id:I", "minutes=0:I", "share:N").Ix("code", "group_id");
+        T("tests", "Tahlillar", "code*+", "name*+", "name_ru", "name_en", "group_id:I", "dept_id:I", "container_id:I", "method_id:I", "blank_id:I", "kind=0:I", "price=0:M", "cito_pct=0:I", "tat=24:I", "run_days:T", "min_vol=0:N", "store_days=7:I", "restricted=0:B", "aliquot=0:B", "outsource_id:I", "loinc:T", "cost=0:M", "sort=0:I", "active=1:B", "note:X", "prep:X", "skey:T", "cat_id:I", "room_id:I", "minutes=0:I", "share:N", "mxik:T", "pack:T", "vat:N").Ix("code", "group_id");
         T("params", "Ko'rsatkichlar", "test_id:I", "code:T", "name:T", "name_ru:T", "name_en:T", "unit:T", "type=n:T", "choices:J", "def:T", "formula:T", "dec=-1:I", "cl:N", "ch:N", "delta_pct:N", "delta_days=90:I", "loq_lo:N", "loq_hi:N", "loinc:T", "print=1:B", "sort=0:I", "active=1:B").Ix("test_id", "code");
         T("refs", "Me'yorlar", "param_id:I", "method_id:I", "sex=0:I", "a0:I", "a1:I", "phase=0:I", "preg=0:I", "w0:I", "w1:I", "icd:T", "lo:N", "hi:N", "cl:N", "ch:N", "text:T").Ix("param_id");
         T("medians", "Medianalar", "param_id:I", "week:I", "val:N").Ix("param_id");
@@ -131,7 +131,7 @@ public static class Schema
         D("cashes", "Kassalar", "Moliya", "wallet", "fin.manage", "id", "name*+:T:Nomi", "branch_id+:I>branches:Filial", "kind+=0:E:Turi:0=Kassa;1=Seyf;2=Bank hisobi", "active+=1:B:Faol");
         D("articles", "Kirim va xarajat moddalari", "Moliya", "list-ordered", "fin.manage", "kind,name", "kind+=1:E:Turi:0=Kirim;1=Xarajat", "name*+:T:Nomi", "active+=1:B:Faol");
         T("shifts", "Smenalar", "cash_id:I", "by:I", "at:S", "closed:S", "open_sum=0:M", "calc_sum:M", "fact_sum:M", "note:T", "no:I").Ix("cash_id,closed");
-        T("payments", "To'lovlar", "at:S", "shift_id:I", "cash_id:I", "order_id:I", "org_id:I", "kind=0:I", "method=0:I", "amount:M", "article_id:I", "by:I", "note:T", "to_cash:I", "cur:T", "rate:N", "ref_id:I", "ext:T").Ix("order_id", "shift_id", "at", "org_id");
+        T("payments", "To'lovlar", "at:S", "shift_id:I", "cash_id:I", "order_id:I", "org_id:I", "kind=0:I", "method=0:I", "amount:M", "article_id:I", "by:I", "note:T", "to_cash:I", "cur:T", "rate:N", "ref_id:I", "ext:T", "fisc:I").Ix("order_id", "shift_id", "at", "org_id");
         T("acts", "Dalolatnoma va hisob-fakturalar", "no:T", "at:S", "org_id:I", "kind=0:I", "d0:D", "d1:D", "sum:M", "status=0:I", "by:I", "note:T", "data:J").Ix("org_id");
         // ---- ombor ----
         D("warehouses", "Omborlar", "Ombor", "warehouse", "inv.manage", "id", "name*+:T:Nomi", "branch_id+:I>branches:Filial", "dept_id+:I>departments:Bo'lim", "is_def+=0:B:Tahlil sarfi shu yerdan", "active+=1:B:Faol");
@@ -142,7 +142,7 @@ public static class Schema
         T("stock", "Qoldiq", "wh_id:I", "lot_id:I", "item_id:I", "qty:N").Pk("wh_id,lot_id");
         T("norms", "Sarf me'yorlari", "test_id:I", "item_id:I", "qty:N", "per_run=0:B").Ix("test_id");
         // ---- xodim va tizim ----
-        T("users", "Xodimlar", "login*", "name*", "pos:T", "role_id:I", "branch_id:I", "all_branches=0:B", "depts:J", "extra:J", "deny:J", "salt:T", "hash:T", "must=0:I", "phone:T", "tg_chat:I", "sign:T", "active=1:B", "last:S", "fails=0:I", "locked:S", "pass_at:S", "prefs:J", "spec:T", "share=0:N").Ix("u:login");
+        T("users", "Xodimlar", "login*", "name*", "pos:T", "role_id:I", "branch_id:I", "all_branches=0:B", "depts:J", "extra:J", "deny:J", "salt:T", "hash:T", "must=0:I", "phone:T", "tg_chat:I", "sign:T", "active=1:B", "last:S", "fails=0:I", "locked:S", "pass_at:S", "prefs:J", "spec:T", "share=0:N", "ext:T").Ix("u:login");
         T("roles", "Lavozimlar", "code:T", "name*", "perms:J", "sys=0:B");
         T("timesheet", "Tabel", "user_id:I", "day:D", "in_at:S", "out_at:S", "note:T", "kind=0:I").Ix("u:user_id,day");
         T("tasks", "Vazifalar", "at:S", "text*", "note:X", "from_id:I", "to_id:I", "check_id:I", "due:S", "status=0:I", "done:S", "order_id:I").Ix("to_id,status");
@@ -153,6 +153,10 @@ public static class Schema
         T("settings", "Sozlamalar", "val:T").Pk("key");
         T("translations", "Tarjimalar", "src:T", "ru:T", "en:T").Ix("u:src");
         T("saved", "Saqlangan ko'rinishlar", "user_id:I", "kind:T", "name:T", "data:J").Ix("kind");
+        T("epays", "Onlayn to'lovlar", "at:S", "order_id:I", "prov:T", "amount:M", "phone:T", "ext:T", "pay_id:T", "state=0:I", "checked:S", "paid:S", "by:I", "note:T").Ix("state,at", "order_id");
+        T("fiscals", "Fiskal cheklar", "at:S", "order_id:I", "kind=0:I", "sum:M", "ok=0:B", "num:T", "sign:T", "term:T", "url:T", "err:T", "raw:X", "by:I").Ix("order_id");
+        T("calls", "Qo'ng'iroqlar", "at:S", "uid:T", "dir:T", "phone:T", "ext:T", "patient_id:I", "status=0:I", "ans:S", "fin:S", "dur=0:I", "rec:T", "note:T", "by:I").Ix("at", "uid", "phone");
+        T("esigns", "Elektron imzolar", "at:S", "order_id:I", "by:I", "name:T", "serial:T", "till:S", "subject:T", "sha:T", "check:T").Ix("order_id");
         T("links", "Tashqi ulanishlar", "name*", "engine:T", "preset:T", "events:T", "org_id:I", "cfg:J", "map:X", "mark:T", "state:T", "err:T", "last:S", "n=0:I", "active=1:B");
         T("ext_refs", "Tashqi yozuv raqamlari", "link_id:I", "ent:T", "ent_id:I", "ext:T", "data:J", "at:S").Ix("link_id,ext", "ent,ent_id");
         T("link_log", "Ulanishlar jurnali", "at:S", "link_id:I", "dir:T", "ok=1:B", "ref:T", "text:X").Ix("link_id,at");

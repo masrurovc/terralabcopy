@@ -13,6 +13,7 @@ public static class Registry
             new("neworder", "Yangi buyurtma", "clipboard-plus", "ord.new", "Bemor, tahlillar, to'lov — bitta oynada (F2)", () => new NewOrder()),
             new("orders", "Buyurtmalar", "clipboard-list", "ord.view", "Ro'yxat, holat, blank va cheklar", () => new Orders()),
             new("patients", "Bemorlar", "users-round", "pat.view", "Kartalar, tarix, natijalar dinamikasi", () => new Patients()),
+            new("calls", "Qo'ng'iroqlar", "phone-call", "cl.appt|ord.new", "Kelgan, chiqqan va javobsiz qo'ng'iroqlar", () => new CallsPage()),
             new("outbox", "Yuborilgan xabarlar", "send", "res.send", "Telegram, SMS va e-mail holati", () => new Outbox()) }),
         new("Klinika", "stethoscope", new Item[] {
             new("appt", "Vaqtga yozish", "calendar-clock", "cl.appt", "Shifokor va xonalar kun jadvali", () => new ApptPage()),

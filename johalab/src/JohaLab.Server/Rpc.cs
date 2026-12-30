@@ -36,14 +36,14 @@ public sealed class Bus
 public sealed partial class Server
 {
     public readonly Db Db; public readonly Bus Bus = new(); public readonly string Dir; public readonly ConcurrentDictionary<string, Session> Sessions = new(); readonly Dictionary<string, (RpcAttribute a, MethodInfo m)> map = new(); public readonly DateTime Started = DateTime.Now; public Action<string> Log;
-    public AnalyzerHost Analyzers; public Notifier Notifier; public Connect Connect; public Backup Backups; public Raws Raws;
+    public AnalyzerHost Analyzers; public Notifier Notifier; public Connect Connect; public EPay EPay; public Phone Phone; public Backup Backups; public Raws Raws;
     readonly ConcurrentDictionary<string, (int n, DateTime until)> ipFails = new();
 
     public Server(string dir, Action<string>? log = null)
     {
         Dir = dir; Directory.CreateDirectory(dir); Log = log ?? (_ => { }); Db = new Db(Path.Combine(dir, "baza", "johalab.db"));
         foreach (var m in typeof(Server).Assembly.GetTypes().Where(t => t.IsAbstract && t.IsSealed).SelectMany(t => t.GetMethods(BindingFlags.Static | BindingFlags.Public))) if (m.GetCustomAttribute<RpcAttribute>() is { } a) { if (!map.TryAdd(a.Name, (a, m))) throw new Exception("Takror RPC: " + a.Name); }
-        Seeder.Run(this); Upgrade.Run(this, Environment.GetEnvironmentVariable("JOHALAB_HISOBSIZ") == null); Raws = new Raws(this); Analyzers = new AnalyzerHost(this); Connect = new Connect(this); Notifier = new Notifier(this); Backups = new Backup(this);
+        Seeder.Run(this); Upgrade.Run(this, Environment.GetEnvironmentVariable("JOHALAB_HISOBSIZ") == null); Raws = new Raws(this); Analyzers = new AnalyzerHost(this); Connect = new Connect(this); EPay = new EPay(this); Phone = new Phone(this); Notifier = new Notifier(this); Backups = new Backup(this);
     }
     public IEnumerable<string> Methods => map.Keys;
 
@@ -102,5 +102,5 @@ public sealed partial class Server
         });
         Sessions[s.Token] = s; return Me(s);
     }
-    public Rec Me(Session s) => Rec.Of("token", s.Token, "id", s.User, "name", s.Name, "role", s.RoleName, "role_code", s.RoleCode, "perms", s.Perms.ToList(), "branch", s.Branch, "allBranches", s.AllBranches, "depts", s.Depts.ToList(), "must", s.Must, "soft", s.Soft, "server", Environment.MachineName, "server_ver", typeof(Server).Assembly.GetName().Version!.ToString(3));
+    public Rec Me(Session s) => Rec.Of("token", s.Token, "id", s.User, "name", s.Name, "role", s.RoleName, "role_code", s.RoleCode, "perms", s.Perms.ToList(), "branch", s.Branch, "allBranches", s.AllBranches, "depts", s.Depts.ToList(), "must", s.Must, "soft", s.Soft, "ext", Db.Read(x => x.S("SELECT ext FROM users WHERE id=?", s.User)), "server", Environment.MachineName, "server_ver", typeof(Server).Assembly.GetName().Version!.ToString(3));
 }
