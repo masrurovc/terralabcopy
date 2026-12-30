@@ -13,7 +13,7 @@ public static class Printer
     public static string For(string kind) => Cfg.R("printer").S(kind);
     public static async Task Print(Doc d, string kind, string title, int copies = 1)
     {
-        var p = For(kind); if (!OperatingSystem.IsWindows()) { var f = Path.Combine(Path.GetTempPath(), "johalab_" + kind + ".pdf"); await File.WriteAllBytesAsync(f, d.Pdf(title)); Shell.Say("Chop etish faylga: " + f); return; }
+        var p = For(kind); if (!OperatingSystem.IsWindows()) { var f = Path.Combine(Path.GetTempPath(), "johalab_" + kind + ".pdf"); await File.WriteAllBytesAsync(f, d.Pdf(title)); Shell.Say(Tr.T("Chop etish faylga: ") + f); return; }
         if (p == "") { await Setup(); p = For(kind); if (p == "") throw new JohaException("Printer tanlanmagan"); } var lang = kind == "label" ? For("label_lang") : ""; await Task.Run(() => { if (lang is "zpl" or "tspl") for (int i = 0; i < copies; i++) RawPrint(p, title, Docs.Raw(d, lang, (int)Val.L(For("label_dpi")) is > 100 and var dp ? dp : 203)); else Gdi(d, p, title, copies); });
     }
     [System.Runtime.Versioning.SupportedOSPlatform("windows")]
@@ -39,7 +39,7 @@ public static class Printer
     }
     static ScrollViewer Bgs(this ScrollViewer s, string k) => s.Res(ScrollViewer.BackgroundProperty, k);
     static readonly char[] BadCh = Path.GetInvalidFileNameChars().Concat("/\\:*?\"<>|").Distinct().ToArray();
-    public static async Task SaveAs(byte[] b, string name) { name = string.Concat(name.Select(c => BadCh.Contains(c) ? '_' : c)); var top = Shell.Me ?? throw new JohaException("Oyna yo'q"); var f = await top.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions { SuggestedFileName = name, DefaultExtension = Path.GetExtension(name).TrimStart('.') }); if (f == null) return; await using var s = await f.OpenWriteAsync(); s.SetLength(0); await s.WriteAsync(b); Shell.Say("Saqlandi: " + f.Name); }
+    public static async Task SaveAs(byte[] b, string name) { name = string.Concat(name.Select(c => BadCh.Contains(c) ? '_' : c)); var top = Shell.Me ?? throw new JohaException("Oyna yo'q"); var f = await top.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions { SuggestedFileName = name, DefaultExtension = Path.GetExtension(name).TrimStart('.') }); if (f == null) return; await using var s = await f.OpenWriteAsync(); s.SetLength(0); await s.WriteAsync(b); Shell.Say(Tr.T("Saqlandi: ") + f.Name); }
     public static async Task<(string name, byte[] data)?> OpenFile(string title, params string[] ext) { var r = await Shell.Me!.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions { Title = Tr.T(title), FileTypeFilter = ext.Length == 0 ? null : new[] { new FilePickerFileType(string.Join(", ", ext)) { Patterns = ext.Select(e => "*." + e).ToList() } } }); if (r.Count == 0) return null; await using var s = await r[0].OpenReadAsync(); using var m = new MemoryStream(); await s.CopyToAsync(m); return (r[0].Name, m.ToArray()); }
     public static async Task Table(TableDoc t) { var c = Rec.Of("name", Net.Set("clinic_name"), "address", Net.Set("clinic_address"), "phone", Net.Set("clinic_phone")); await Preview(Docs.TableDocument(t, c), "table", t.Title); }
     /// <summary>Jadvalni 8 formatdan biriga chiqarish menyusi.</summary>
