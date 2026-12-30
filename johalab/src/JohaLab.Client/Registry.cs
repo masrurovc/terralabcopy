@@ -6,6 +6,12 @@ public static class Registry
     public static readonly Item Dash = new("dash", "Bosh sahifa", "activity", "", "", () => new Dash());
     /// <summary>Lavozim kirganda ochiladigan asosiy ish joyi.</summary>
     public static readonly Dictionary<string, string> Home = new() { ["reg"] = "neworder", ["cash"] = "cash", ["nurse"] = "samples", ["lab"] = "results", ["doctor"] = "results", ["micro"] = "micro", ["courier"] = "ships", ["stock"] = "stock", ["clindoc"] = "doctor", ["diag"] = "diag", ["procnurse"] = "proc", ["ward"] = "inpat", ["surgeon"] = "oper", ["ornurse"] = "oper", ["erdoc"] = "er", ["callop"] = "appt", ["quality"] = "qc", ["tech"] = "analyzers", ["market"] = "market", ["account"] = "orgfin" };
+    /// <summary>Kabinet foydalanuvchisi ko'radigan bo'limlar: xodim oynalari unda umuman yo'q.</summary>
+    public static Item CabDash => new("dash", "Buyurtmalarim", "clipboard-list", "", "", () => new CabOrders());
+    public static Module[] Cab(string kind) => new Module[] { new("Kabinet", "clipboard-list", kind == "org" ? new Item[] { new("cabnew", "Yangi buyurtma", "clipboard-plus", "", "Bemor va tahlillar, yorliq darhol chiqadi", () => new CabNew()), new("cabship", "Namunalarni yuborish", "truck", "", "Laboratoriyaga yetib bormagan namunalar", () => new CabShip()), new("cabmoney", "Hisob-kitob", "wallet", "", "Qoldiq, to'lovlar va dalolatnomalar", () => new CabMoney()) } : Array.Empty<Item>()) };
+    static readonly Dictionary<string, string> Lic_ = new() { ["orgfin"] = "finance", ["bonus"] = "finance", ["share"] = "finance", ["xp"] = "finance", ["tubes"] = "stock", ["stock"] = "stock", ["stockdocs"] = "stock", ["stockturn"] = "stock", ["qc"] = "qc", ["qcx"] = "qc", ["qce"] = "qc", ["micro"] = "micro", ["cube"] = "bi", ["forms"] = "bi", ["funcs"] = "bi", ["sqls"] = "bi", ["links"] = "links", ["api"] = "links", ["calls"] = "epay", ["appt"] = "clinic", ["doctor"] = "clinic", ["diag"] = "clinic", ["proc"] = "clinic", ["oper"] = "clinic", ["er"] = "clinic", ["inpat"] = "clinic" };
+    /// <summary>Shu seans uchun oynalar: kabinet bo'lsa faqat unga tegishlisi, litsenziyaga kirmagan bo'limlar olib tashlanadi.</summary>
+    public static Module[] For() { if (Net.Me.S("kind") is { Length: > 0 } k) return Cab(k).Where(m => m.Items.Length > 0).ToArray(); var off = Net.Boot.Arr("off").Select(Val.S).ToHashSet(); return off.Count == 0 ? All() : All().Select(m => m with { Items = m.Items.Where(i => !Lic_.TryGetValue(i.Key, out var l) || !off.Contains(l)).ToArray() }).Where(m => m.Items.Length > 0).ToArray(); }
     static DirPage D(string t, string? note = null) => new(t, note);
     public static Module[] All() => new Module[]
     {
@@ -76,6 +82,8 @@ public static class Registry
             new("db", "Baza va zaxira", "database", "sys.backup|sys.settings", "Hajm, prognoz, zaxira nusxalar", () => new DbPage()),
             new("audit", "O'zgarishlar jurnali", "history", "sys.audit", "Kim, nimani, qachon o'zgartirgan", () => new AuditPage()),
             new("translate", "Tarjimon", "languages", "sys.settings", "Oynalar matnini ruscha va inglizchaga", () => new Translate()),
+            new("lic", "Litsenziya", "key-round", "sys.settings", "Muddat, kompyuterlar soni va bo'limlar", () => new LicPage()),
+            new("help", "Yordam markazi", "life-buoy", "", "Qo'llanmadan qidirish va muallifga yozish", () => new HelpPage()),
             new("api", "Tashqi tizimlar", "webhook", "sys.api", "Klinika dasturi bilan bog'lanish kalitlari", () => new ApiPage()) }),
     };
 }
