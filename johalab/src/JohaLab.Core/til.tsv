@@ -4080,3 +4080,121 @@ kattalashtirish va kichraytirish	увеличить и уменьшить	zoom i
 Pistolet	Сканер	Scanner
 probirkani qabul qiladi va natijasini ochadi	принимает пробирку и открывает результат	receives the tube and opens its results
 Yig'ish	Свернуть	Minimise
+Chek, natija blanki, navbat taloni va probirka yorlig'i bitta muharrirda sozlanadi: element joyi, kattaligi, ko'rinishi, reklama matni, rasm va QR kod.	Чек, бланк результата, талон очереди и этикетка пробирки настраиваются в одном редакторе: место, размер и вид элементов, реклама, изображения и QR-коды.	Receipts, result forms, queue tickets and tube labels are set up in one editor: position, size and look of each element, promo text, images and QR codes.
+Chekdagi QR kod hozircha faqat laboratoriya ichida ishlaydi, bemorga natija Telegramda bormaydi. Administrator bot kalitini yozsin.	QR-код на чеке пока работает только внутри лаборатории, результат в Telegram не придёт. Администратор должен указать ключ бота.	The receipt QR code only works inside the laboratory for now and results will not reach Telegram. The administrator must enter the bot key.
+Asosiy: ruscha	Основной: русский	Default: Russian
+Asosiy: o'zbekcha	Основной: узбекский	Default: Uzbek
+Asosiy: inglizcha	Основной: английский	Default: English
+Sinov:	Проба:	Test:
+Muhr, mm	Печать, мм	Stamp, mm
+o'zbekcha	узбекский	Uzbek
+QR kod, mm	QR-код, мм	QR code, mm
+Chapdan, mm	Слева, мм	From left, mm
+Tepadan, mm	Сверху, мм	From top, mm
+O'lchami, mm	Размер, мм	Size, mm
+Ko'rinishi, %	Видимость, %	Opacity, %
+Qalinligi, mm	Толщина, мм	Thickness, mm
+Balandligi, mm	Высота, мм	Height, mm
+To'langan summa	Оплаченная сумма	Amount paid
+Yorliq o'lchami	Размер этикетки	Label size
+Maydon qo'shish	Добавить поле	Add field
+Shtrix-kod raqami	Номер штрихкода	Barcode number
+Ichi to'ldirilsin	Залить внутри	Fill inside
+Rasm (erkin joyda)	Изображение (свободное место)	Image (free position)
+Matn (erkin joyda)	Текст (свободное место)	Text (free position)
+Ramka (erkin joyda)	Рамка (свободное место)	Frame (free position)
+QR kod (erkin joyda)	QR-код (свободное место)	QR code (free position)
+Chiziq (erkin joyda)	Линия (свободное место)	Line (free position)
+Shtrix-kod (erkin joyda)	Штрихкод (свободное место)	Barcode (free position)
+Imzo balandligi, mm	Высота подписи, мм	Signature height, mm
+Saqlanmagan o'zgarish	Несохранённые изменения	Unsaved changes
+Logotip balandligi, mm	Высота логотипа, мм	Logo height, mm
+Boshlang'ich ko'rinish	Исходный вид	Original look
+QR kod (o'z havolangiz)	QR-код (своя ссылка)	QR code (your own link)
+To'lov chekidan nusxa olish	Скопировать с чека оплаты	Copy from the payment receipt
+Ro'yxat chekidan nusxa olish	Скопировать с чека регистрации	Copy from the registration receipt
+Chek nomi (bo'sh = standart)	Название чека (пусто = стандартное)	Receipt title (empty = standard)
+Sinov qog'ozi yuborildi: {0}	Проба отправлена: {0}	Test sent: {0}
+Havola yoki matn (kod ichida)	Ссылка или текст (внутри кода)	Link or text (inside the code)
+Umumiy sozlama: qog'oz, rang, til	Общее: бумага, цвет, язык	General: paper, colour, language
+Umumiy sozlama: qog'oz, til, nusxa	Общее: бумага, язык, копии	General: paper, language, copies
+Boshlang'ich ko'rinishga qaytarish	Вернуть исходный вид	Restore the original look
+Oxirgi o'zgarishni qaytarish (Ctrl+Z)	Отменить последнее изменение (Ctrl+Z)	Undo the last change (Ctrl+Z)
+Qatorlar: ustunlar | bilan ajratiladi	Строки: столбцы разделяются знаком |	Rows: separate columns with |
+Matn, reklama rasmi, QR kod va boshqalar	Текст, рекламное изображение, QR-код и другое	Text, promo image, QR code and more
+Bu element majburiy, uni o'chirib bo'lmaydi	Этот элемент обязателен, удалить его нельзя	This element is required and cannot be removed
+Masalan: Instagram, sayt yoki xarita havolasi.	Например: ссылка на Instagram, сайт или карту.	For example: a link to Instagram, a website or a map.
+Shu to'rtta sozlama hamma cheklar uchun umumiy.	Эти четыре настройки общие для всех чеков.	These four settings apply to all receipts.
+Birinchi betda	На первой странице	On the first page
+Hamma betda	На всех страницах	On every page
+Oxirgi betda	На последней странице	On the last page
+Ramka	Рамка	Frame
+Har xonaga alohida talon	Отдельный талон в каждый кабинет	A ticket for each room
+Talon yo'q, raqami chekda	Без талона, номер на чеке	No ticket, number on the receipt
+Bemor ismi, raqam, summa kabi o'zi to'ladigan joy	Место, которое заполняется само: имя, номер, сумма	A spot that fills in by itself: name, number, amount
+Ko'rinish saqlandi, hamma kompyuterda shunday chiqadi	Вид сохранён, на всех компьютерах будет печататься так	Look saved, every computer will print it this way
+Bu qog'ozdagi o'zgarish saqlanmagan. Tashlab ketilsinmi?	Изменения на этой бумаге не сохранены. Отбросить их?	The changes on this paper are not saved. Discard them?
+Majburiy: chekda har doim chiqadi. Joyi va kattaligini o'zgartirish mumkin.	Обязательно: всегда печатается на чеке. Место и размер можно менять.	Required: always printed on the receipt. Its place and size can be changed.
+Shu chekdagi o'zgarishlar tashlanadi. Saqlash bosilmaguncha hech narsa o'zgarmaydi.	Изменения этого чека будут отброшены. Пока не нажато «Сохранить», ничего не изменится.	Changes to this receipt are discarded. Nothing changes until you press Save.
+Shu shablondagi o'zgarishlar tashlanadi. Saqlash bosilmaguncha hech narsa o'zgarmaydi.	Изменения этого шаблона будут отброшены. Пока не нажато «Сохранить», ничего не изменится.	Changes to this template are discarded. Nothing changes until you press Save.
+Majburiy element: har doim chiqadi. Joyi, kattaligi va ko'rinishini o'zgartirish mumkin.	Обязательный элемент: печатается всегда. Место, размер и вид можно менять.	Required element: always printed. Its place, size and look can be changed.
+Sozlamalarda natija tili tanlangan: {0}. Blank shu tilda chiqadi, bu yerdagi til ishlamaydi.	В настройках выбран язык результатов: {0}. Бланк печатается на нём, язык здесь не действует.	The results language is set in Settings: {0}. The form prints in it and the language here is ignored.
+Elementni qog'ozda bosib tanlang. Ushlab suring, burchagidan tortib kattalashtiring. Delete o'chiradi.	Щёлкните элемент на бумаге. Перетаскивайте его, тяните за угол, чтобы увеличить. Delete удаляет.	Click an element on the paper. Drag to move it, pull the corner to resize. Delete removes it.
+Bemor kodni telefonida skanerlaydi, Telegram bot ochiladi va natijasi tayyor bo'lishi bilan o'zi keladi.	Пациент сканирует код телефоном, открывается бот Telegram, и результат придёт сам, как только будет готов.	The patient scans the code with a phone, the Telegram bot opens and the result arrives as soon as it is ready.
+Printerga qo'yilgan yorliq qog'ozining o'lchamini yozing. GoDEX, Zebra va Xprinter'da ham shu ko'rinish chiqadi.	Укажите размер этикетки, вставленной в принтер. На GoDEX, Zebra и Xprinter печатается этот же вид.	Enter the size of the label loaded in the printer. GoDEX, Zebra and Xprinter print this same look.
+Telegram bot hali ulanmagan. Ulanguncha bu kod faqat laboratoriyada ishlaydi: xodim uni skanerlasa, bemorning natijasi ochiladi. Bot kaliti: Sozlamalar, Natija yuborish.	Бот Telegram ещё не подключён. Пока этот код работает только в лаборатории: сотрудник сканирует его, и открывается результат пациента. Ключ бота: Настройки, Отправка результатов.	The Telegram bot is not connected yet. Until then this code works only in the laboratory: staff scan it and the patient's result opens. Bot key: Settings, Sending results.
+Blank, chek, talon va yorliq ko'rinishi: elementni bosing, suring, kattalashtiring	Вид бланков, чеков, талонов и этикеток: выберите элемент, перетащите, измените размер	Look of forms, receipts, tickets and labels: click an element, drag it, resize it
+Ko'rinish bo'sh	Вид пуст	The layout is empty
+Rasmlar juda katta, kichikroq rasm tanlang	Изображения слишком большие, выберите меньше	The images are too large, choose smaller ones
+GoDEX printerida «GoDEX (EZPL)» tanlang. Yorliq o'lchami «Blank va cheklar» oynasida belgilanadi. Printerni yangi rulonga birinchi marta qo'yganda uning o'z tugmasi bilan qog'ozni moslang (kalibrlash).	Для принтера GoDEX выберите «GoDEX (EZPL)». Размер этикетки задаётся в окне «Бланки и чеки». При первой установке нового рулона откалибруйте бумагу кнопкой на принтере.	For a GoDEX printer choose “GoDEX (EZPL)”. The label size is set in “Forms and receipts”. When you first load a new roll, calibrate the paper with the button on the printer.
+Chek va blank	Чек и бланк	Receipt and form
+Muharrirni ochish	Открыть редактор	Open the editor
+Natija blanki va PDF tili	Язык бланка и PDF результатов	Language of result forms and PDF
+Blank dizaynida tanlangani	Выбранный в дизайне бланка	The one chosen in the form design
+Telegram bot ulanmagan	Бот Telegram не подключён	Telegram bot is not connected
+Jadval	Таблица	Table
+Qalinligi	Толщина	Thickness
+Kattaligi	Размер	Size
+Jami summa	Общая сумма	Total amount
+Elementlar	Элементы	Elements
+Nom shrifti	Шрифт названия	Name font
+Uzuq chiziq	Пунктир	Dashed line
+Qaysi betda	На какой странице	On which page
+Qolgan summa	Остаток	Amount remaining
+Muhr chiqsin	Печатать печать	Print the stamp
+Probirka turi	Тип пробирки	Tube type
+Kichraytirish	Уменьшить	Zoom out
+Yaxlit chiziq	Сплошная линия	Solid line
+Tashlab ketish	Отбросить	Discard
+Oynaga moslash	По размеру окна	Fit to window
+Chekda chiqsin	Печатать на чеке	Show on the receipt
+Rasm ochilmadi	Изображение не открылось	The image could not be opened
+Ostidagi yozuv	Подпись снизу	Caption below
+Manzil shrifti	Шрифт адреса	Address font
+Umumiy sozlama	Общие настройки	General settings
+Har xizmat narxi	Цена каждой услуги	Price of each service
+Navbat talonlari	Талоны очереди	Queue tickets
+Logotip saqlandi	Логотип сохранён	Logo saved
+Chop etilgan vaqt	Время печати	Time printed
+Laboratoriya nomi	Название лаборатории	Laboratory name
+Kod ichidagi matn	Текст внутри кода	Text inside the code
+Rasmni almashtirish	Заменить изображение	Replace image
+Tasdiqlagan shifokor	Подтвердивший врач	Approving doctor
+Laboratoriya telefoni	Телефон лаборатории	Laboratory phone
+Logotipni almashtirish	Заменить логотип	Replace logo
+Birinchi qator sarlavha	Первая строка — заголовок	First row is a header
+Erkin joylashgan element	Элемент в свободном месте	Freely placed element
+Bemor telefoni ham chiqsin	Печатать и телефон пациента	Print the patient's phone too
+Kod ichidagi matn yoki havola	Текст или ссылка внутри кода	Text or link inside the code
+Blank va cheklar	Бланки и чеки	Forms and receipts
+Summa yoki «To'landi» belgisi	Сумма или отметка «Оплачено»	Amount or “Paid” mark
+Buyurtma raqami va vaqti	Номер и время заказа	Order number and time
+Chek nomi	Название чека	Receipt title
+Tahlillar ro'yxati	Список анализов	List of tests
+Xonalar navbati	Очередь по кабинетам	Room queue
+Tayyorgarlik eslatmasi	Памятка по подготовке	Preparation note
+Natija QR kodi	QR-код результата	Result QR code
+Pastdagi tilak	Пожелание внизу	Closing line
+Navbat raqami	Номер очереди	Queue number
+Manzil va telefon	Адрес и телефон	Address and phone
+Oddiy	Обычный	Regular

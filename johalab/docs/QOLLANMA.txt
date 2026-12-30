@@ -78,7 +78,8 @@ Muallif: Jahonbek Murodullayev
 
 5. ISHNI BOSHLASHDAN OLDIN (TARTIB BILAN)
 
-  1) Sozlash > Sozlamalar: laboratoriya nomi, manzili, logotipi, muhri, chek ko'rinishi.
+  1) Sozlash > Sozlamalar: laboratoriya nomi, manzili, logotipi, muhri, natija blanki va PDF tili.
+     Sozlash > Blank va cheklar: blank, chek, talon va yorliq ko'rinishi (18-bo'lim).
   2) Sozlash > Xodimlar va huquqlar: har xodimga o'z ismi bilan alohida login va lavozim.
      Bitta loginni bir necha kishi ishlatmasin: jurnalda kim nima qilgani ko'rinadi.
      Lavozimni ikki marta bossangiz, menyusida qaysi oynalar ko'rinishi va nima qila olishi tanlanadi.
@@ -91,7 +92,8 @@ Muallif: Jahonbek Murodullayev
      Boshqa kompyuterdagi printerni ham tanlash mumkin, u yerda JohaLAB ochiq turishi kerak.
      Xodim o'ziga: o'ng yuqoridagi ism > Printerlar.
   5) Sozlash > Sozlamalar > Natija yuborish: Telegram bot kaliti (BotFather beradi).
-     Bot ulangach to'langan chekda QR kod chiqadi.
+     To'langan chekda QR kod har doim chiqadi. Bot ulangach u bemorni Telegramga olib boradi,
+     ulanguncha faqat laboratoriyada ishlaydi: xodim skanerlasa, shu bemor natijasi ochiladi.
   6) Moliya > Narxlar: narxlarni tekshiring. Faol analizlardan 9 tasida narx yo'q.
      Excel'dan ikki ustun (kod, narx) qo'yish mumkin.
   7) Sozlash > Tahlillar katalogi: ME'YOR, KRITIK CHEGARA VA FORMULALARNI
@@ -105,6 +107,8 @@ Muallif: Jahonbek Murodullayev
 
   REGISTRATOR yozadi, pul olmaydi.
     Yangi buyurtma (F2): 1) bemor, 2) tahlillar, 3) tekshirish va saqlash (F10).
+    Familiya, ism va sharif bosh harfi o'zi katta bo'ladi. Sanada faqat raqam teriladi (14031988),
+    nuqtalar o'zi qo'yiladi.
     Tahlil qatorini bossangiz, faqat kursor qo'yiladi. Probel belgilaydi va pastga tushadi,
     belgilanganida yana Probel belgini oladi. Katakchani sichqoncha bilan bossa ham bo'ladi.
     Saqlangach to'lanadigan summa yozilgan chek o'zi chiqadi. Keyin probirka yorliqlari oynasi ochiladi:
@@ -293,9 +297,29 @@ Muallif: Jahonbek Murodullayev
   2) JohaLAB nomidan taniydi va yorliqni to'g'ridan-to'g'ri GoDEX tilida (EZPL) yuboradi.
      Tanimasa: o'ng yuqoridagi ism > Printerlar > printer nomi > turi "Yorliq printeri", tili "GoDEX (EZPL)".
      Zichligi modelga bog'liq: 203 yoki 300 dpi. "Sinov chop etish" bilan tekshiring.
-  3) Yorliq o'lchami Sozlash > Blank va yorliqlar oynasida, boshida 50 x 30 mm. O'zingizdagi qog'ozga moslang.
+  3) Yorliq o'lchami Sozlash > Blank va cheklar oynasida, boshida 50 x 30 mm. O'zingizdagi qog'ozga moslang.
   Zebra (ZPL), Xprinter va TSC (TSPL) ham shunday ishlaydi.
 
   PISTOLET. USB pistolet klaviatura kabi ishlaydi, drayver kerak emas. Kod oxirida Enter yuborsin
   (ko'pchilik modelda boshidan shunday). Code 128 o'qiy olishi kerak.
   Skanerlaganda o'zi qabul qilinmasin desangiz: Sozlamalar > Ish qoidalari.
+
+
+18. BLANK, CHEK, TALON VA YORLIQ KO'RINISHI
+
+  Sozlash > Blank va cheklar. Tepada qog'ozni tanlang: natija blanki, ro'yxat cheki, to'lov cheki,
+  navbat taloni yoki probirka yorlig'i. O'rtada qog'oz printerdan qanday chiqsa, shunday ko'rinadi.
+
+  Elementni qog'ozning o'zida bosib tanlang. Ushlab surilsa joyi o'zgaradi, burchagidan tortilsa
+  kattalashadi yoki kichrayadi. O'ngda uning xususiyatlari: kattaligi, tekislash, qalinligi, rangi.
+  Delete o'chiradi, Ctrl+Z qaytaradi. Yorliqdagi elementni strelkalar 1 mm suradi.
+
+  "Qo'shish": matn, reklama rasmi, QR kod (masalan Instagram yoki sayt), shtrix-kod, jadval, chiziq.
+  Matnga "Maydon qo'shish" bilan bemor ismi, raqam yoki summa kabi o'zi to'ladigan joy qo'yiladi.
+  Blankda "Erkin joylashgan element" varaqning istalgan nuqtasiga qo'yiladi, hamma betda ham chiqishi mumkin.
+
+  Qulf belgisi turganlari majburiy, ularni o'chirib bo'lmaydi, lekin joyi va kattaligi o'zgaradi.
+  Chekda: summa yoki "To'landi", buyurtma raqami, bemor. To'lov chekida natija QR kodi ham.
+
+  "Sinov chop etish" bilan tekshiring, keyin "Saqlash". Bir marta saqlansa, hamma kompyuterda
+  doim shunday chiqadi. Oldingi ko'rinishlar "..." tugmasi > Oldingi versiyalar ichida turadi.
