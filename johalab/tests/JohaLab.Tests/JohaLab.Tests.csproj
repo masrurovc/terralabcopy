@@ -1,0 +1,4 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><RootNamespace>JohaLab.Tests</RootNamespace></PropertyGroup>
+  <ItemGroup><ProjectReference Include="../../src/JohaLab.Server/JohaLab.Server.csproj" /><FrameworkReference Include="Microsoft.AspNetCore.App" /></ItemGroup>
+</Project>

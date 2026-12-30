@@ -1,0 +1,252 @@
+using System.Reflection;
+using System.Text;
+using SkiaSharp;
+
+namespace JohaLab;
+
+/// <summary>Chop etiladigan hujjatlar: vektor sahifalar bir marta chiziladi, keyin PDF, ekran va printerga beriladi.</summary>
+public sealed class Doc : IDisposable
+{
+    public readonly List<SKPicture> Pages = new(); public readonly float W, H; SKPictureRecorder? rec; public SKCanvas C = null!;
+    public Doc(double wMm, double hMm) { W = (float)(wMm * Mm); H = (float)(hMm * Mm); }
+    public const double Mm = 72 / 25.4;
+    public void Begin() { End(); rec = new SKPictureRecorder(); C = rec.BeginRecording(new SKRect(0, 0, W, H)); }
+    public void End() { if (rec != null) { Pages.Add(rec.EndRecording()); rec.Dispose(); rec = null; } }
+    public byte[] Pdf(string title = "JohaLAB")
+    {
+        End(); using var ms = new MemoryStream();
+        using (var d = SKDocument.CreatePdf(ms, new SKDocumentPdfMetadata { Title = title, Creator = "JohaLAB", RasterDpi = 300, EncodingQuality = 92 })) { foreach (var p in Pages) { var c = d.BeginPage(W, H); c.DrawPicture(p); d.EndPage(); } d.Close(); }
+        return ms.ToArray();
+    }
+    public SKBitmap Bitmap(int page, double dpi) { End(); float k = (float)(dpi / 72); var b = new SKBitmap(Math.Max(1, (int)Math.Round(W * k)), Math.Max(1, (int)Math.Round(H * k)), SKColorType.Bgra8888, SKAlphaType.Premul); using var c = new SKCanvas(b); c.Clear(SKColors.White); c.Scale(k); c.DrawPicture(Pages[page]); c.Flush(); return b; }
+    public byte[] Png(int page, double dpi) { using var b = Bitmap(page, dpi); using var i = SKImage.FromBitmap(b); using var d = i.Encode(SKEncodedImageFormat.Png, 100); return d.ToArray(); }
+    public void Dispose() { End(); foreach (var p in Pages) p.Dispose(); }
+}
+
+public static class Docs
+{
+    public static readonly SKTypeface Reg = Load("JohaText-Regular"), Med = Load("JohaText-Medium"), Semi = Load("JohaText-SemiBold"), Bold = Load("JohaText-Bold"), Disp = Load("JohaDisplay-Regular");
+    static SKTypeface Load(string n) { using var s = Assembly.GetExecutingAssembly().GetManifestResourceStream("font." + n + ".ttf")!; using var m = new MemoryStream(); s.CopyTo(m); return SKTypeface.FromData(SKData.CreateCopy(m.ToArray())); }
+    static readonly Lazy<Dictionary<string, SKPath>> Mark = new(() => { using var r = new StreamReader(Assembly.GetExecutingAssembly().GetManifestResourceStream("mark.txt")!); return r.ReadToEnd().Split('\n', StringSplitOptions.RemoveEmptyEntries).Select(l => l.Split('\t')).ToDictionary(p => p[0], p => SKPath.ParseSvgPathData(p[1].Trim())); });
+    public static readonly SKColor Navy = new(0x0A, 0x17, 0x47), Blue = new(0x0B, 0x5C, 0xFF), Mute = new(0x5B, 0x67, 0x85), Line = new(0xD3, 0xDB, 0xEC), Red = new(0xC8, 0x1E, 0x3A), Soft = new(0xF3, 0xF6, 0xFC);
+
+    public static SKPaint P(SKTypeface f, double size, SKColor c, SKTextAlign a = SKTextAlign.Left) => new() { Typeface = f, TextSize = (float)size, Color = c, IsAntialias = true, TextAlign = a, SubpixelText = true };
+    public static float Tw(string s, SKTypeface f, double size) { using var p = P(f, size, SKColors.Black); return p.MeasureText(s); }
+    public static void T(SKCanvas c, string s, double x, double y, SKTypeface f, double size, SKColor col, SKTextAlign a = SKTextAlign.Left) { if (string.IsNullOrEmpty(s)) return; using var p = P(f, size, col, a); c.DrawText(s, (float)x, (float)y, p); }
+    public static List<string> Wrap(string s, SKTypeface f, double size, double w)
+    {
+        var res = new List<string>(); using var p = P(f, size, SKColors.Black);
+        foreach (var para in (s ?? "").Replace("\r", "").Split('\n'))
+        {
+            var cur = "";
+            foreach (var wd in para.Split(' '))
+            {
+                var t = cur == "" ? wd : cur + " " + wd; if (p.MeasureText(t) <= w || cur == "" && p.MeasureText(wd) <= w) { cur = t; continue; }
+                if (cur != "") { res.Add(cur); cur = ""; }
+                var x = wd; while (x.Length > 1 && p.MeasureText(x) > w) { int n = Math.Max(1, (int)p.BreakText(x, (float)w)); res.Add(x[..n]); x = x[n..]; } cur = x;
+            }
+            res.Add(cur);
+        }
+        return res;
+    }
+    public static double Tb(SKCanvas c, string s, double x, double y, double w, SKTypeface f, double size, SKColor col, double lh = 1.3, SKTextAlign a = SKTextAlign.Left) { foreach (var l in Wrap(s, f, size, w)) { T(c, l, a == SKTextAlign.Center ? x + w / 2 : a == SKTextAlign.Right ? x + w : x, y, f, size, col, a); y += size * lh; } return y; }
+    public static void R(SKCanvas c, double x, double y, double w, double h, SKColor col, double r = 0) { using var p = new SKPaint { Color = col, IsAntialias = r > 0 }; if (r > 0) c.DrawRoundRect((float)x, (float)y, (float)w, (float)h, (float)r, (float)r, p); else c.DrawRect((float)x, (float)y, (float)w, (float)h, p); }
+    public static void L(SKCanvas c, double x0, double y0, double x1, double y1, SKColor col, double w = 0.6) { using var p = new SKPaint { Color = col, StrokeWidth = (float)w, IsStroke = true, IsAntialias = true }; c.DrawLine((float)x0, (float)y0, (float)x1, (float)y1, p); }
+    public static void DrawMark(SKCanvas c, double x, double y, double h, bool onLight = true)
+    {
+        c.Save(); c.Translate((float)x, (float)y); float k = (float)(h / 700); c.Scale(k); c.Translate(-150, -260);
+        foreach (var (n, p) in Mark.Value) { using var q = new SKPaint { IsAntialias = true, Color = n is "liquid" ? Blue : n is "orbit" ? new SKColor(0x10, 0xA8, 0xF5) : onLight ? Navy : SKColors.White }; c.DrawPath(p, q); }
+        c.Restore();
+    }
+    static void Img(SKCanvas c, string b64, double x, double y, double w, double h, bool right = false)
+    { try { using var d = SKBitmap.Decode(System.Convert.FromBase64String(b64)); if (d == null) return; double k = Math.Min(w / d.Width, h / d.Height), iw = d.Width * k, ih = d.Height * k; using var p = new SKPaint { FilterQuality = SKFilterQuality.High, IsAntialias = true }; c.DrawBitmap(d, SKRect.Create((float)(right ? x + w - iw : x), (float)(y + (h - ih) / 2), (float)iw, (float)ih), p); } catch { } }
+    public static void Qr(SKCanvas c, string text, double x, double y, double s)
+    {
+        using var g = new QRCoder.QRCodeGenerator(); using var d = g.CreateQrCode(text, QRCoder.QRCodeGenerator.ECCLevel.M); var m = d.ModuleMatrix; int n = m.Count; double k = s / n; using var p = new SKPaint { Color = SKColors.Black };
+        for (int i = 0; i < n; i++) for (int j = 0; j < n; j++) if (m[i][j]) c.DrawRect((float)(x + j * k), (float)(y + i * k), (float)k + 0.05f, (float)k + 0.05f, p);
+    }
+
+    // ---- Code 128 ----
+    static readonly string[] C128 = "212222 222122 222221 121223 121322 131222 122213 122312 132212 221213 221312 231212 112232 122132 122231 113222 123122 123221 223211 221132 221231 213212 223112 312131 311222 321122 321221 312212 322112 322211 212123 212321 232121 111323 131123 131321 112313 132113 132311 211313 231113 231311 112133 112331 132131 113123 113321 133121 313121 211331 231131 213113 213311 213131 311123 311321 331121 312113 312311 332111 314111 221411 431111 111224 111422 121124 121421 141122 141221 112214 112412 122114 122411 142112 142211 241211 221114 413111 241112 134111 111242 121142 121241 114212 124112 124211 411212 421112 421211 212141 214121 412121 111143 111341 131141 114113 114311 411113 411311 113141 114131 311141 411131 211412 211214 211232 2331112".Split(' ');
+    public static List<bool> Code128(string s)
+    {
+        var v = new List<int>(); int i = 0; bool cm = false; int Dg(int p) { int n = 0; while (p + n < s.Length && char.IsDigit(s[p + n])) n++; return n; }
+        cm = Dg(0) >= 4 && (Dg(0) % 2 == 0 || Dg(0) >= 6); v.Add(cm && Dg(0) % 2 == 0 ? 105 : 104); cm = v[0] == 105;
+        while (i < s.Length)
+        {
+            if (cm) { if (Dg(i) >= 2) { v.Add(int.Parse(s.Substring(i, 2))); i += 2; } else { v.Add(100); cm = false; } }
+            else { if (Dg(i) >= 4 && Dg(i) % 2 == 0) { v.Add(99); cm = true; } else { int c = s[i] - 32; v.Add(c is < 0 or > 94 ? 0 : c); i++; } }
+        }
+        int sum = v[0]; for (int k = 1; k < v.Count; k++) sum += v[k] * k; v.Add(sum % 103); v.Add(106);
+        var b = new List<bool>(); foreach (var x in v) { bool on = true; foreach (var ch in C128[x]) { for (int k = 0; k < ch - '0'; k++) b.Add(on); on = !on; } } return b;
+    }
+    public static void Bar(SKCanvas c, string s, double x, double y, double w, double h, bool snap = false)
+    { if (s == "") return; var b = Code128(s); double k = w / b.Count; if (snap) { k = Math.Max(1, Math.Floor(k * 203 / 72)) * 72 / 203; x += (w - k * b.Count) / 2; } using var p = new SKPaint { Color = SKColors.Black, IsAntialias = false }; for (int i = 0; i < b.Count;) { if (!b[i]) { i++; continue; } int j = i; while (j < b.Count && b[j]) j++; c.DrawRect((float)(x + i * k), (float)y, (float)((j - i) * k), (float)h, p); i = j; } }
+
+    // ---- natija blanki ----
+    static readonly Dictionary<string, (string uz, string ru, string en)> W = new()
+    {
+        ["title"] = ("Laboratoriya tekshiruvi natijasi", "Результат лабораторного исследования", "Laboratory report"), ["patient"] = ("Bemor", "Пациент", "Patient"), ["dob"] = ("Tug'ilgan sana", "Дата рождения", "Date of birth"), ["sex"] = ("Jinsi", "Пол", "Sex"), ["m"] = ("erkak", "мужской", "male"), ["f"] = ("ayol", "женский", "female"),
+        ["no"] = ("Buyurtma №", "Заказ №", "Order No."), ["card"] = ("Karta №", "Карта №", "Card No."), ["taken"] = ("Namuna olindi", "Взятие пробы", "Collected"), ["ready"] = ("Tasdiqlandi", "Утверждено", "Validated"), ["doctor"] = ("Yo'llagan shifokor", "Направил врач", "Referred by"), ["org"] = ("Tashkilot", "Организация", "Organization"),
+        ["name"] = ("Ko'rsatkich", "Показатель", "Test"), ["val"] = ("Natija", "Результат", "Result"), ["unit"] = ("Birlik", "Ед. изм.", "Unit"), ["ref"] = ("Me'yor", "Референс", "Reference"), ["prev"] = ("Oldingi", "Предыдущий", "Previous"), ["method"] = ("Usul", "Метод", "Method"), ["comment"] = ("Izoh", "Комментарий", "Comment"),
+        ["lab"] = ("Laborant", "Лаборант", "Performed by"), ["clin"] = ("Shifokor-laborant", "Врач-лаборант", "Validated by"), ["page"] = ("bet", "стр.", "page"), ["org_"] = ("Mikroorganizm", "Микроорганизм", "Organism"), ["abx"] = ("Antibiotik", "Антибиотик", "Antibiotic"), ["mic"] = ("MIC, mg/L", "МПК, мг/л", "MIC, mg/L"), ["zone"] = ("Zona, mm", "Зона, мм", "Zone, mm"), ["sir"] = ("Sezgirlik", "Чувств.", "S/I/R"),
+        ["nogrowth"] = ("O'sish aniqlanmadi", "Рост не обнаружен", "No growth"), ["check"] = ("Haqiqiyligini tekshirish", "Проверка подлинности", "Verify authenticity"), ["part"] = ("Natijalarning bir qismi. Qolganlari tayyorlanmoqda.", "Часть результатов. Остальные в работе.", "Partial report. Remaining tests are in progress."), ["age"] = ("yoshi", "возраст", "age"),
+        ["note"] = ("Natijani davolovchi shifokor talqin qiladi. Bu hujjat tashxis emas.", "Результат интерпретирует лечащий врач. Не является диагнозом.", "Results must be interpreted by the treating physician.")
+    };
+    public static string Tr(string k, string lang) => W.TryGetValue(k, out var v) ? lang == "ru" ? v.ru : lang == "en" ? v.en : v.uz : k;
+    public static string DefaultLayout() => """{"page":"A4","margin":14,"lang":"uz","size":9.5,"accent":"#0B5CFF","blocks":[{"t":"header","logo":true},{"t":"title"},{"t":"patient","fields":["patient","dob","sex","card","no","taken","ready","doctor","org"]},{"t":"results","cols":["name","val","unit","ref","graph"],"group":true,"method":true},{"t":"sign","stamp":true},{"t":"qr"},{"t":"text","text":"","note":true}]}""";
+    static SKColor Col(string s, SKColor d) => SKColor.TryParse(s, out var c) ? c : d;
+
+    public static Doc Blank(Rec lay, Rec d)
+    {
+        bool a5 = lay.S("page") == "A5"; double W_ = a5 ? 148 : 210, H_ = a5 ? 210 : 297; var doc = new Doc(W_, H_); double m = lay.D("margin", 14) * Doc.Mm, w = doc.W - 2 * m, fs = lay.D("size", 9.5), y = 0; string lang = lay.S("lang", "uz"); var acc = Col(lay.S("accent"), Blue);
+        string X(string k) => Tr(k, lang); var cl = d.R("clinic") ?? new Rec(); int page = 0; string foot = $"{X("no")} {d.S("no")}   {d.S("patient")}";
+        void Foot() { L(doc.C, m, doc.H - m + 4, m + w, doc.H - m + 4, Line, 0.5); T(doc.C, foot, m, doc.H - m + 14, Reg, 7.5, Mute); T(doc.C, X("page") + " " + page, m + w, doc.H - m + 14, Reg, 7.5, Mute, SKTextAlign.Right); }
+        void New() { if (page > 0) Foot(); doc.Begin(); page++; y = m; }
+        bool Need(double h) { if (y + h <= doc.H - m - 6) return false; New(); return true; }
+        New();
+        foreach (var b in lay.Rs("blocks"))
+            switch (b.S("t"))
+            {
+                case "header":
+                    {
+                        double lh = b.D("h", 44); if (b.B("logo")) { if (cl.S("logo") != "") Img(doc.C, cl.S("logo"), m, y, lh * 2.2, lh); else DrawMark(doc.C, m, y, lh * 0.95); }
+                        double tx = m + (b.B("logo") ? (cl.S("logo") != "" ? lh * 2.2 + 8 : lh * 1.45 + 8) : 0); T(doc.C, cl.S("name", "Laboratoriya"), tx, y + 14, Semi, 14, Navy);
+                        double yy = y + 27; foreach (var s in new[] { cl.S("address"), string.Join("   ", new[] { cl.S("phone"), cl.S("email"), cl.S("site") }.Where(s => s != "")), cl.S("license") }.Where(s => s != "")) { yy = Tb(doc.C, s, tx, yy, m + w - tx, Reg, 8, Mute, 1.35); }
+                        y = Math.Max(y + lh, yy - 6) + 8; R(doc.C, m, y, w, 1.6, acc); y += 14; break;
+                    }
+                case "title": T(doc.C, b.S("text", X("title")), m, y + 10, Semi, 13, Navy); y += 22; if (d.B("partial")) { T(doc.C, X("part"), m, y, Med, 8.5, Red); y += 12; } break;
+                case "patient":
+                    {
+                        var F = new List<(string, string)>();
+                        foreach (var k in b.Arr("fields").Select(Val.S)) { var v = k switch { "patient" => d.S("patient"), "dob" => Dt.YmdStr(d.L("dob")) + (d.S("age") != "" ? "  (" + d.S("age") + ")" : ""), "sex" => d.I("sex") == 1 ? X("m") : d.I("sex") == 2 ? X("f") : "", "taken" => Dt.Full(d.L("taken")), "ready" => Dt.Full(d.L("ready")), _ => d.S(k) }; if (v.Trim() != "") F.Add((X(k), v)); }
+                        int cols = 2; double cw = w / cols; int rows = (F.Count + 1) / 2; double rh = fs + 5.5; Need(rows * rh + 14); R(doc.C, m, y - 2, w, rows * rh + 9, Soft, 3); double y0 = y + fs + 2;
+                        for (int i = 0; i < F.Count; i++) { double x = m + 8 + i / rows * cw, yy = y0 + i % rows * rh; T(doc.C, F[i].Item1, x, yy, Reg, fs - 1.2, Mute); double lx = x + cw * 0.36; var v = F[i].Item2; double sz = fs; var tf = i == 0 ? Semi : Med; while (sz > 6 && Tw(v, tf, sz) > cw * 0.64 - 14) sz -= 0.3; T(doc.C, v, lx, yy, tf, sz, Navy); }
+                        y += rows * rh + 18; break;
+                    }
+                case "results": Results(b); break;
+                case "sign":
+                    {
+                        Need(64); y += 6; double x = m; foreach (var (k, who, sg) in new[] { ("lab", d.S("lab_by"), d.S("lab_sign")), ("clin", d.S("clin_by"), d.S("clin_sign")) }) { if (who == "") continue; T(doc.C, X(k), x, y + 10, Reg, 8, Mute); if (sg != "") Img(doc.C, sg, x, y + 8, 90, 28); L(doc.C, x, y + 38, x + w * 0.3, y + 38, Line, 0.8); T(doc.C, who, x, y + 49, Med, 9, Navy); x += w * 0.36; }
+                        if (b.B("stamp") && cl.S("stamp") != "") Img(doc.C, cl.S("stamp"), m + w - 74, y - 6, 70, 70); y += 62; break;
+                    }
+                case "qr": if (d.S("qr") != "") { Need(58); Qr(doc.C, d.S("qr"), m, y, 48); T(doc.C, X("check"), m + 56, y + 14, Med, 8.5, Navy); Tb(doc.C, d.S("qr_text", d.S("qr")), m + 56, y + 27, w - 60, Reg, 7.5, Mute); y += 58; } break;
+                case "text": { var s = b.S("text"); if (b.B("note")) s = s == "" ? X("note") : s + "\n" + X("note"); if (s == "") break; double sz = b.D("size", 8); var n = Wrap(s, Reg, sz, w).Count; Need(n * sz * 1.35 + 4); y = Tb(doc.C, s, m, y + sz, w, Reg, sz, Mute, 1.35) + 4; break; }
+                case "image": if (b.S("img") != "") { double h = b.D("h", 60); Need(h); Img(doc.C, b.S("img"), m, y, w, h); y += h + 6; } break;
+                case "line": y += 4; L(doc.C, m, y, m + w, y, Line); y += 6; break;
+                case "space": y += b.D("h", 10); break;
+                case "break": New(); break;
+            }
+        Foot(); doc.End(); return doc;
+
+        void Results(Rec b)
+        {
+            var cols = b.Arr("cols").Select(Val.S).ToList(); if (cols.Count == 0) cols = new() { "name", "val", "unit", "ref" };
+            var wt = cols.Select(c => c switch { "name" => 3.6, "val" => 1.7, "unit" => 1.25, "ref" => 1.9, "graph" => 1.5, "prev" => 1.6, _ => 1.0 }).ToArray(); double ws = wt.Sum(); var cx = new double[cols.Count + 1]; for (int i = 0; i < cols.Count; i++) cx[i + 1] = cx[i] + wt[i] / ws * w;
+            void Head() { R(doc.C, m, y, w, 16, Navy, 2); for (int i = 0; i < cols.Count; i++) if (cols[i] != "graph") T(doc.C, X(cols[i]), m + cx[i] + 6, y + 11, Med, 8, SKColors.White); y += 20; }
+            bool head = false;
+            foreach (var sec in d.Rs("sections"))
+            {
+                var items = sec.Rs("items"); var iso = sec.Rs("isolates"); bool micro = sec.I("kind") == 1; if (Need(56)) head = false; if (!head && !micro) { Head(); head = true; }
+                bool single = items.Count == 1 && Fmt.Key(items[0].S("name")) == Fmt.Key(sec.S("title"));
+                if (b.B("group") && !single || micro) { y = Tb(doc.C, sec.S("title"), m + 2, y + fs, w - 4, Semi, fs + 0.8, Navy, 1.25) - fs + 5; }
+                foreach (var it in items)
+                {
+                    if (it.B("head")) { if (Need(20)) Head(); T(doc.C, it.S("name"), m + 6, y + fs + 1, Med, fs - 0.5, acc); y += fs + 6; continue; }
+                    int flag = it.I("flag"); bool ab = Flag.IsAbn(flag); var parts = new List<string>[cols.Count]; int mx = 1;
+                    for (int i = 0; i < cols.Count; i++) { var tf = cols[i] == "val" ? (ab ? Bold : Semi) : Reg; var s = cols[i] switch { "val" => it.S("val") + (Flag.Mark(flag) is { Length: > 0 } k ? " " + k : ""), "graph" => "", _ => it.S(cols[i]) }; parts[i] = Wrap(s, tf, cols[i] is "name" or "val" ? fs : fs - 0.8, cx[i + 1] - cx[i] - 9); mx = Math.Max(mx, parts[i].Count); }
+                    double rh = mx * fs * 1.22 + 5; if (Need(rh)) Head(); if (Flag.IsCrit(flag)) R(doc.C, m, y - 1, w, rh, new SKColor(0xFD, 0xEE, 0xF0));
+                    for (int i = 0; i < cols.Count; i++)
+                    {
+                        if (cols[i] == "graph") { if (it.Dn("lo") is { } lo && it.Dn("hi") is { } hi && it.Dn("num") is { } nv && hi > lo) { double gx = m + cx[i] + 4, gw = cx[i + 1] - cx[i] - 10, gy = y + rh / 2; double span = hi - lo, a = lo - span * .5, z = hi + span * .5, t = Math.Clamp((nv - a) / (z - a), 0.02, 0.98); R(doc.C, gx, gy - 1.5, gw, 3, Line, 1.5); R(doc.C, gx + gw * .25, gy - 1.5, gw * .5, 3, new SKColor(0x8C, 0xD3, 0xF5), 1.5); using var p = new SKPaint { Color = ab ? Red : Navy, IsAntialias = true }; doc.C.DrawCircle((float)(gx + gw * t), (float)gy, 2.9f, p); } continue; }
+                        double yy = y + fs + 1; double sz = cols[i] is "name" or "val" ? fs : fs - 0.8; foreach (var l in parts[i]) { T(doc.C, l, m + cx[i] + 6, yy, cols[i] == "val" ? (ab ? Bold : Semi) : Reg, sz, cols[i] == "val" ? (ab ? Red : Navy) : cols[i] == "name" ? Navy : Mute); yy += fs * 1.22; }
+                    }
+                    y += rh; L(doc.C, m, y - 1.5, m + w, y - 1.5, new SKColor(0xE9, 0xEE, 0xF7), 0.5);
+                }
+                if (micro && iso.Count == 0 && sec.S("comment") == "" && items.Count == 0) { T(doc.C, X("nogrowth"), m + 6, y + fs, Med, fs, Navy); y += fs + 8; }
+                foreach (var q in iso)
+                {
+                    Need(60); y = Tb(doc.C, q.S("name") + (q.S("cfu") != "" ? "   " + q.S("cfu") : "") + (q.S("marks") != "" ? "   [" + q.S("marks") + "]" : ""), m + 6, y + fs, w - 12, Semi, fs, Navy); if (q.S("note") != "") y = Tb(doc.C, q.S("note"), m + 6, y, w - 12, Reg, fs - 0.8, Mute);
+                    var S = q.Rs("sens"); if (S.Count == 0) { y += 4; continue; }
+                    void H2() { double[] f = { 0, .46, .62, .78 }; string[] k = { "abx", "mic", "zone", "sir" }; R(doc.C, m, y - fs + 3, w, 14, Soft); for (int i = 0; i < 4; i++) T(doc.C, X(k[i]), m + 6 + f[i] * w, y + 4, Med, 8, Mute); y += 15; } H2();
+                    foreach (var a in S) { if (Need(15)) { y += fs; H2(); } var c = a.S("sir") switch { "R" => Red, "S" => new SKColor(0x0E, 0x8A, 0x5F), _ => new SKColor(0xB4, 0x6A, 0) }; T(doc.C, a.S("name"), m + 6, y + 3, Reg, fs - 0.4, Navy); T(doc.C, a.S("mic"), m + 6 + .46 * w, y + 3, Reg, fs - 0.6, Mute); T(doc.C, a.S("zone"), m + 6 + .62 * w, y + 3, Reg, fs - 0.6, Mute); T(doc.C, a.S("sir"), m + 6 + .78 * w, y + 3, Bold, fs, c); y += fs + 4; } y += 6;
+                }
+                foreach (var (k, v) in new[] { ("method", b.B("method") ? sec.S("method") : ""), ("comment", sec.S("comment")) }) if (v != "") { var n = Wrap(X(k) + ": " + v, Reg, fs - 1, w - 12).Count; Need(n * fs * 1.25); y = Tb(doc.C, X(k) + ": " + v, m + 6, y + fs - 1, w - 12, Reg, fs - 1, k == "comment" ? Navy : Mute, 1.25) - 4; }
+                foreach (var im in sec.Arr("images").Select(Val.S)) { Need(130); Img(doc.C, im, m + 6, y, w - 12, 124); y += 130; }
+                y += 7;
+            }
+        }
+    }
+
+    // ---- yorliq ----
+    public static string DefaultLabel() => """{"w":50,"h":30,"items":[{"t":"text","f":"{patient}","x":2,"y":1.6,"s":8.5,"b":true,"w":46},{"t":"text","f":"{dob}  {sex}  {age}","x":2,"y":5.6,"s":6.5,"w":30},{"t":"text","f":"{cito}","x":34,"y":5.2,"s":8,"b":true,"w":14,"a":"r"},{"t":"bar","f":"{barcode}","x":2,"y":9.4,"w":46,"h":10.5},{"t":"text","f":"{barcode}","x":2,"y":20.2,"s":7.5,"b":true,"w":30},{"t":"text","f":"{tube}","x":32,"y":20.2,"s":7.5,"b":true,"w":16,"a":"r"},{"t":"text","f":"{tests}","x":2,"y":24,"s":5.6,"w":46},{"t":"text","f":"{no}  {date}","x":2,"y":26.8,"s":5.6,"w":46}]}""";
+    static string Fill(string f, Rec d) => System.Text.RegularExpressions.Regex.Replace(f, @"\{(\w+)\}", m => d.S(m.Groups[1].Value)).Trim();
+    public static Doc Label(Rec lay, IEnumerable<Rec> data)
+    {
+        var doc = new Doc(lay.D("w", 50), lay.D("h", 30));
+        foreach (var d in data) for (int n = 0; n < Math.Max(1, d.I("copies", 1)); n++) { doc.Begin(); LabelTo(doc.C, lay, d); }
+        doc.End(); return doc;
+    }
+    public static void LabelTo(SKCanvas c, Rec lay, Rec d)
+    {
+        foreach (var i in lay.Rs("items"))
+        {
+            double x = i.D("x") * Doc.Mm, y = i.D("y") * Doc.Mm, w = i.D("w", 40) * Doc.Mm, h = i.D("h", 8) * Doc.Mm; var s = Fill(i.S("f"), d); if (s == "" && i.S("t") != "line") continue;
+            switch (i.S("t"))
+            {
+                case "bar": Bar(c, s, x, y, w, h, true); break;
+                case "qr": Qr(c, s, x, y, Math.Min(w, h)); break;
+                case "line": L(c, x, y, x + w, y, SKColors.Black, 0.8); break;
+                default:
+                    var tf = i.B("b") ? Bold : Med; double sz = i.D("s", 7); while (sz > 4 && Tw(s, tf, sz) > w) sz -= 0.25; while (s.Length > 3 && Tw(s, tf, sz) > w) s = s[..^2] + "…"; var a = i.S("a") == "r" ? SKTextAlign.Right : i.S("a") == "c" ? SKTextAlign.Center : SKTextAlign.Left; T(c, s, a == SKTextAlign.Right ? x + w : a == SKTextAlign.Center ? x + w / 2 : x, y + sz * 0.95, tf, sz, SKColors.Black, a); break;
+            }
+        }
+    }
+    /// <summary>Yorliq printeri tili: rasm ZPL yoki TSPL buyrug'iga aylantiriladi (203 dpi).</summary>
+    public static byte[] Raw(Doc doc, string lang, int dpi = 203)
+    {
+        var o = new MemoryStream(); void S(string s) => o.Write(Encoding.ASCII.GetBytes(s)); doc.End();
+        for (int p = 0; p < doc.Pages.Count; p++)
+        {
+            using var b = doc.Bitmap(p, dpi); int bw = (b.Width + 7) / 8; var bits = new byte[bw * b.Height]; var px = b.Pixels;
+            for (int y = 0; y < b.Height; y++) for (int x = 0; x < b.Width; x++) { var c = px[y * b.Width + x]; if (c.Red * 3 + c.Green * 6 + c.Blue < 1500) bits[y * bw + x / 8] |= (byte)(0x80 >> (x % 8)); }
+            if (lang == "tspl") { S($"SIZE {doc.W / Doc.Mm:0} mm,{doc.H / Doc.Mm:0} mm\r\nGAP 2 mm,0\r\nCLS\r\nBITMAP 0,0,{bw},{b.Height},0,"); o.Write(bits.Select(x => (byte)~x).ToArray()); S("\r\nPRINT 1\r\n"); }
+            else S($"^XA^PW{b.Width}^LL{b.Height}^FO0,0^GFA,{bits.Length},{bits.Length},{bw},{System.Convert.ToHexString(bits)}^FS^XZ\r\n");
+        }
+        return o.ToArray();
+    }
+
+    // ---- chek ----
+    public static Doc Receipt(Rec d, double wMm = 76)
+    {
+        double w = wMm * Doc.Mm, m = 8, iw = w - 2 * m; var probe = new Doc(wMm, 2000); double h = 0; Doc cur = probe; double y = 0;
+        void Go() { cur.Begin(); y = 12; var c = cur.C; var cl = d.R("clinic") ?? new Rec();
+            y = Tb(c, cl.S("name"), m, y, iw, Bold, 11, SKColors.Black, 1.2, SKTextAlign.Center); y = Tb(c, string.Join("\n", new[] { cl.S("address"), cl.S("phone") }.Where(s => s != "")), m, y, iw, Reg, 7.5, SKColors.Black, 1.25, SKTextAlign.Center) + 2;
+            L(c, m, y - 4, w - m, y - 4, SKColors.Black, .8); y += 5; void KV(string k, string v, bool b = false) { if (v == "") return; T(c, k, m, y, Reg, 8, SKColors.Black); T(c, v, w - m, y, b ? Bold : Med, b ? 10 : 8, SKColors.Black, SKTextAlign.Right); y += b ? 14 : 11; }
+            KV("Buyurtma", d.S("no"), true); KV("Sana", Dt.Full(d.L("at"))); y = Tb(c, d.S("patient"), m, y, iw, Semi, 9, SKColors.Black) + 1; KV("Tug'ilgan sana", Dt.YmdStr(d.L("dob"))); L(c, m, y - 6, w - m, y - 6, SKColors.Black, .5); y += 4;
+            foreach (var i in d.Rs("items")) { var pr = Fmt.Money(i["price"]); var l = Wrap(i.S("name"), Reg, 8, iw - 52); T(c, pr, w - m, y, Med, 8, SKColors.Black, SKTextAlign.Right); foreach (var s in l) { T(c, s, m, y, Reg, 8, SKColors.Black); y += 10.5; } }
+            L(c, m, y - 6, w - m, y - 6, SKColors.Black, .5); y += 5; if (d.L("disc") > 0) { KV("Jami", Fmt.Money(d["total"])); KV("Chegirma", "−" + Fmt.Money(d["disc"])); } KV("To'lanadi", Fmt.Money(d.L("total") - d.L("disc")) + " so'm", true); foreach (var p in d.Rs("pays")) KV(p.S("name"), Fmt.Money(p["amount"])); KV("Qarz", d.L("debt") > 0 ? Fmt.Money(d["debt"]) + " so'm" : "", true);
+            if (d.L("due") > 0) KV("Natija tayyor bo'ladi", Dt.Full(d.L("due"))); if (d.S("cashier") != "") KV("Kassir", d.S("cashier")); y += 4; Bar(c, d.S("barcode", d.S("no")), m + 8, y, iw - 16, 30, true); y += 40; T(c, d.S("barcode", d.S("no")), w / 2, y, Med, 8, SKColors.Black, SKTextAlign.Center); y += 12;
+            if (d.S("prep") != "") y = Tb(c, d.S("prep"), m, y, iw, Reg, 7.5, SKColors.Black) + 2; if (d.S("bot") != "") { Qr(c, d.S("bot"), w / 2 - 32, y, 64); y += 74; T(c, "Natija Telegramga keladi", w / 2, y, Med, 7.5, SKColors.Black, SKTextAlign.Center); y += 12; } y = Tb(c, d.S("footer"), m, y, iw, Reg, 7.5, SKColors.Black, 1.25, SKTextAlign.Center); h = y + 6; cur.End(); }
+        Go(); probe.Dispose(); cur = new Doc(wMm, h / Doc.Mm); Go(); return cur;
+    }
+
+    // ---- jadval va rasmiy hujjat ----
+    public static byte[] Table(TableDoc t) { using var d = TableDocument(t); return d.Pdf(t.Title); }
+    public static Doc TableDocument(TableDoc t, Rec? clinic = null, List<string>? before = null, List<string>? sign = null)
+    {
+        bool land = t.Cols.Sum(c => c.w) > 620; var doc = new Doc(land ? 297 : 210, land ? 210 : 297); double m = 34, w = doc.W - 2 * m, y = 0, fs = 8; int page = 0; double ws = t.Cols.Sum(c => c.w); var cx = new double[t.Cols.Count + 1]; for (int i = 0; i < t.Cols.Count; i++) cx[i + 1] = cx[i] + t.Cols[i].w / ws * w;
+        void Foot() { T(doc.C, "JohaLAB   " + DateTime.Now.ToString("dd.MM.yyyy HH:mm"), m, doc.H - 18, Reg, 7, Mute); T(doc.C, page.ToString(), m + w, doc.H - 18, Reg, 7, Mute, SKTextAlign.Right); }
+        void Head() { double hh = 0; var l = t.Cols.Select((c, i) => Wrap(c.title, Med, 7.5, cx[i + 1] - cx[i] - 7)).ToList(); hh = l.Max(a => a.Count) * 9.5 + 6; R(doc.C, m, y, w, hh, Navy, 2); for (int i = 0; i < t.Cols.Count; i++) { double yy = y + 10; foreach (var s in l[i]) { T(doc.C, s, m + cx[i] + 4, yy, Med, 7.5, SKColors.White); yy += 9.5; } } y += hh + 3; }
+        void New() { if (page > 0) Foot(); doc.Begin(); page++; y = m; }
+        New(); if (clinic != null) { DrawMark(doc.C, m, y - 6, 26); T(doc.C, clinic.S("name"), m + 46, y + 4, Semi, 10, Navy); T(doc.C, string.Join("   ", new[] { clinic.S("address"), clinic.S("phone") }.Where(s => s != "")), m + 46, y + 16, Reg, 7.5, Mute); y += 34; }
+        T(doc.C, t.Title, m, y + 10, Semi, 13, Navy); y += 18; if (t.Sub != "") { y = Tb(doc.C, t.Sub, m, y + 7, w, Reg, 8.5, Mute) + 2; } foreach (var s in before ?? new()) y = Tb(doc.C, s, m, y + 7, w, Reg, 9, Navy) + 1; y += 5; if (t.Cols.Count > 0) Head();
+        foreach (var (r, tot) in t.Rows.Select(r => (r, false)).Concat(t.Total == null ? Array.Empty<(Rec, bool)>() : new[] { (t.Total, true) }))
+        {
+            var c = t.Cols.Select((q, i) => Wrap(Export.Text(r[q.key], q.fmt), tot || r.B("_bold") ? Semi : Reg, fs, cx[i + 1] - cx[i] - 7)).ToList(); double rh = c.Max(a => a.Count) * fs * 1.25 + 4; if (y + rh > doc.H - 30) { New(); Head(); } if (tot) R(doc.C, m, y - 1, w, rh, Soft);
+            for (int i = 0; i < c.Count; i++) { bool num = t.Cols[i].fmt is "money" or "num" or "int" or "pct"; double yy = y + fs; foreach (var s in c[i]) { T(doc.C, s, num ? m + cx[i + 1] - 4 : m + cx[i] + 4, yy, tot || r.B("_bold") ? Semi : Reg, fs, Navy, num ? SKTextAlign.Right : SKTextAlign.Left); yy += fs * 1.25; } } y += rh; L(doc.C, m, y - 1, m + w, y - 1, Line, 0.4);
+        }
+        if (sign != null) { if (y + 60 > doc.H - 30) New(); y += 26; double sx = m; foreach (var s in sign) { T(doc.C, s, sx, y, Reg, 9, Navy); L(doc.C, sx, y + 24, sx + w * .4, y + 24, Navy, .6); sx += w * .52; } }
+        Foot(); doc.End(); return doc;
+    }
+}

@@ -1,0 +1,90 @@
+using System.Net;
+using System.Net.Mail;
+using System.Text;
+namespace JohaLab.Server;
+
+/// <summary>Telegram, SMS va e-mail. Maxfiy tahlillar (OIV va boshqalar) hech qaysi kanalga chiqmaydi.</summary>
+public sealed class Notifier(Server s)
+{
+    readonly HttpClient http = new() { Timeout = TimeSpan.FromSeconds(40) }; readonly CancellationTokenSource cts = new(); volatile Rec cfg = new(); public string TgState = "";
+    public void Reload() => cfg = s.Db.Read(x => new Rec(x.Q("SELECT key,val FROM settings WHERE key LIKE 'tg_%' OR key LIKE 'sms_%' OR key LIKE 'smtp_%' OR key LIKE 'send_%' OR key LIKE 'clinic_%'").ToDictionary(r => r.S("key"), r => r["val"])));
+    public void Start() { Reload(); _ = Task.Run(Send); _ = Task.Run(Poll); } public void Stop() => cts.Cancel();
+    static void Out(Cx x, string ch, string addr, string text, long order, string kind) { if (addr != "") x.Ins("outbox", Rec.Of("at", Dt.Now, "channel", ch, "addr", addr, "text", text, "order_id", order, "status", 0, "kind", kind, "next", Dt.Now)); }
+
+    // ---- hodisalar ----
+    public void OrderReady(Ctx c, long id, bool part)
+    {
+        if (cfg.S("send_auto", "0") != "1" || part && cfg.S("send_part", "0") != "1") return; Enqueue(c, id, part ? "part" : "res", false);
+    }
+    /// <summary>Natijani navbatga qo'yadi. Faqat maxfiy bo'lmagan, tasdiqlangan tahlillar yuboriladi.</summary>
+    public int Enqueue(Ctx c, long id, string kind, bool manual)
+    {
+        var x = c.X; var o = x.Must("orders", id); var p = x.Must("patients", o.L("patient_id")); if (!p.B("consent") && !manual) return 0; if (!manual && !o.B("pay_org") && o.L("total") - o.L("disc") > o.L("paid")) return 0;
+        int open = (int)x.L("SELECT COUNT(*) FROM order_items i JOIN tests t ON t.id=i.test_id WHERE i.order_id=? AND i.status IN(6,7) AND t.restricted=0", id), hid = (int)x.L("SELECT COUNT(*) FROM order_items i JOIN tests t ON t.id=i.test_id WHERE i.order_id=? AND i.status IN(6,7) AND t.restricted=1", id); int n = 0; if (open == 0 && hid == 0) return 0; var lab = x.Set("clinic_name"); var ph = Fmt.Phone(p.S("phone"));
+        void Do(string ch, string addr, string text, string k) { if (addr == "" || !manual && x.L("SELECT COUNT(*) FROM outbox WHERE order_id=? AND channel=? AND addr=? AND kind=? AND at>?", id, ch, addr, k, c.Now - 60) > 0) return; Out(x, ch, addr, text, id, k); n++; } var fin = kind == "part" ? "Natijalaringizning bir qismi tayyor." : "Natijangiz tayyor."; var ht = hid > 0 ? "\nBa'zi natijalar faqat shaxsan beriladi." : "";
+        if (p.L("tg_chat") > 0) Do("tg", p.S("tg_chat"), open > 0 ? $"{lab}\n{fin} Buyurtma {o.S("no")}.{ht}" : $"{lab}\nNatijangiz tayyor. Uni laboratoriyadan shaxsan oling. Buyurtma {o.S("no")}.", open > 0 ? kind : "text"); else if (cfg.S("send_sms", "0") == "1" && ph.Length == 9 && kind == "res") Do("sms", ph, $"{lab}: natijangiz tayyor. Buyurtma {o.S("no")}. {cfg.S("clinic_phone")}", "text"); if (p.S("email") != "" && open > 0 && kind == "res") Do("mail", p.S("email"), $"{lab}: buyurtma {o.S("no")} natijasi", kind);
+        if (cfg.S("send_doctor", "0") == "1" && o.L("doctor_id") > 0 && open > 0) { var d = x.Get("doctors", o.L("doctor_id")); if (d != null && d.L("tg_chat") > 0) Do("tg", d.S("tg_chat"), $"{OrderApi.Fio(p)}: natija tayyor. Buyurtma {o.S("no")}.", kind); else if (d != null && d.S("email") != "" && kind == "res") Do("mail", d.S("email"), $"{OrderApi.Fio(p)}: natija {o.S("no")}", kind); } if (o.L("org_id") > 0 && open > 0 && kind == "res") { var g = x.Get("orgs", o.L("org_id")); if (g != null && g.B("send_results")) { if (g.L("tg_chat") > 0) Do("tg", g.S("tg_chat"), $"{OrderApi.Fio(p)}: buyurtma {o.S("no")}", kind); else Do("mail", g.S("email"), $"{OrderApi.Fio(p)}: natija {o.S("no")}", kind); } }
+        Integration.Fire(s, x, "result.ready", Rec.Of("order", o.S("no"), "ext_no", o.S("ext_no"), "partial", kind == "part")); if (n > 0) x.X("UPDATE orders SET sent=1 WHERE id=?", id); return n;
+    }
+    public void Critical(Ctx c, Rec o, Rec q, string val) { if (cfg.S("send_crit", "0") != "1") return; var d = c.X.Get("doctors", o.L("doctor_id")); if (d == null || c.X.L("SELECT MAX(restricted) FROM tests WHERE id=?", q.L("test_id")) == 1) return; var p = c.X.Must("patients", o.L("patient_id")); var t = $"KRITIK NATIJA (hali tasdiqlanmagan)\n{OrderApi.Fio(p)}, {Dt.YmdStr(p.L("dob"))}\n{q.S("name")}: {val} {q.S("unit")}\nBuyurtma {o.S("no")}. {cfg.S("clinic_phone")}"; if (d.L("tg_chat") > 0) Out(c.X, "tg", d.S("tg_chat"), t, o.L("id"), "text"); }
+    public void Reject(Ctx c, Rec smp, string why) { var o = c.X.Must("orders", smp.L("order_id")); var p = c.X.Must("patients", o.L("patient_id")); var t = $"{c.X.Set("clinic_name")}: buyurtma {o.S("no")} uchun namuna yaroqsiz ({why}). Iltimos, qayta topshirish uchun keling. {cfg.S("clinic_phone")}"; if (p.L("tg_chat") > 0) Out(c.X, "tg", p.S("tg_chat"), t, o.L("id"), "text"); else if (cfg.S("send_sms", "0") == "1") Out(c.X, "sms", Fmt.Phone(p.S("phone")), t, o.L("id"), "text"); }
+
+    // ---- yuborish ----
+    byte[] Pdf(long order) => s.Db.Read(x => { var c = s.Sys(x); var lay = ResultApi.Layout(x, order); using var d = Docs.Blank(lay, ResultApi.BlankData(c, order, null, true, lay.S("lang", "uz"))); return d.Pdf("Natija"); });
+    async Task Send()
+    {
+        while (!cts.IsCancellationRequested)
+        {
+            try
+            {
+                var L = s.Db.Read(x => x.Q("SELECT * FROM outbox WHERE status=0 AND next<=? ORDER BY id LIMIT 20", Dt.Now)); foreach (var m in L)
+                {
+                    string err = ""; try { await (m.S("channel") switch { "tg" => Tg(m), "sms" => Sms(m), "mail" => Mail(m), "hook" => Integration.Post(http, s, m), _ => Task.CompletedTask }); } catch (Exception e) { err = e.GetBaseException().Message; if (err.Length > 300) err = err[..300]; }
+                    s.Db.Write(x => { int t = m.I("tries") + 1; bool dead = t >= 6 || err.StartsWith("!"); x.X("UPDATE outbox SET status=?,tries=?,err=?,sent=?,next=? WHERE id=?", err == "" ? 1 : dead ? 2 : 0, t, err, err == "" ? Dt.Now : null, Dt.Now + (long)(60 * Math.Pow(3, t)), m.L("id")); if (err != "" && dead) s.Bus.Touch("outbox"); return 0; });
+                }
+                await Task.Delay(L.Count > 0 ? 300 : 3000, cts.Token);
+            }
+            catch (OperationCanceledException) { break; } catch (Exception e) { s.Log("Xabar yuborish: " + e.Message); try { await Task.Delay(15000, cts.Token); } catch { break; } }
+        }
+    }
+    string TgUrl(string m) => $"{cfg.S("tg_api", "https://api.telegram.org").TrimEnd('/')}/bot{cfg.S("tg_token")}/{m}";
+    async Task<Rec> TgCall(string m, HttpContent c) { using var r = await http.PostAsync(TgUrl(m), c, cts.Token); var o = Rec.Parse(await r.Content.ReadAsStringAsync(cts.Token)); if (!o.B("ok")) throw new Exception((o.L("error_code") is 400 or 403 ? "!" : "") + "Telegram: " + o.S("description", r.StatusCode.ToString())); return o; }
+    async Task Tg(Rec m) { if (cfg.S("tg_token") == "") throw new Exception("!Telegram bot sozlanmagan"); if (m.S("kind") is "res" or "part") { var f = new MultipartFormDataContent { { new StringContent(m.S("addr")), "chat_id" }, { new StringContent(m.S("text")), "caption" }, { new ByteArrayContent(Pdf(m.L("order_id"))), "document", "natija_" + m.L("order_id") + ".pdf" } }; await TgCall("sendDocument", f); } else await TgCall("sendMessage", new StringContent(Rec.Of("chat_id", m.L("addr"), "text", m.S("text")).Json(), Encoding.UTF8, "application/json")); }
+    /// <summary>SMS shlyuzi: istalgan HTTP xizmat. {phone}, {text} o'rniga qiymat qo'yiladi.</summary>
+    async Task Sms(Rec m) { var u = cfg.S("sms_url"); if (u == "") throw new Exception("!SMS xizmati sozlanmagan"); string F(string t, bool esc) => t.Replace("{phone}", "998" + m.S("addr")).Replace("{text}", esc ? Uri.EscapeDataString(m.S("text")) : m.S("text").Replace("\"", "'").Replace("\n", " ")).Replace("{from}", cfg.S("sms_from")); var q = new HttpRequestMessage(cfg.S("sms_body") == "" ? HttpMethod.Get : HttpMethod.Post, F(u, true)); if (cfg.S("sms_token") != "") q.Headers.TryAddWithoutValidation("Authorization", "Bearer " + cfg.S("sms_token")); if (cfg.S("sms_body") != "") { var b = F(cfg.S("sms_body"), !cfg.S("sms_body").TrimStart().StartsWith("{\"")); q.Content = new StringContent(b, Encoding.UTF8, b.TrimStart().StartsWith("{") ? "application/json" : "application/x-www-form-urlencoded"); } using var r = await http.SendAsync(q, cts.Token); if (!r.IsSuccessStatusCode) throw new Exception("SMS: " + (int)r.StatusCode + " " + (await r.Content.ReadAsStringAsync())[..Math.Min(150, (int)(r.Content.Headers.ContentLength ?? 0))]); }
+    async Task Mail(Rec m) { if (cfg.S("smtp_host") == "") throw new Exception("!E-mail sozlanmagan"); using var c = new SmtpClient(cfg.S("smtp_host"), cfg.I("smtp_port", 587)) { EnableSsl = cfg.S("smtp_ssl", "1") == "1", Credentials = new NetworkCredential(cfg.S("smtp_user"), cfg.S("smtp_pass")), Timeout = 30000 }; using var msg = new MailMessage(cfg.S("smtp_from", cfg.S("smtp_user")), m.S("addr"), m.S("text"), "Natija ilovada.\n\n" + cfg.S("clinic_name") + "\n" + cfg.S("clinic_phone")); if (m.S("kind") is "res" or "part") msg.Attachments.Add(new Attachment(new MemoryStream(Pdf(m.L("order_id"))), "natija.pdf", "application/pdf")); await c.SendMailAsync(msg, cts.Token); }
+
+    // ---- bot ----
+    async Task Poll()
+    {
+        long off = 0; while (!cts.IsCancellationRequested)
+        {
+            if (cfg.S("tg_token") == "" || cfg.S("tg_on", "1") != "1") { TgState = "o'chiq"; try { await Task.Delay(10000, cts.Token); } catch { break; } continue; }
+            try { var r = await TgCall("getUpdates", new StringContent(Rec.Of("offset", off, "timeout", 25, "allowed_updates", new List<object?> { "message" }).Json(), Encoding.UTF8, "application/json")); TgState = "ishlayapti"; foreach (var u in r.Rs("result")) { off = u.L("update_id") + 1; if (u.R("message") is { } m) await Handle(m); } }
+            catch (OperationCanceledException) { if (cts.IsCancellationRequested) break; } catch (Exception e) { TgState = e.GetBaseException().Message.TrimStart('!'); try { await Task.Delay(20000, cts.Token); } catch { break; } }
+        }
+    }
+    async Task Handle(Rec m)
+    {
+        long chat = m.R("chat")?.L("id") ?? 0, from = m.R("from")?.L("id") ?? 0; if (chat == 0 || m.R("chat")!.S("type") != "private") return; var t = m.S("text").Trim(); async Task Say(string x, object? kb = null) { var r = Rec.Of("chat_id", chat, "text", x); if (kb != null) r["reply_markup"] = kb; await TgCall("sendMessage", new StringContent(r.Json(), Encoding.UTF8, "application/json")); }
+        var ask = Rec.Of("keyboard", new List<object?> { new List<object?> { Rec.Of("text", "Telefon raqamimni yuborish", "request_contact", true) } }, "resize_keyboard", true);
+        if (m.R("contact") is { } k)
+        {
+            if (k.L("user_id") != from) { await Say("Faqat o'zingizning raqamingizni yuboring."); return; } var ph = Fmt.Phone(k.S("phone_number")); int n = s.Db.Write(x => { int a = x.X("UPDATE patients SET tg_chat=? WHERE pkey=? AND merged_to IS NULL", chat, ph); foreach (var (tb, id) in new[] { "doctors", "orgs", "users" }.SelectMany(tb => x.Q($"SELECT id,phone FROM {tb} WHERE active=1").Where(r => Fmt.Phone(r.S("phone")) == ph && ph.Length == 9).Select(r => (tb, r.L("id"))))) { x.X($"UPDATE {tb} SET tg_chat=? WHERE id=?", chat, id); a++; } x.Audit(0, "telegram", 0, "link", ph); return a; });
+            await Say(n > 0 ? "Raqamingiz ulandi. Natija tayyor bo'lganda shu yerga keladi. Oxirgi natija: /natija" : "Bu raqam bo'yicha bemor topilmadi. Ro'yxatdan o'tishda shu raqamni ayting.", Rec.Of("remove_keyboard", true)); return;
+        }
+        if (t.StartsWith("/start t_")) { var v = s.Db.Read(x => (Rec)ResultApi.Verify(s.Sys(x), Rec.Of("code", t[7..]))); await Say(v.B("ok") ? "Blank haqiqiy: natija laboratoriya bazasidagi bilan bir xil." : v.S("msg")); return; }
+        if (t.StartsWith("/natija")) { var o = s.Db.Write(x => { var id = x.L("SELECT o.id FROM orders o JOIN patients p ON p.id=o.patient_id WHERE p.tg_chat=? AND o.status IN(2,3,4) AND (o.pay_org=1 OR o.total-o.disc<=o.paid) AND EXISTS(SELECT 1 FROM order_items i JOIN tests t ON t.id=i.test_id WHERE i.order_id=o.id AND i.status IN(6,7) AND t.restricted=0) ORDER BY o.at DESC LIMIT 1", chat); if (id > 0) Out(x, "tg", chat.ToString(), "Buyurtma " + x.S("SELECT no FROM orders WHERE id=?", id), id, "res"); return id; }); if (o == 0) await Say("Tayyor natija topilmadi. Raqamingiz ulanmagan bo'lsa, pastdagi tugmani bosing.", ask); return; }
+        await Say(cfg.S("clinic_name") + "\nNatijalarni shu yerda olish uchun telefon raqamingizni yuboring.", ask);
+    }
+}
+
+public static class NotifyApi
+{
+    [Rpc("send.order", "res.send", true, Topics = "orders outbox")] public static object SendOrder(Ctx c, Rec a) { int n = c.S.Notifier.Enqueue(c, a.L("id"), "res", true); if (n == 0) throw new JohaException("Yuboriladigan manzil yo'q: bemor Telegram botga ulanmagan, e-mail yoki telefon kiritilmagan"); c.Audit("orders", a.L("id"), "send", n); return n; }
+    [Rpc("send.list", "res.send")] public static object List(Ctx c, Rec a) => c.X.Q("SELECT b.id,b.at,b.channel,b.addr,b.text,b.status,b.tries,b.err,b.sent,b.kind,o.no FROM outbox b LEFT JOIN orders o ON o.id=b.order_id WHERE b.at>=? AND b.channel<>'hook' ORDER BY b.id DESC LIMIT 1000", a.L("from"));
+    [Rpc("send.retry", "res.send", true, Topics = "outbox")] public static object Retry(Ctx c, Rec a) => c.X.X("UPDATE outbox SET status=0,tries=0,next=? WHERE status=2 AND id IN " + Cx.In(a.Ids("ids")), c.Now);
+    [Rpc("send.state", "sys.settings|res.send")] public static object State(Ctx c, Rec a) => c.S.Notifier.TgState;
+    /// <summary>Tanlangan bemorlarga xabar (faqat rozilik berganlar).</summary>
+    [Rpc("send.mass", "sys.settings", true, Topics = "outbox")] public static object Mass(Ctx c, Rec a) { var t = a.S("text").Trim(); if (t.Length < 5) throw new JohaException("Xabar matnini yozing"); int n = 0; foreach (var p in c.X.Q("SELECT DISTINCT p.id,p.tg_chat,p.phone FROM patients p JOIN orders o ON o.patient_id=p.id WHERE p.consent=1 AND p.merged_to IS NULL AND o.at>=? AND o.at<? LIMIT 20000", a.L("from"), a.L("to", c.Now))) { var tg = p.L("tg_chat"); var ph = Fmt.Phone(p.S("phone")); if (tg == 0 && !(a.B("sms") && ph.Length == 9)) continue; if (!a.B("dry")) c.X.Ins("outbox", Rec.Of("at", c.Now, "channel", tg > 0 ? "tg" : "sms", "addr", tg > 0 ? tg.ToString() : ph, "text", t, "status", 0, "kind", "text", "next", c.Now + n / 20)); n++; } if (!a.B("dry")) c.Audit("outbox", 0, "mass", Rec.Of("n", n, "text", t)); return n; }
+}

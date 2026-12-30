@@ -1,0 +1,71 @@
+using System.IO.Compression;
+using System.Net;
+using System.Net.Sockets;
+using System.Security.Cryptography;
+using System.Security.Cryptography.X509Certificates;
+using System.Text;
+using System.Text.Json;
+using JohaLab;
+using JohaLab.Server;
+using Microsoft.AspNetCore.Server.Kestrel.Core;
+
+Console.OutputEncoding = Encoding.UTF8;
+var cl = args.Where(a => a.StartsWith("--")).Select(a => a[2..].Split('=', 2)).ToDictionary(p => p[0], p => p.Length > 1 ? p[1] : "1");
+var root = cl.GetValueOrDefault("data") ?? Environment.GetEnvironmentVariable("JOHALAB_DATA") ?? (OperatingSystem.IsWindows() ? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.CommonApplicationData), "JohaLAB") : Path.Combine(AppContext.BaseDirectory, "data"));
+Directory.CreateDirectory(root); var logDir = Directory.CreateDirectory(Path.Combine(root, "jurnal")).FullName; var logLock = new object();
+void Log(string s) { var l = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss") + "  " + s; lock (logLock) { try { File.AppendAllText(Path.Combine(logDir, "server_" + DateTime.Now.ToString("yyyy-MM") + ".log"), l + "\n"); } catch { } if (Environment.UserInteractive || cl.ContainsKey("console")) Console.WriteLine(l); } }
+AppDomain.CurrentDomain.UnhandledException += (_, e) => Log("KUTILMAGAN XATO: " + e.ExceptionObject);
+int port = int.Parse(cl.GetValueOrDefault("port") ?? "47100");
+
+if (cl.TryGetValue("restore", out var rf)) { try { Backup.Restore(rf, cl.GetValueOrDefault("pass") ?? "", Path.Combine(root, "baza", "johalab.db")); Console.WriteLine("Baza tiklandi"); } catch (Exception e) { Console.WriteLine("Tiklanmadi: " + e.Message); Environment.Exit(1); } return; }
+if (cl.TryGetValue("agent", out var agentTo)) { await Agent.Run(agentTo, root, cl.GetValueOrDefault("name") ?? Environment.MachineName, cl.GetValueOrDefault("key") ?? "", Log, cl.ContainsKey("console")); return; }
+
+var srv = new Server(root, Log);
+if (cl.TryGetValue("reset-admin", out var np)) { srv.Db.Write(x => { var (s, h) = Server.HashPass(np); x.X("UPDATE users SET salt=?,hash=?,must=1,active=1,locked=NULL,fails=0 WHERE login='admin'", s, h); x.Audit(0, "users", 0, "reset-admin"); return 0; }); Console.WriteLine("admin paroli almashtirildi"); return; }
+var cert = Tls.Load(root); srv.Fingerprint = Convert.ToHexString(SHA256.HashData(cert.RawData));
+
+var b = WebApplication.CreateSlimBuilder(new WebApplicationOptions { Args = Array.Empty<string>(), ContentRootPath = AppContext.BaseDirectory });
+b.Host.UseWindowsService(o => o.ServiceName = "JohaLAB Server"); b.Logging.ClearProviders();
+b.WebHost.UseKestrelHttpsConfiguration(); b.WebHost.ConfigureKestrel(k => { k.AddServerHeader = false; k.Limits.MaxRequestBodySize = 60_000_000; k.Limits.MaxConcurrentConnections = 1000; k.ListenAnyIP(port, l => { l.Protocols = HttpProtocols.Http1AndHttp2; l.UseHttps(cert); }); });
+var app = b.Build(); var gate = new SemaphoreSlim(48);
+
+// Yagona kirish nuqtasi. Hech qanday web sahifa berilmaydi: brauzer so'rovi bo'sh 404 oladi.
+app.MapPost("/rpc", async (HttpContext h) =>
+{
+    h.Response.ContentType = "application/octet-stream"; Rec q; string ip = h.Connection.RemoteIpAddress?.MapToIPv4().ToString() ?? "";
+    try { Stream body = h.Request.Body; if (h.Request.Headers["X-Z"] == "1") body = new BrotliStream(body, CompressionMode.Decompress); q = (await JsonSerializer.DeserializeAsync<Rec>(body, J.Opt, h.RequestAborted))!; } catch { h.Response.StatusCode = 400; return; }
+    var m = q.S("m"); var a = q.R("a") ?? new Rec(); object? res; Rec outp;
+    try
+    {
+        var u = srv.Auth(h.Request.Headers["X-T"]);
+        if (m == "auth.login") res = srv.Login(a, ip);
+        else if (m == "sys.wait") { if (u == null) throw new JohaException("Seans tugagan. Qayta kiring.", "login"); var (rev, t) = await srv.Bus.Wait(a.L("rev"), 25000, h.RequestAborted); res = Rec.Of("rev", rev, "topics", t); }
+        else { await gate.WaitAsync(h.RequestAborted); try { res = await Task.Run(() => srv.Call(m, a, u)); } finally { gate.Release(); } }
+        outp = Rec.Of("ok", true, "d", res);
+    }
+    catch (JohaException e) { outp = Rec.Of("ok", false, "err", e.Message, "code", e.Code); }
+    catch (OperationCanceledException) { return; }
+    catch (Exception e) { Log($"XATO {m} ({ip}): {e}"); outp = Rec.Of("ok", false, "err", "Serverda kutilmagan xato. Tafsiloti server jurnalida.", "code", "fail"); }
+    var bytes = JsonSerializer.SerializeToUtf8Bytes(outp, J.Opt); if (bytes.Length > 1400) { using var ms = new MemoryStream(); using (var z = new BrotliStream(ms, CompressionLevel.Fastest, true)) z.Write(bytes); bytes = ms.ToArray(); h.Response.Headers["X-Z"] = "1"; }
+    h.Response.ContentLength = bytes.Length; await h.Response.Body.WriteAsync(bytes, h.RequestAborted);
+});
+Integration.Map(app, srv);
+srv.Start();
+var udp = Task.Run(async () => { try { using var u = new UdpClient(new IPEndPoint(IPAddress.Any, port + 1)); while (true) { var r = await u.ReceiveAsync(); if (Encoding.ASCII.GetString(r.Buffer) == "JOHALAB?") await u.SendAsync(Encoding.UTF8.GetBytes(Rec.Of("name", Environment.MachineName, "port", port, "fp", srv.Fingerprint, "lab", srv.Cached("clinic_name", "JohaLAB")).Json()), r.RemoteEndPoint); } } catch (Exception e) { Log("Tarmoqda topish xizmati ishlamadi: " + e.Message); } });
+Log($"JohaLAB server {typeof(Server).Assembly.GetName().Version?.ToString(3)} ishga tushdi: port {port}, ma'lumot {root}, ulanish izi {srv.Fingerprint[..16]}");
+app.Lifetime.ApplicationStopping.Register(() => { Log("Server to'xtayapti"); srv.Stop(); });
+try { app.Run(); } catch (IOException e) { Log("Port " + port + " band: " + e.Message); Environment.Exit(2); }
+
+public static class Tls
+{
+    /// <summary>Server birinchi ishga tushganda o'z sertifikatini yaratadi. Ishchi o'rin uni izi bo'yicha eslab qoladi.</summary>
+    public static X509Certificate2 Load(string root)
+    {
+        var f = Path.Combine(root, "server.pfx"); if (!File.Exists(f))
+        {
+            using var k = ECDsa.Create(ECCurve.NamedCurves.nistP256); var r = new CertificateRequest("CN=JohaLAB Server", k, HashAlgorithmName.SHA256); var san = new SubjectAlternativeNameBuilder(); san.AddDnsName(Environment.MachineName); san.AddDnsName("localhost"); r.CertificateExtensions.Add(san.Build());
+            using var c = r.CreateSelfSigned(DateTimeOffset.UtcNow.AddDays(-2), DateTimeOffset.UtcNow.AddYears(20)); File.WriteAllBytes(f, c.Export(X509ContentType.Pfx));
+        }
+        return X509CertificateLoader.LoadPkcs12FromFile(f, null, X509KeyStorageFlags.Exportable);
+    }
+}
