@@ -28,7 +28,7 @@ Muallif: Jahonbek Murodullayev
   Manzil bo'sh qolsa, dastur serverni tarmoqdan o'zi qidiradi.
 
   Ko'p kompyuterga jim o'rnatish (administrator buyruq satrida):
-    JohaLAB-Setup-1.1.0.exe /S /TUR=mijoz /SERVER=192.168.1.10
+    JohaLAB-Setup-1.2.0.exe /S /TUR=mijoz /SERVER=192.168.1.10
 
 
 4. TAYYOR LOGIN VA PAROLLAR
@@ -109,7 +109,10 @@ Muallif: Jahonbek Murodullayev
     Shifokor       F4 keyingi bemor, F2 matnda keyingi bo'sh joy, F9 chop etish, F10 yakunlash
 
   Bemorga avtomatik xabar: Boshqaruv > Sozlamalar > Eslatmalar. Hammasi boshida o'chiq turadi.
-  Yozuv kichik bo'lsa: o'ng yuqoridagi ism > Yozuv o'lchami.
+  Rang, shrift va yozuv o'lchami: o'ng yuqoridagi ism > Ko'rinish. Til ham shu menyuda:
+    o'zbekcha (lotin, kirill), ruscha, inglizcha. Til dastur qayta ochilganda almashadi.
+    Bemor ismi va natija matni tarjima qilinmaydi.
+  Ikki oynani yonma-yon qo'yish yoki alohida oynaga chiqarish: varaq ustida sichqonchaning o'ng tugmasi.
 
 
 7. ANALIZATOR ULASH
@@ -120,6 +123,11 @@ Muallif: Jahonbek Murodullayev
   "Analizator agenti"ni o'rnating (kalit: "Boshqa kompyuterdagi analizator" tugmasida).
   Avval "Sinov xabari" bilan tekshiring, keyin bitta namunani qo'lda solishtiring.
   Tanilmagan namunalar "Kelgan xabarlar"da kutib turadi, yo'qolmaydi.
+  Analizator HL7 yoki ASTM dan boshqa ko'rinishda yuborsa: "Format" varag'ida qoida yozing va
+  haqiqiy xabarni qo'yib, "O'qib ko'rish" bilan tekshiring.
+  Analizator chizgan grafik va gistogramma natijaga biriktiriladi, blankga chiqarish mumkin.
+  Antibiotik chegaralari: Boshqaruv > Ma'lumotnomalar > Chegaraviy qiymatlar > "CSV dan yuklash" (EUCAST Excel fayli ham shu yerda). Faylni eucast.org saytidan
+  o'zingiz yuklaysiz. CLSI jadvali pullik, uni qo'lda yoki CSV dan kiritasiz.
 
 
 8. ZAXIRA
@@ -133,6 +141,21 @@ Muallif: Jahonbek Murodullayev
     "C:\Program Files\JohaLAB\JohaLAB.Server.exe" --restore="D:\zaxira\NUSXA_NOMI" --pass=PAROL
     net start "JohaLAB Server"
   Parol qo'yilmagan bo'lsa, --pass kerak emas.
+
+  ZAXIRA SERVER (asosiy kompyuter buzilsa ham ish to'xtamasin):
+    1) Asosiy serverda: Boshqaruv > Baza va zaxira > Zaxira server > Zaxirani yoqish. Kalit chiqadi.
+    2) Ikkinchi kompyuterga "Server"ni o'rnating, so'ng administrator buyruq satrida:
+         net stop "JohaLAB Server"
+         "C:\Program Files\JohaLAB\JohaLAB.Server.exe" --replica-setup=ASOSIY_IP --key=KALIT --name=Zaxira
+         net start "JohaLAB Server"
+    3) Asosiy server ishlamay qolsa, kirish oynasida "Zaxira serverga ulanish"ni bosing. Ma'lumot ko'rinadi.
+       Asosiy tez tuzalmasa, administrator "Zaxirani asosiy qilish"ni bosadi va ish davom etadi.
+       Eski serverni shundan keyin yoqmang: avval uni zaxira qilib qayta sozlang.
+  Zaxira server kunlik nusxaning o'rnini bosmaydi: xato o'chirilgan yozuv u yerda ham o'chadi.
+
+  SERVERSIZ QABUL. Aloqa uzilsa, kirish oynasidagi "Serversiz qabul" bilan bemorni ro'yxatga oling,
+    vaqtinchalik raqam va yorliq chiqadi. Aloqa tiklangach buyurtma o'zi bazaga o'tadi.
+    Shart: shu xodim shu kompyuterda avval kamida bir marta kirgan bo'lsin.
 
 
 9. YANGILASH
@@ -159,5 +182,57 @@ Muallif: Jahonbek Murodullayev
 11. XAVFSIZLIK
 
   Serverni internetga to'g'ridan ochmang. Filiallar VPN orqali ulansin.
+  Server bulutda yoki internetda bo'lsa: Sozlamalar > Xavfsizlik > "Faqat shu manzillardan ulanish"ni to'ldiring.
   Baza papkasini (C:\ProgramData\JohaLAB) faqat administrator ko'ra oladi. Disk uchun BitLocker yoqing.
   Ishdan ketgan xodim profilini o'sha kuni nofaol qiling.
+
+
+12. MOBIL ILOVA VA KABINET
+
+  Android ilovasi: JohaLAB-1.2.0.apk. Telefonga ko'chirib oching, "noma'lum manba"ga ruxsat bering.
+  Uchta kirish turi bor:
+    Bemor      telefon raqami va Telegram yoki SMS ga kelgan kod bilan: natija, PDF, dinamika, yozilish, narxlar.
+    Shifokor   xuddi shunday: o'zi yo'llagan bemorlar va bonus hisobi.
+    Xodim      odatdagi login va parol: bugungi holat, buyurtmalar, namunani kamera bilan qabul qilish.
+  Yoqish: Sozlamalar > Kabinet va yordam. Hammasi boshida o'chiq.
+  Bemor laboratoriya tashqarisidan ulanishi uchun server internetda ko'rinishi va shu yerdagi
+    "Kabinetga istalgan manzildan ulanish" yoqilgan bo'lishi kerak. Xodimlar baribir ro'yxatdagi manzildan kiradi.
+  Hamkor klinika: Xodimlar va huquqlar > Xodim qo'shish, lavozimi "Hamkor yoki shifokor kabineti",
+    tashkilotini tanlang. U Windows dasturi yoki ilova orqali buyurtma beradi, natija va hisobini ko'radi.
+  Xuddi shu ishlar Telegram botda ham bor: bemor botga raqamini yuborib ulanadi.
+  Maxfiy tahlil (masalan OIV) kabinet, ilova va botda hech qachon chiqmaydi.
+
+
+13. TASHQI ULANISHLAR
+
+  Boshqaruv > Tashqi ulanishlar > Ulanish qo'shish. Tayyor sozlamalar: klinika dasturlari (HL7, FHIR), DHP,
+    Microsoft SQL Server, PostgreSQL, MySQL, Oracle, Firebird, Access, fayl papkasi, 1C, Bitrix24, amoCRM, Jira.
+  Tartib: tayyorini tanlang, manzil va kalitni yozing, "Ulanishni sinash", keyin bitta buyurtmani yuborib ko'ring.
+  Ketmagan xabar yo'qolmaydi, navbatda turadi va qayta yuboriladi.
+  Davlat tizimi (DHP) uchun Uzinfocom bergan ruxsat va kalit kerak.
+
+
+14. ONLAYN TO'LOV, FISKAL CHEK, E-IMZO, TELEFONIYA
+
+  Payme va Click: shartnomadan keyin beriladigan kalitlarni Sozlamalar > To'lov bo'limiga yozing.
+    Buyurtma kartasida "Onlayn hisob" tugmasi bemorga hisob yuboradi, to'lov o'zi buyurtmaga yoziladi.
+  Fiskal chek: Sozlamalar > To'lov > "Shu kompyuterdagi fiskal kassa". STIR va MXIK kodlarini to'ldiring.
+    Birinchi chekni fiskal modul xodimi bilan birga tekshiring.
+  E-IMZO: kompyuterda E-IMZO dasturi ishlab tursin. Natija berish oynasida "ERI" tugmasi blankni imzolaydi.
+  Telefoniya: Sozlamalar > Telefoniya (Asterisk, FreePBX yoki bulutli ATS). Qo'ng'iroqda bemor kartasi chiqadi.
+
+
+15. HISOBOT KUBI, SHAKLLAR, SQL
+
+  Hisobot > Ko'p o'lchamli tahlil: maydonlarni qator va ustunga qo'shing, katakni ikki marta bosing, tarkibi ochiladi.
+  Hisobot > Hisobot shakllari: o'zingizdagi (masalan davlat) Excel shaklni yuklang, kataklarga belgi qo'ying ("Belgi yasash" yordam beradi).
+    Dasturdagi 4 ta namuna rasmiy shakl EMAS. Rasmiy shaklni sog'liqni saqlash boshqarmasidan oling.
+  Boshqaruv > Qo'shimcha ustun va so'rovlar: ro'yxatlarga SQL bilan ustun, shart va alohida hisobot qo'shish.
+    SQL faqat o'qiydi, ma'lumotni o'zgartira olmaydi. Huquqni faqat ishonchli xodimga bering.
+
+
+16. LITSENZIYA VA YORDAM
+
+  Boshqaruv > Litsenziya: holat va server raqami. Muallif bergan .jlic faylini shu yerda yuklang.
+  Muddat tugasa, eski natijalar ochiq qoladi, faqat yangi buyurtma to'xtaydi.
+  Boshqaruv > Yordam markazi: shu qo'llanma, savol qidirish va muallifga murojaat (texnik ma'lumot bilan).

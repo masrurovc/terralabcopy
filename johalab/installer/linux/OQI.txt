@@ -13,4 +13,4 @@ Yangilash: yangi faylni ochib, ornat.sh ni qayta ishga tushiring. Ma'lumot saqla
 Jurnal: journalctl -u johalab -f       Holat: systemctl status johalab
 Zaxira: Boshqaruv > Baza va zaxira. Nusxani boshqa joyga ham ko'chiring.
 O'z sertifikatingiz bo'lsa: /var/lib/johalab/server.pfx (parolsiz) o'rniga qo'ying va qayta ishga tushiring.
-Bemor ma'lumotini saqlash joyi bo'yicha qonun talabini (O'zbekistonda shaxsiy ma'lumotlar mamlakat ichida saqlanishi) avval yuristdan aniqlang.
+Bemor ma'lumotini saqlash joyi: O'RQ-547 qonuniga ko'ra (2026-yil 27-martdagi tahriri) biometrik va genetik ma'lumot O'zbekiston hududida saqlanishi shart, qolganiga alohida shartlar bor. Server qaysi mamlakatda turishini tanlashdan oldin yuristdan so'rang.

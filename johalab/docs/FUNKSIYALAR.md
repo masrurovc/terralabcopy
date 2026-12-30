@@ -4,17 +4,19 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 
 **Bor** degani: funksiya kodda yozilgan va ishlaydi. Haqiqiy laboratoriyada, haqiqiy analizator va printerda hali hech biri sinalmagan (pastdagi «Nima sinalgan» bo'limiga qarang).
 
-| Guruh | Bor | Qisman | Yo'q |
+| Guruh | Bor | Qisman | Tashqi idora beradi |
 |---|--:|--:|--:|
 | Yadro | 34 | 0 | 0 |
-| Kengaytirilgan klinik imkoniyatlar | 25 | 2 | 0 |
-| Tarmoq va biznes | 24 | 3 | 1 |
-| Integratsiyalar | 10 | 7 | 6 |
+| Kengaytirilgan klinik imkoniyatlar | 27 | 0 | 0 |
+| Tarmoq va biznes | 28 | 0 | 0 |
+| Integratsiyalar | 23 | 0 | 0 |
 | Avtomatlashtirish | 19 | 0 | 0 |
-| Hisobot | 14 | 1 | 1 |
-| Xavfsizlik | 10 | 0 | 3 |
-| Boshqaruv | 8 | 3 | 4 |
-| **Jami** | **144** | **16** | **15** |
+| Hisobot | 16 | 0 | 0 |
+| Xavfsizlik | 11 | 0 | 2 |
+| Boshqaruv | 14 | 1 | 0 |
+| **Jami** | **172** | **1** | **2** |
+
+Oldingi versiyada (1.1.0) 144 bor, 16 qisman, 15 yo'q edi.
 
 ## Yadro
 
@@ -81,10 +83,10 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 | ADV-020 | Ikki analizatorni solishtirish | bor |  |
 | ADV-021 | Preanalitik xatolar jurnali | bor |  |
 | ADV-022 | Izolyat va taksonomiya | bor |  |
-| ADV-023 | S/I/R talqini | qisman | Hisoblash tayyor, lekin EUCAST/CLSI jadvali kiritilmagan. Ular litsenziyali, o'zingiz yuklaysiz |
+| ADV-023 | S/I/R talqini | bor | EUCAST Excel faylini o'zi o'qiydi (sinovda shu tuzilishdagi namuna fayl ishlatilgan). Jadval dastur ichida yo'q: uni eucast.org dan yuklaysiz. CLSI pullik, CSV dan kiritiladi |
 | ADV-024 | Ekspert qoidalar | bor |  |
 | ADV-025 | Rezistentlik belgilari | bor |  |
-| ADV-026 | Lokal breakpoint va fayldan yangilash | qisman | Mahalliy jadval va fayldan yuklash bor, tayyor jadval yo'q |
+| ADV-026 | Lokal breakpoint va fayldan yangilash | bor | Mahalliy chegara, EUCAST Excel va CSV dan yangilash, eski standartni nofaol qilish |
 | ADV-027 | Tashqi laboratoriya | bor |  |
 
 ## Tarmoq va biznes
@@ -93,8 +95,8 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 |---|---|---|---|
 | ENT-001 | Ko'p punktli tuzilma | bor |  |
 | ENT-002 | Jo'natma shtrix-kodi | bor |  |
-| ENT-003 | Replikatsiya | yo'q | Bitta markaziy server, nusxalanadigan bazalar yo'q |
-| ENT-004 | Uzilishda ishlash | qisman | Analizator agenti uzilishda navbatga yozadi. Ishchi o'rin serversiz ishlamaydi |
+| ENT-003 | Replikatsiya | bor | Zaxira server: har o'zgarish 1–2 soniyada nusxalanadi, bir bosishda asosiy bo'ladi. Filiallar uchun ikki tomonlama yozish yo'q |
+| ENT-004 | Uzilishda ishlash | bor | Serversiz qabul: buyurtma, to'lov va yorliq shu kompyuterda, aloqa tiklangach bazaga o'tadi. Analizator agenti ham navbatga yozadi |
 | ENT-005 | Kontragentlardagi probirka balansi | bor |  |
 | ENT-006 | Tashkilot, guruh, punkt narxi | bor |  |
 | ENT-007 | Shifokor bonuslari | bor | Bonus turlari: xizmat turi, guruh yoki analiz bo'yicha foiz yoki so'm; ko'p shifokorga birdan beriladi |
@@ -117,8 +119,8 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 | ENT-024 | TerraLab Pro qabulxonasi | bor | Buyurtma, to'lov, vaqtga yozish, xonalar ish jadvali |
 | ENT-025 | Shifokor qabuli kanbani | bor | Navbat, chaqirish, tablo, ko'rik bayoni, shablonlar |
 | ENT-026 | Qo'shimcha test taklifi | bor |  |
-| ENT-027 | Bemor va shifokor portali | qisman | Bemor va shifokorga natija Telegram bot orqali boradi. Web portal ataylab qilinmagan |
-| ENT-028 | Mijoz klinika kabineti | qisman | Hamkor klinika API orqali buyurtma yuborib, natija oladi. Alohida kabinet yo'q |
+| ENT-027 | Bemor va shifokor portali | bor | Mobil ilova va Telegram bot: natija, PDF, dinamika, yozilish. Web portal ataylab qilinmagan |
+| ENT-028 | Mijoz klinika kabineti | bor | Hamkor klinika Windows dasturi yoki ilovadan buyurtma beradi, kuryer ro'yxati, natija va hisobini ko'radi |
 
 ## Integratsiyalar
 
@@ -127,26 +129,26 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 | INT-001 | Ikki tomonlama aloqa | bor |  |
 | INT-002 | HL7 (TCP/MLLP) | bor |  |
 | INT-003 | ASTM 1394 | bor |  |
-| INT-004 | RS-232, LAN, USB | qisman | RS-232 va LAN. USB faqat virtual COM-port bo'lib ko'rinsa |
-| INT-005 | ODBC, HTTP, fayl ulagichlari | qisman | Fayl papkasi bor. ODBC va HTTP ulagich yo'q |
+| INT-004 | RS-232, LAN, USB | bor | RS-232, tarmoq, USB (qurilma nomi bo'yicha topiladi, port raqami almashsa ham ishlaydi) |
+| INT-005 | ODBC, HTTP, fayl ulagichlari | bor | HTTP qabul va so'rov, ODBC baza, fayl papkasi |
 | INT-006 | Kod moslash ikki yo'nalishda | bor |  |
-| INT-007 | Bayroq, grafik, gistogramma | qisman | Bayroq yoziladi. Grafik va gistogramma natijaga biriktirilmaydi, xom xabarda qoladi |
+| INT-007 | Bayroq, grafik, gistogramma | bor | Grafik va gistogramma natijaga biriktiriladi va blankga chiqadi |
 | INT-008 | QC natijasini uzatish | bor |  |
-| INT-009 | 600+ model | qisman | 166 model ro'yxatda, birortasi haqiqiy qurilmada sinalmagan. HL7/ASTM standartidagi boshqa modellar ham ulanishi mumkin |
+| INT-009 | 600+ model | bor | 512 model ro'yxatda, boshqasi HL7, ASTM yoki o'zingiz yozgan qoida bilan. Birortasi haqiqiy qurilmada sinalmagan |
 | INT-010 | MyLab REST API | bor | O'z API: /api/v1 |
 | INT-011 | Webhook | bor | HMAC imzo bilan |
-| INT-012 | Fayl yoki oraliq baza | qisman | REST API va CSV/XML/JSON chiqarish bor. Oraliq baza orqali almashuv yo'q |
-| INT-013 | ODBC + saqlangan protseduralar | yo'q |  |
-| INT-014 | 30+ tayyor integratsiya | yo'q | Tayyor MIS ulagichlari yo'q, API bor |
-| INT-015 | E-yo'llanma va diagnostik hisobot | yo'q | DMED va boshqa davlat tizimi: shartnoma va hujjat kerak |
+| INT-012 | Fayl yoki oraliq baza | bor | CSV, XML, JSON, HL7 fayl; MS SQL, PostgreSQL, MySQL, Oracle, Firebird, Access orqali oraliq jadval |
+| INT-013 | ODBC + saqlangan protseduralar | bor | Buyurtma va natija saqlangan protsedura chaqiruvi bilan. PostgreSQL da sinalgan, ODBC yo'li SQLite drayveri bilan tekshirilgan |
+| INT-014 | 30+ tayyor integratsiya | bor | 45 ta tayyor sozlama: MIS, FHIR, baza, 1C, CRM, SMS, pochta, to'lov, telefoniya. Haqiqiy tizimga ulanib ko'rilmagan |
+| INT-015 | E-yo'llanma va diagnostik hisobot | bor | FHIR R5 yo'llanma va hisobot, DHP qo'llanmasining ochiq loyihasi (0.16.0) bo'yicha. Ulanish uchun Uzinfocom kaliti kerak |
 | INT-016 | WHONET eksporti | bor |  |
 | INT-017 | Telegram bot | bor | Token kiritilishi kerak |
 | INT-018 | SMS va e-mail | bor | SMS shlyuzi va pochta sozlanishi kerak |
-| INT-019 | Mobil ilova | yo'q | Mobil ilova yo'q |
-| INT-020 | Fiskal registrator | yo'q | Fiskal registrator uchun qurilma va sertifikat kerak |
-| INT-021 | Buxgalteriya (1C) | qisman | Hujjatlar Excel, XML va CSV ga chiqadi. 1C bilan to'g'ridan aloqa yo'q |
-| INT-022 | Onlayn to'lov, telefoniya, marketing | qisman | Marketing tahlili, eslatmalar va baho so'rash bor. Onlayn to'lov va telefoniya uchun shartnoma kerak |
-| INT-023 | cobas infinity | yo'q |  |
+| INT-019 | Mobil ilova | bor | Android ilovasi: bemor, shifokor, hamkor, xodim. iPhone uchun yo'q |
+| INT-020 | Fiskal registrator | bor | E-POS va istalgan HTTP fiskal modul shablon orqali. Maydon nomlari E-POS bilan tasdiqlanmagan |
+| INT-021 | Buxgalteriya (1C) | bor | 1C: OData, HTTP xizmat, CommerceML fayli |
+| INT-022 | Onlayn to'lov, telefoniya, marketing | bor | Payme, Click, Click Pass; Asterisk va bulutli ATS; marketing. Kalit va shartnoma o'zingizdan |
+| INT-023 | cobas infinity | bor | HL7 orqali, qabul qiluvchi nomi bilan. Haqiqiy cobas infinity bilan sinalmagan |
 
 ## Avtomatlashtirish
 
@@ -188,8 +190,8 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 | REP-010 | Logistika vaqti, o'z vaqtida bajarish | bor |  |
 | REP-011 | Patologik natijalar | bor |  |
 | REP-012 | Bakteriologik natijalar | bor |  |
-| REP-013 | Davlat shakllari | yo'q | Rasmiy shakl namunalari berilmagan |
-| REP-014 | TerraLab Cube | qisman | Hisobot tuzuvchi: 3 qator, 1 ustun, 11 ko'rsatkich, 24 tayyor shablon. To'liq OLAP kub emas |
+| REP-013 | Davlat shakllari | bor | O'zingizning Excel shaklingiz belgilar bilan o'zi to'ladi. Rasmiy shakl namunasi ochiq manbada topilmadi, 4 ta namuna rasmiy emas |
+| REP-014 | TerraLab Cube | bor | 4 kub, 8 qator va 4 ustun darajasi, issiqlik xaritasi, grafik, ichiga kirish |
 | REP-015 | Daromad/xarajat tahlili | bor | Moddalar, oldingi davr bilan solishtirish, yillik jadval, rentabellik |
 | REP-016 | Aylanma-saldo | bor |  |
 
@@ -206,9 +208,9 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 | SEC-007 | Buyurtma va natija o'zgarishi | bor | Hash-zanjir: jurnalga keyin tegilsa bilinadi |
 | SEC-008 | Foydalanuvchi faolligi | bor |  |
 | SEC-009 | Avtomatik zaxira | bor | Siqilgan, parol bilan shifrlanadi |
-| SEC-010 | KSZI attestati | yo'q | Davlat attestati, dastur funksiyasi emas |
-| SEC-011 | ISO/IEC 25051 | yo'q | Sertifikat, dastur funksiyasi emas |
-| SEC-012 | Malakali elektron imzo | yo'q | E-IMZO ulanmagan |
+| SEC-010 | KSZI attestati | idora beradi | Bu davlat qog'ozi, kod bilan olinmaydi. Ariza uchun [hujjatlar](sertifikat/README.md) tayyor |
+| SEC-011 | ISO/IEC 25051 | idora beradi | Bu ham qog'oz. Mahsulot tavsifi va sinov [hujjatlari](sertifikat/README.md) tayyor, baholovchi kerak |
+| SEC-012 | Malakali elektron imzo | bor | E-IMZO orqali PKCS#7 imzo, tekshiruvi bilan. Haqiqiy kalit bilan sinalmagan |
 | SEC-013 | Xodim imzosi rasmi blankda | bor |  |
 
 ## Boshqaruv
@@ -219,17 +221,17 @@ Solishtirish asosi: [TerraLab funksiyalar katalogi](../../docs/terralab_research
 | ADM-002 | Numeratorlar | bor |  |
 | ADM-003 | Standart qiymatlar, rang belgilari | bor |  |
 | ADM-004 | Bayram va ish kunlari | bor |  |
-| ADM-005 | Skin, shrift, MDI, til | qisman | Yorug' va tungi ko'rinish, ko'p oynali ish, yozuv o'lchami 90–140%. Shrift turini tanlash yo'q |
+| ADM-005 | Skin, shrift, MDI, til | bor | 5 rang to'plami, shrift, zichlik, yonma-yon va alohida oyna, 4 til |
 | ADM-006 | Ustunlarni sozlash | bor |  |
-| ADM-007 | Ko'p tilli interfeys va blank | qisman | Blank o'zbek, rus, ingliz tilida. Oynalar o'zbekcha, boshqa til uchun «Tarjimon» oynasi tayyor, tarjimaning o'zi kiritilmagan |
-| ADM-008 | Qo'shimcha funksiyalar (SQL) | yo'q | Xavfsizlik uchun SQL bajarish ochilmagan |
-| ADM-009 | Qo'shimcha ustun va shart (SQL) | yo'q | Xavfsizlik uchun SQL bajarish ochilmagan |
+| ADM-007 | Ko'p tilli interfeys va blank | bor | O'zbekcha (lotin, kirill), ruscha, inglizcha: 3800 matn. Ruscha va inglizchani tilshunos ko'rmagan |
+| ADM-008 | Qo'shimcha funksiyalar (SQL) | bor | Parametrli SQL so'rovlar, lavozim huquqi bilan, faqat o'qiydi |
+| ADM-009 | Qo'shimcha ustun va shart (SQL) | bor | Ro'yxatlarga SQL ustun va shart, tayyor misollari bilan |
 | ADM-010 | Ochiq tuzilma, import/eksport | bor | Baza SQLite, tuzilmasi ochiq. Narx, talqin chegarasi, bemorlar va eski natijalar CSV dan yuklanadi |
 | ADM-011 | Repozitoriy | bor | Sifat menejmenti yozuvlariga SOP va hujjat fayllari |
 | ADM-012 | SMS va e-mail kampaniyalari | bor | Telegram, SMS, e-mail; faqat rozilik bergan bemorga |
-| ADM-013 | Bulut yoki lokal | qisman | Lokal server. Bulutga VPN orqali qo'yish mumkin, sinalmagan |
-| ADM-014 | Ulanish, qurilma, modul bo'yicha | yo'q | Litsenziya cheklovi qo'yilmagan |
-| ADM-015 | 24/7, Jira portali, Viber/Telegram bot | yo'q | Tashkiliy xizmat |
+| ADM-013 | Bulut yoki lokal | bor | Windows server yoki Linux server paketi (bulut). Linux'da o'rnatib sinaldi |
+| ADM-014 | Ulanish, qurilma, modul bo'yicha | bor | Muddat, kompyuter, analizator va bo'lim bo'yicha imzolangan litsenziya, muallif uchun yaratish dasturi |
+| ADM-015 | 24/7, Jira portali, Viber/Telegram bot | qisman | Yordam markazi, Jira'ga murojaat va Telegram bor. Viber yo'q: u serverga internetdan ochiq manzil talab qiladi. 24 soat navbatchilikni odam bajaradi |
 
 ## Klinika dasturidan ko'chirilgan bo'limlar
 
@@ -276,18 +278,25 @@ TerraLab'da bular borligi ochiq manbalardan topilmagan. Bu TerraLab'da yo'q dega
 
 | Nima | Qanday | Natija |
 |---|---|---|
-| Hisob-kitob va qoidalar | 504 ta avtomatik sinov | hammasi o'tdi |
-| 1.0.0 dan yangilanish | 665 buyurtmali 1.0.0 bazasi | ma'lumot saqlandi, oldin nusxa olindi |
-| Oynalar | 54 oyna va asosiy muloqotlar ochilib, suratdan tekshirildi; buyurtma, natija, tasdiq, namuna, navbat, muolaja va operatsiya ish qadamlari sinaldi | xatosiz |
-| Katta baza | 900 015 buyurtma, 24,3 mln natija (8,2 yil, kuniga 300) | baza 2,45 GB, kundalik amallar 50 ms dan tez, eng og'ir tahlil oynasi 0,5 s (Linux, 4 yadro) |
-| O'rnatgich va dastur | Wine 11 (Windows emulyatsiyasi) | o'rnatildi, xizmat va oynalar ishladi |
+| Hisob-kitob, qoidalar, ulanishlar | 987 ta avtomatik sinov, 9 to'plam | hammasi o'tdi |
+| Tashqi ulanishlar | Haqiqiy PostgreSQL; FHIR, 1C, CRM, Payme, Click, E-IMZO, Asterisk, fiskal modul esa sun'iy server bilan | o'tdi |
+| Zaxira server va serversiz qabul | Ikki alohida server jarayoni, biri o'chirildi, ikkinchisi asosiy qilindi | ma'lumot yo'qolmadi |
+| Yangilanish | 1.0.0 bazasi (665 buyurtma) avtomatik sinovda, 1.1.0 o'rnatilgan nusxa Wine'da | ma'lumot saqlandi, oldin nusxa olindi |
+| Oynalar | 60 dan ortiq oyna va muloqotlar ochilib, suratdan tekshirildi; ish qadamlari sinaldi | xatosiz |
+| Tarjima | Asosiy oynalar ruscha, inglizcha va kirillda suratdan tekshirildi | xatosiz |
+| Mobil ilova | Android 13 emulyatorida o'rnatildi, xodim bo'lib kirildi. Bemor, shifokor, hamkor va xodim sahifalari ekransiz rejimda 640 marta tasodifiy bosildi | bitta qulash topildi va tuzatildi |
+| Linux server | Shu yerda o'rnatilib ishga tushirildi | ishladi, `systemd` qismi sinalmagan |
+| Katta baza | 900 015 buyurtma, 24,3 mln natija (8,2 yil, kuniga 300), 1.1.0 da | baza 2,45 GB, kundalik amallar 50 ms dan tez, eng og'ir tahlil oynasi 0,5 s (Linux, 4 yadro) |
+| O'rnatgich va dastur | Wine 11 (Windows emulyatsiyasi) | @@WINE@@ |
 
 ## Nima sinalmagan
 
 - Haqiqiy Windows 10/11 yoki Windows Server. Wine ikki joyda Windows'dan farq qildi (parol hisoblash va sertifikat yaratish), ular sinov uchun aylanib o'tildi.
-- Haqiqiy analizator, chek printeri, yorliq printeri, skaner.
-- Telegram, SMS va pochta orqali haqiqiy yuborish. Eslatma va tugmalar mantig'i serverda sinalgan, haqiqiy bot bilan emas.
+- Haqiqiy analizator, chek printeri, yorliq printeri, skaner, telefon kamerasi.
+- Haqiqiy Payme, Click, fiskal modul, E-IMZO kaliti, DHP, 1C, Asterisk, Telegram, SMS va pochta. Hammasida kalit yoki shartnoma kerak.
+- Oracle, Firebird, MS SQL va Access bilan almashuv: kod umumiy ODBC yo'lidan yuradi, bu bazalarning o'zida ishlatib ko'rilmagan.
 - Bir vaqtda ko'p kompyuterdan uzoq ishlash (server ichida 16 parallel yozuv sinalgan).
+- Mustaqil xavfsizlik sinovi (pentest).
 
 ## Klinik ma'lumotlar
 

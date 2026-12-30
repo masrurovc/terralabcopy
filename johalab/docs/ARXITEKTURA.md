@@ -13,9 +13,13 @@
 | `src/JohaLab.Core` | Jadvallar tavsifi, huquqlar, me'yor tanlash, bayroq, formula, QC, HL7/ASTM, blank, yorliq, chiqarish formatlari |
 | `src/JohaLab.Server` | Baza, RPC, analizatorlar, xabarlar, zaxira, API |
 | `src/JohaLab.Client` | Windows mijozi: `Kit` (jadval, forma, grafik, chop etish), `Views` (oynalar), `Shell` |
+| `src/JohaLab.Mobile`, `src/JohaLab.Android` | Mobil ilova: sahifalar umumiy, Android qismi kamera, kalit ombori va PDF ochish uchun |
+| `tools/Litsenziya` | Muallif uchun litsenziya yaratish dasturi. Yopiq kalit omborda yo'q |
+| `tools/Tarjima` | Koddan tarjima qilinadigan matnlarni yig'adi, tarjimasi yo'g'ini ko'rsatadi |
 | `tests/JohaLab.Tests` | Avtomatik sinovlar, 10 yillik hajm sinovi, demo baza |
+| `tests/JohaLab.MobShots` | Mobil sahifalarni ekransiz ochadi, suratga oladi, tasodifiy bosadi |
 | `tests/JohaLab.Shots` | Oynalarni ekransiz ochib, suratga oladi va ish qadamlarini sinaydi |
-| `installer`, `tools/build.sh` | NSIS o'rnatgichi va yig'ish |
+| `installer`, `tools/build.sh`, `tools/bulut.sh`, `tools/summa.sh` | NSIS o'rnatgichi, Linux paketi, nazorat summalari |
 
 ## Asosiy qarorlar
 
@@ -28,8 +32,15 @@
 - **Nofaol narsa ish oynasida ko'rinmaydi.** Nofaol analiz, tur, xona va xodim faqat ma'lumotnomada turadi. Ishlatilgan yozuv o'chirilmaydi, nofaol qilinadi.
 - **Buyurtma holati hisoblanadi.** Holat tahlillar holatidan chiqariladi; muolaja va operatsiyada blank yo'q, bajarilishi bilan yopiladi.
 - **Yangilanish.** `Upgrade.cs` bazani bir marta ko'taradi, oldin to'liq nusxa olinadi. Qo'lda o'zgartirilgan nom va narxlarga tegilmaydi.
+- **Zaxira server o'zgarishlar oqimidan yashaydi.** Har jadvalda trigger o'zgargan qatorni `repl_log` ga yozadi, zaxira 1–2 soniyada tortib oladi. Yozuv faqat bitta serverda bo'ladi: ikki tomonlama yozish natijalarda ziddiyat keltirgani uchun ataylab qilinmagan.
+- **Foydalanuvchi SQL si qutida ishlaydi.** Alohida faqat-o'qish ulanishi, SQLite ruxsat tekshiruvchisi parol va kalit ustunlarini yopadi, vaqt chegarasi bor.
+- **Til bitta faylda.** `Core/til.tsv`: o'zbekcha, ruscha, inglizcha. Kirill avtomatik o'giriladi. Bemor ismi va natija qiymati hech qachon tarjima qilinmaydi.
+- **Kabinet alohida huquqda.** Hamkor, shifokor va bemor seansi faqat `cab.*` amallarini chaqira oladi, qolgan hammasi serverda rad etiladi.
+- **Litsenziya imzolangan fayl.** Ochiq kalit dasturda, yopig'i muallifda. Muddat tugasa ham eski natijalar ochiq qoladi.
 - **Shablon va me'yorlar ma'lumot, kod emas.** Tahlil, me'yor, formula, refleks, avtotasdiq, blank va yorliq dastur ichida o'zgartiriladi.
 
 ## Raqamlar (Linux, 4 yadro; Windows'da o'lchanmagan)
 
 900 015 buyurtma, 24,29 mln natija: baza 2,45 GB, siqilgan zaxira 722 MB, kundalik amallar o'rtacha 48 ms gacha, yangi buyurtma 2 ms, yillik hisobot 0,5 s. Eng og'ir boshqaruv oynasi (bajarilish vaqti, 30 kun) 0,4 s. Server xotirasi 1.0.0 da 206 MB edi, 1.1.0 da qayta o'lchanmagan.
+
+1.2.0 da 220 000 buyurtma va 5,9 mln natijada: kundalik amallar 40 ms gacha, bir yillik kub 1,2 s, har tahlil bo'yicha 4 ko'rsatkichli yillik kub 3,6 s. O'lchov sinovlari bilan birga server xotirasi 327 MB. Kub xom jadvaldan hisoblanadi, 10 yillik bazada bir necha soniya kutiladi.

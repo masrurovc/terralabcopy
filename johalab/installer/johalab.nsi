@@ -8,7 +8,7 @@ Target amd64-unicode
 !include WinVer.nsh
 !include Sections.nsh
 !ifndef VER
-  !define VER 1.1.0
+  !define VER 1.2.0
 !endif
 !ifndef SRC
   !define SRC ..\dist\app

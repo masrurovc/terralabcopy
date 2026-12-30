@@ -2,7 +2,9 @@ namespace JohaLab.Server;
 
 public static class OrderApi
 {
-    public static string Num(Ctx c, string code, long branch = 0) { var n = c.X.One("SELECT * FROM numerators WHERE code=?", code) ?? throw new JohaException("Raqamlagich topilmadi: " + code); var s = Lab.Numerate(n, branch > 0 ? c.X.S("SELECT prefix FROM branches WHERE id=?", branch) : "", DateTime.Now, out var st); c.X.X("UPDATE numerators SET next=?,last=? WHERE id=?", n.L("next"), st, n.L("id")); return s; }
+    /// <summary>Raqamlagich orqaga qaytarilsa yoki baza ko'chirilsa ham bir xil raqam ikki marta berilmaydi: band raqam o'tkazib yuboriladi.</summary>
+    static readonly Dictionary<string, string> Uniq = new() { ["order"] = "SELECT COUNT(*) FROM orders WHERE no=?", ["sample"] = "SELECT COUNT(*) FROM samples WHERE barcode=?", ["card"] = "SELECT COUNT(*) FROM patients WHERE card=?" };
+    public static string Num(Ctx c, string code, long branch = 0) { var n = c.X.One("SELECT * FROM numerators WHERE code=?", code) ?? throw new JohaException("Raqamlagich topilmadi: " + code); var pr = branch > 0 ? c.X.S("SELECT prefix FROM branches WHERE id=?", branch) : ""; var s = Lab.Numerate(n, pr, DateTime.Now, out var st); if (Uniq.TryGetValue(code, out var q)) for (int i = 0; c.X.L(q, s) > 0; i++) { if (i > 20000) throw new JohaException($"«{n.S("name", code)}» raqamlari band. Boshqaruv, Ma'lumotnomalar, Raqamlagichlar oynasida keyingi raqamni kattaroq qiling."); n["last"] = st; s = Lab.Numerate(n, pr, DateTime.Now, out st); } c.X.X("UPDATE numerators SET next=?,last=? WHERE id=?", n.L("next"), st, n.L("id")); return s; }
     internal static void BranchOk(Ctx c, Rec o) { if (!c.U.AllBranches && o.L("branch_id") != c.U.Branch && o.L("lab_id") != c.U.Branch) throw new JohaException("Bu buyurtma boshqa filialniki", "deny"); }
     static void EditOk(Ctx c, Rec o) { BranchOk(c, o); if (o.I("status") == 5) throw new JohaException("Buyurtma bekor qilingan"); int d = (int)Val.L(c.X.Set("reg_days", "3")); if (d > 0 && c.Now - o.L("at") > d * 86400L && !c.Can("ord.old")) throw new JohaException($"{d} kundan eski buyurtmani o'zgartirish uchun alohida huquq kerak", "deny"); }
 

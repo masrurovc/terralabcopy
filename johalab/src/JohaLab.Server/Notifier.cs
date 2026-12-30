@@ -41,7 +41,7 @@ public sealed class Notifier(Server s)
                 var L = s.Db.Read(x => x.Q("SELECT * FROM outbox WHERE status=0 AND next<=? ORDER BY id LIMIT 20", Dt.Now)); foreach (var m in L)
                 {
                     string err = ""; try { await (m.S("channel") switch { "tg" => Tg(m), "sms" => Sms(m), "mail" => Mail(m), "hook" => Integration.Post(http, s, m), "conn" => s.Connect.Send(m), "sup" => Sup(m), _ => Task.CompletedTask }); } catch (Exception e) { err = e.GetBaseException().Message; if (err.Length > 300) err = err[..300]; }
-                    s.Db.Write(x => { int t = m.I("tries") + 1; bool dead = t >= 6 || err.StartsWith("!"); x.X("UPDATE outbox SET status=?,tries=?,err=?,sent=?,next=? WHERE id=?", err == "" ? 1 : dead ? 2 : 0, t, err, err == "" ? Dt.Now : null, Dt.Now + (long)(60 * Math.Pow(3, t)), m.L("id")); if (err != "" && dead) s.Bus.Touch("outbox"); return 0; });
+                    s.Db.Write(x => { int t = m.I("tries") + 1; bool code = m.S("kind") == "code", dead = t >= 6 || err.StartsWith("!") || code && Dt.Now - m.L("at") > 600; x.X("UPDATE outbox SET status=?,tries=?,err=?,sent=?,next=? WHERE id=?", err == "" ? 1 : dead ? 2 : 0, t, err, err == "" ? Dt.Now : null, code ? Dt.Now + 30 : Dt.Now + (long)(60 * Math.Pow(3, t)), m.L("id")); if (code && (err == "" || dead)) x.X("UPDATE outbox SET text=? WHERE id=?", NotifyApi.Hide(m.S("text")), m.L("id")); if (err != "" && dead) s.Bus.Touch("outbox"); return 0; });
                 }
                 await Task.Delay(L.Count > 0 ? 300 : 3000, cts.Token);
             }
@@ -92,7 +92,9 @@ public sealed class Notifier(Server s)
 public static class NotifyApi
 {
     [Rpc("send.order", "res.send", true, Topics = "orders outbox")] public static object SendOrder(Ctx c, Rec a) { int n = c.S.Notifier.Enqueue(c, a.L("id"), "res", true); if (n == 0) throw new JohaException("Yuboriladigan manzil yo'q: bemor Telegram botga ulanmagan, e-mail yoki telefon kiritilmagan"); c.Audit("orders", a.L("id"), "send", n); return n; }
-    [Rpc("send.list", "res.send")] public static object List(Ctx c, Rec a) => c.X.Q("SELECT b.id,b.at,b.channel,b.addr,b.text,b.status,b.tries,b.err,b.sent,b.kind,o.no FROM outbox b LEFT JOIN orders o ON o.id=b.order_id WHERE b.at>=? AND b.channel<>'hook' ORDER BY b.id DESC LIMIT 1000", a.L("from"));
+    /// <summary>Kirish kodi hech bir oynada ko'rinmaydi, yuborilgach bazada ham qolmaydi.</summary>
+    internal static string Hide(string t) => System.Text.RegularExpressions.Regex.Replace(t, @"\d{4,}", "•••••");
+    [Rpc("send.list", "res.send")] public static object List(Ctx c, Rec a) { var L = c.X.Q("SELECT b.id,b.at,b.channel,b.addr,b.text,b.status,b.tries,b.err,b.sent,b.kind,o.no FROM outbox b LEFT JOIN orders o ON o.id=b.order_id WHERE b.at>=? AND b.channel<>'hook' ORDER BY b.id DESC LIMIT 1000", a.L("from")); foreach (var r in L) if (r.S("kind") == "code") r["text"] = Hide(r.S("text")); return L; }
     [Rpc("send.retry", "res.send", true, Topics = "outbox")] public static object Retry(Ctx c, Rec a) => c.X.X("UPDATE outbox SET status=0,tries=0,next=? WHERE status=2 AND id IN " + Cx.In(a.Ids("ids")), c.Now);
     [Rpc("send.state", "sys.settings|res.send")] public static object State(Ctx c, Rec a) => c.S.Notifier.TgState;
     /// <summary>Tanlangan bemorlarga xabar (faqat rozilik berganlar).</summary>

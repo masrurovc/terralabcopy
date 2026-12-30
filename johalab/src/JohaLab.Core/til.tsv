@@ -3783,6 +3783,7 @@ Zona, mm	Зона, мм	Zone, mm
 «{0}» o'chirilsinmi? Navbatdagi xabarlar ham o'chadi.	Удалить «{0}»? Сообщения в очереди тоже удалятся.	Delete "{0}"? Queued messages are deleted too.
 «{0}» o'chirilsinmi? Uni ishlatayotgan xodimlarda ham yo'qoladi.	Удалить «{0}»? Пропадёт и у сотрудников, которые этим пользуются.	Delete "{0}"? Staff who use it will lose it too.
 «{0}» qarz chegarasidan oshadi: qarz {1}, chegara {2} so'm	Превышен лимит долга «{0}»: долг {1}, лимит {2} сум	"{0}" would exceed its credit limit: owes {1}, limit {2} som
+«{0}» raqamlari band. Boshqaruv, Ma'lumotnomalar, Raqamlagichlar oynasida keyingi raqamni kattaroq qiling.	Номера «{0}» заняты. Увеличьте следующий номер: Управление, Справочники, Нумераторы.	"{0}" numbers are taken. Raise the next number in Management, Directories, Numerators.
 «{0}» sarlavhasiga o'z kalitingizni yozing	Впишите свой ключ в заголовок «{0}»	Put your own key in the "{0}" header
 «{0}» shakli o'chirilsinmi?	Удалить форму «{0}»?	Delete the form "{0}"?
 «{0}» turi o'chirilsinmi?	Удалить вид «{0}»?	Delete type "{0}"?

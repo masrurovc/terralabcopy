@@ -7,3 +7,4 @@ installer/rasm/
 installer/ochirish.nsh
 *.pem
 *.jlic
+*.keystore
