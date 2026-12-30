@@ -56,6 +56,15 @@ public static class Scen
             }
             case "x-clinic2": { await Dl("x-course", () => CourseDlg.Open()); var o = (OperPage)Shell.Go("oper")!; await settle(700); var g = F<JGrid>(o, "g"); g.Select(r => r.I("status") == 0); await Dl("x-oper0", () => g.Open!(g.Current!)); g.Select(r => r.I("status") == 1); await Dl("x-oper1", () => g.Open!(g.Current!)); break; }
             case "x-clinic3": { var e = (ErPage)Shell.Go("er")!; await settle(700); var g = F<JGrid>(e, "g"); await Dl("x-er1", () => g.Open!(g.Items[0])); await Dl("x-er2", () => { Click(e, "Yangi murojaat"); return Task.CompletedTask; }); var i = (InpatPage)Shell.Go("inpat")!; await settle(700); var st = F<Rec>(i, "data").Rs("stays").First(x => x.I("status") == 1); var mi = typeof(InpatPage).GetMethod("Card", BindingFlags.Instance | BindingFlags.NonPublic)!; await Dl("x-stay", () => (Task)mi.Invoke(i, new object[] { st.L("id") })!); F<TabControl>(i, "tc").SelectedIndex = 1; await settle(600); shot(s, "x-nurse"); break; }
+            case "x-cube":
+            {
+                var ls = await Net.R("sqls.list"); if (ls.Rs("rows").Count == 0) { var roles = ls.Rs("roles").Select(r => (object?)r.L("id")).ToList(); foreach (var e in ls.Rs("examples")) { var n = new Rec(e); n["active"] = true; n["roles"] = roles; await Net.Call("sqls.save", n); } foreach (var f in await Net.L("form.samples")) await Net.C("form.save", "name", f.S("name") + " (namuna)", "note", "JohaLAB namunasi, rasmiy shakl emas", "data", f.S("data"), "filename", f.S("name") + ".xlsx", "active", true); await Net.LoadBoot(); }
+                var cv = (CubePage)Shell.Go("cube")!; await settle(1600); shot(s, "x-cube"); F<Avalonia.Controls.Primitives.ToggleButton>(cv, "heat").IsChecked = true; F<Avalonia.Controls.Primitives.ToggleButton>(cv, "chart").IsChecked = true; await settle(400); shot(s, "x-cube-heat"); var cg = F<JGrid>(cv, "g"); cg.Select(r => r.I("lv") == 2); await Dl("x-cube-drill", () => cg.Open!(cg.Current!)); await Dl("x-cube-filter", () => (Task)typeof(CubePage).GetMethod("Values", System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.Invoke(cv, new object[] { "dept" })!); break;
+            }
+            case "x-sql":
+            {
+                var sv = (SqlPage)Shell.Go("sqls")!; await settle(900); shot(s, "x-sqls"); var sg = F<JGrid>(sv, "g"); await Dl("x-sql-edit", () => sg.Open!(sg.Items.First(r => r.S("kind") == "func"))); Shell.Go("funcs"); await settle(900); shot(s, "x-funcs"); Shell.Go("forms"); await settle(900); shot(s, "x-forms"); Shell.Go("orders"); await settle(1200); shot(s, "x-orders-cols"); break;
+            }
             case "x-mgmt":
             {
                 var cv = (ControlPage)Shell.Go("control")!; await settle(700); var tc = F<TabControl>(cv, "tc"); tc.SelectedIndex = 1; await settle(400); shot(s, "x-ctl-fin"); tc.SelectedIndex = 3; await settle(300); shot(s, "x-ctl-staff"); var xv = (ExpensePage)Shell.Go("xp")!; await settle(600); F<TabControl>(xv, "tc").SelectedIndex = 1; await settle(400); shot(s, "x-xp-year");

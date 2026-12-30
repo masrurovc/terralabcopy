@@ -60,7 +60,9 @@ public static class Registry
             new("tatpage", "Bajarilish vaqti", "alarm-clock", "rep.lab", "Vaqtida tayyor bo'lish, bosqichlar", () => new TatPage()),
             new("market", "Marketing", "megaphone", "rep.market", "Yo'llovchi shifokorlar va marketologlar", () => new MarketPage()),
             new("reports", "Tayyor hisobotlar", "chart-column", "rep.lab|rep.fin|rep.staff|inv.view|fin.pay", "Laboratoriya, moliya, xodim, ombor", () => new Reports()),
-            new("cube", "Hisobot tuzuvchi", "chart-pie", "rep.builder", "Qator, ustun va ko'rsatkichni o'zingiz tanlang", () => new CubePage()) }),
+            new("cube", "Ko'p o'lchamli tahlil", "chart-pie", "rep.builder", "Kub: istalgan kesim, ichki jamilar, ulush va filtr", () => new CubePage()),
+            new("forms", "Hisobot shakllari", "file-text", "rep.builder|rep.lab", "Excel shaklni davr bo'yicha to'ldirish", () => new FormsPage()),
+            new("funcs", "Maxsus so'rovlar", "square-function", "@funcs", "Administrator tayyorlagan ro'yxat va so'rovlar", () => new FuncsPage()) }),
         new("Boshqaruv", "settings", new Item[] {
             new("tasks", "Vazifalar", "list-checks", "", "Kim, nima, qachongacha", () => new Tasks()),
             new("tests", "Tahlillar katalogi", "library-big", "dir.catalog", "Ko'rsatkichlar, me'yorlar, formulalar", () => new Catalog()),
@@ -68,6 +70,7 @@ public static class Registry
             new("blanks", "Blank va yorliq dizayni", "layout-template", "dir.blanks", "Natija blanki va probirka yorlig'i", () => new Designer()),
             new("users", "Xodimlar va huquqlar", "user-cog", "sys.users", "Profillar, lavozimlar, faol seanslar", () => new Users()),
             new("settings", "Sozlamalar", "settings", "sys.settings", "Laboratoriya, qoidalar, xabar kanallari", () => new SettingsPage()),
+            new("sqls", "Qo'shimcha ustun va so'rovlar", "columns-3", "sys.sql", "SQL bilan ustun, shart va parametrli so'rov", () => new SqlPage()),
             new("links", "Tashqi ulanishlar", "plug", "sys.api", "Klinika dasturi, 1C, davlat tizimi, CRM, oraliq baza", () => new LinksPage()),
             new("health", "Tizim holati", "heart-pulse", "sys.settings|sys.backup", "Server, analizator, xavfsizlik va ma'lumot tekshiruvi", () => new HealthPage()),
             new("db", "Baza va zaxira", "database", "sys.backup|sys.settings", "Hajm, prognoz, zaxira nusxalar", () => new DbPage()),
