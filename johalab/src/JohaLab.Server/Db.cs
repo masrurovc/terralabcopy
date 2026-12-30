@@ -38,7 +38,7 @@ public sealed class Db : IDisposable
             else foreach (var c in t.Cols.Where(c => !have.Contains(c.Name))) x.X($"ALTER TABLE {t.Name} ADD COLUMN \"{c.Name}\" {c.Sql}{Def(c)}");
             foreach (var i in t.Ix) { bool u = i.StartsWith("u:"); var ic = u ? i[2..] : i; x.X($"CREATE {(u ? "UNIQUE " : "")}INDEX IF NOT EXISTS ix_{t.Name}_{ic.Replace(',', '_')} ON {t.Name}({ic})"); }
         }
-        x.X("CREATE INDEX IF NOT EXISTS ix_oi_work ON order_items(status,order_id) WHERE status<6"); x.X("CREATE INDEX IF NOT EXISTS ix_smp_open ON samples(status,at) WHERE status<4");
+        x.X("CREATE INDEX IF NOT EXISTS ix_oi_work ON order_items(status,order_id) WHERE status<6"); x.X("CREATE INDEX IF NOT EXISTS ix_smp_open ON samples(status,at) WHERE status<4"); x.X("CREATE INDEX IF NOT EXISTS ix_oi_done ON order_items(COALESCE(clin_at,tech_at))");
         return 0;
     });
     static string Def(Col c) => c.Def == null ? "" : c.Sql == "TEXT" ? $" DEFAULT '{c.Def.Replace("'", "''")}'" : $" DEFAULT {c.Def}";

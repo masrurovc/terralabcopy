@@ -86,9 +86,10 @@ public sealed class BlankPane : UserControl
     public BlankPane() { no.TextAlignment = TextAlignment.Center; no.Margin = new(20, 60); sv = new ScrollViewer { Content = new Panel { Children = { no, pages } }, HorizontalScrollBarVisibility = Avalonia.Controls.Primitives.ScrollBarVisibility.Disabled }.Res(ScrollViewer.BackgroundProperty, "Tray"); Content = new Border { Child = sv, CornerRadius = new(4), ClipToBounds = true }.Ln("Line", new Thickness(1)); sv.SizeChanged += (_, _) => Fit(); }
     void Fit() { double w = Math.Max(120, sv.Bounds.Width - 44); foreach (var b in pages.Children.OfType<Border>()) if (b.Child is Image i && i.Source is { } s) { i.Width = w; i.Height = w * s.Size.Height / s.Size.Width; } }
     public void Text(string t) { ver++; doc = null; pages.Children.Clear(); no.Text = Tr.T(t); no.IsVisible = true; }
-    public async Task Show(Rec layout, Rec data)
+    public Task Show(Rec layout, Rec data) => Show(() => new() { Docs.Blank(layout, data) });
+    public async Task Show(Func<List<Doc>> make)
     {
-        int me = ++ver; double z = Math.Clamp(sv.Bounds.Width * (TopLevel.GetTopLevel(this)?.RenderScaling ?? 1) / 595 * 72 * 1.25, 90, 190); var (d, L) = await Task.Run(() => { var d = Docs.Blank(layout, data); d.End(); return (d, Enumerable.Range(0, d.Pages.Count).Select(i => Printer.Img(d, i, z)).ToList()); }); if (me != ver) return; bool first = pages.Children.Count == 0; doc = d; pw = d.W; no.IsVisible = false; pages.Children.Clear(); foreach (var b in L) pages.Children.Add(new Border { BoxShadow = BoxShadows.Parse("0 1 5 0 #22000A30"), HorizontalAlignment = HorizontalAlignment.Center, Child = new Image { Source = b } }); Fit(); if (first) Anim.Enter(pages, 0, 8);
+        int me = ++ver; double z = Math.Clamp(sv.Bounds.Width * (TopLevel.GetTopLevel(this)?.RenderScaling ?? 1) / 595 * 72 * 1.25, 90, 190); var (d, L) = await Task.Run(() => { var D = make(); foreach (var x in D) x.End(); return (D[0], D.SelectMany(x => Enumerable.Range(0, x.Pages.Count).Select(i => Printer.Img(x, i, z))).ToList()); }); if (me != ver) return; bool first = pages.Children.Count == 0; doc = d; pw = d.W; no.IsVisible = false; pages.Children.Clear(); foreach (var b in L) pages.Children.Add(new Border { BoxShadow = BoxShadows.Parse("0 1 5 0 #22000A30"), HorizontalAlignment = HorizontalAlignment.Center, Child = new Image { Source = b } }); Fit(); if (first) Anim.Enter(pages, 0, 8);
     }
 }
 

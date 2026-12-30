@@ -18,6 +18,12 @@ public sealed class Doc : IDisposable
         using (var d = SKDocument.CreatePdf(ms, new SKDocumentPdfMetadata { Title = title, Creator = "JohaLAB", RasterDpi = 300, EncodingQuality = 92 })) { foreach (var p in Pages) { var c = d.BeginPage(W, H); c.DrawPicture(p); d.EndPage(); } d.Close(); }
         return ms.ToArray();
     }
+    /// <summary>Bir nechta hujjatni bitta PDF ga yig'ish: har bet o'z o'lchamida qoladi.</summary>
+    public static byte[] Join(string title, IEnumerable<Doc> docs)
+    {
+        using var ms = new MemoryStream(); using (var d = SKDocument.CreatePdf(ms, new SKDocumentPdfMetadata { Title = title, Creator = "JohaLAB", RasterDpi = 300, EncodingQuality = 92 })) { foreach (var x in docs) { x.End(); foreach (var p in x.Pages) { var c = d.BeginPage(x.W, x.H); c.DrawPicture(p); d.EndPage(); } } d.Close(); }
+        return ms.ToArray();
+    }
     public SKBitmap Bitmap(int page, double dpi) { End(); float k = (float)(dpi / 72); var b = new SKBitmap(Math.Max(1, (int)Math.Round(W * k)), Math.Max(1, (int)Math.Round(H * k)), SKColorType.Bgra8888, SKAlphaType.Premul); using var c = new SKCanvas(b); c.Clear(SKColors.White); c.Scale(k); c.DrawPicture(Pages[page]); c.Flush(); return b; }
     public byte[] Png(int page, double dpi) { using var b = Bitmap(page, dpi); using var i = SKImage.FromBitmap(b); using var d = i.Encode(SKEncodedImageFormat.Png, 100); return d.ToArray(); }
     public void Dispose() { End(); foreach (var p in Pages) p.Dispose(); }
@@ -32,7 +38,14 @@ public static partial class Docs
 
     public static SKPaint P(SKTypeface f, double size, SKColor c, SKTextAlign a = SKTextAlign.Left) => new() { Typeface = f, TextSize = (float)size, Color = c, IsAntialias = true, TextAlign = a, SubpixelText = true };
     public static float Tw(string s, SKTypeface f, double size) { using var p = P(f, size, SKColors.Black); return p.MeasureText(s); }
-    public static void T(SKCanvas c, string s, double x, double y, SKTypeface f, double size, SKColor col, SKTextAlign a = SKTextAlign.Left) { if (string.IsNullOrEmpty(s)) return; using var p = P(f, size, col, a); c.DrawText(s, (float)x, (float)y, p); }
+    public static void T(SKCanvas c, string s, double x, double y, SKTypeface f, double size, SKColor col, SKTextAlign a = SKTextAlign.Left) 
+    {
+        if (string.IsNullOrEmpty(s)) return; int k = s.IndexOf("10^", StringComparison.Ordinal); if (k >= 0 && k + 3 < s.Length && (char.IsDigit(s[k + 3]) || s[k + 3] == '-')) // daraja: 10^9 yozuvi ustki raqam bilan chiqadi
+        {
+            int e = k + 4; while (e < s.Length && char.IsDigit(s[e])) e++; string h = s[..(k + 2)], up = s[(k + 3)..e], t = s[e..]; double us = size * .68, wh = Tw(h, f, size), wu = Tw(up, f, us) + size * .04, w = wh + wu + Tw(t, f, size); x -= a == SKTextAlign.Center ? w / 2 : a == SKTextAlign.Right ? w : 0; T(c, h, x, y, f, size, col); T(c, up, x + wh + size * .02, y - size * .36, f, us, col); T(c, t, x + wh + wu, y, f, size, col); return;
+        }
+        using var p = P(f, size, col, a); c.DrawText(s, (float)x, (float)y, p);
+    }
     public static List<string> Wrap(string s, SKTypeface f, double size, double w)
     {
         var res = new List<string>(); using var p = P(f, size, SKColors.Black);
