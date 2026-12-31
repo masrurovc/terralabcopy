@@ -200,7 +200,7 @@ public static class Fmt
         return b.ToString().Trim();
     }
     public static string Phone(string? s) { var d = new string((s ?? "").Where(char.IsDigit).ToArray()); return d.Length >= 9 ? d[^9..] : d; }
-    public static string PhoneNice(string? s) { var p = Phone(s); return p.Length == 9 ? $"+998 {p[..2]} {p[2..5]}-{p[5..7]}-{p[7..]}" : s ?? ""; }
+    public static string PhoneNice(string? s) { var p = Phone(s); return p.Length == 9 ? $"+998 {p[..2]} {p[2..5]} {p[5..7]} {p[7..]}" : s ?? ""; }
 }
 
 public sealed class JohaException(string message, string code = "err") : Exception(message) { public string Code { get; } = code; }

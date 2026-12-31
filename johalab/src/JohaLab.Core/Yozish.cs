@@ -13,4 +13,10 @@ public static class Yozish
     {
         var o = new System.Text.StringBuilder(); int part = 0; var cur = ""; foreach (var c in s) { if (char.IsAsciiDigit(c)) { if (part == 2 && cur.Length == 4) break; cur += c; if (part < 2 && cur.Length == 2) { o.Append(cur).Append('.'); part++; cur = ""; } } else if (c is '.' or ',' or '/' or '-' or ' ' && cur != "" && part < 2) { o.Append(cur.PadLeft(2, '0')).Append('.'); part++; cur = ""; } } return o.Append(cur).ToString();
     }
+    /// <summary>Telefon +998 xx xxx xx xx ko'rinishida: raqam qanday terilsa ham (901234567, 998901234567, 90 123-45-67) o'zi joylashadi. Chet el raqami (+7, +82) va bir nechta raqam yozilgan matnga tegilmaydi.</summary>
+    public static string Telefon(string? s)
+    {
+        s = (s ?? "").TrimStart(); if (s == "") return ""; if (s.Any(c => char.IsLetter(c) || c is ',' or ';' or '/')) return s; var d = new string(s.Where(char.IsAsciiDigit).ToArray()); if (s[0] == '+') { if (d.Length < 3 && "998".StartsWith(d)) return "+" + d; if (!d.StartsWith("998")) return "+" + d[..Math.Min(d.Length, 15)]; d = d[3..]; } else if (d.Length > 9 && d.StartsWith("998")) d = d[3..]; else if (d.Length == 10 && d[0] == '8') d = d[1..];
+        if (d.Length > 9 && d.StartsWith("998")) d = d[3..]; if (d.Length > 9) d = d[..9]; if (d == "") return s[0] == '+' ? "+998 " : ""; var o = "+998 " + d[..Math.Min(2, d.Length)]; if (d.Length > 2) o += " " + d[2..Math.Min(5, d.Length)]; if (d.Length > 5) o += " " + d[5..Math.Min(7, d.Length)]; if (d.Length > 7) o += " " + d[7..]; return o;
+    }
 }

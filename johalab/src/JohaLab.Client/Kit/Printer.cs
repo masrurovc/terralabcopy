@@ -108,12 +108,12 @@ public static class Printer
     /// <summary>Hujjatni ichki ko'ruvchida ochadi: kattalashtirish, qidirish, chop etish, PDF saqlash.</summary>
     public static async Task Preview(Doc d, string kind, string title, Func<Task>? printed = null, Func<string, Task<Doc>>? lang = null, Func<Task>? send = null)
     {
-        d.End(); var v = new PdfView { Kind = Norm(kind), Name_ = title, Printed = printed, Lang = lang == null ? null : async k => { var x = await lang(k); return x.Pdf(title); }, SendTo = send }; await v.Load(d.Pdf(title)); var w = new Dlg(title, v, Norm(kind) is "blank" or "report" ? 980 : 620, 860, 0, "file-text"); v.Host = w; await w.Open();
+        d.End(); var v = new PdfView { Kind = Norm(kind), Name_ = title, Printed = printed, Lang = lang == null ? null : async k => { var x = await lang(k); return x.Pdf(title); }, SendTo = send }; var pdf = d.Pdf(title); bool big = Norm(kind) is "blank" or "report"; await PdfWin.Open("pdf:" + kind + title, title, v, () => Task.FromResult(pdf), true, big ? 900 : 560, 700);
     }
     /// <summary>Rasmni bitta sahifali hujjatga aylantiradi: ko'rish va chop etish uchun.</summary>
     public static Doc? OfImage(byte[] b) { using var i = SkiaSharp.SKBitmap.Decode(b); if (i == null) return null; double k = Math.Min(190.0 / i.Width, 277.0 / i.Height), w = Math.Min(k, 25.4 / 96); var d = new Doc(i.Width * w + 10, i.Height * w + 10); d.Begin(); d.C.DrawBitmap(i, new SkiaSharp.SKRect((float)(5 * Doc.Mm), (float)(5 * Doc.Mm), (float)(d.W - 5 * Doc.Mm), (float)(d.H - 5 * Doc.Mm)), new SkiaSharp.SKPaint { FilterQuality = SkiaSharp.SKFilterQuality.High }); d.End(); return d; }
     /// <summary>Tayyor PDF faylni ochadi (biriktirilgan hujjat, eski natija).</summary>
-    public static async Task Open(byte[] pdf, string title, string kind = "blank") { var v = new PdfView { Kind = Norm(kind), Name_ = title }; await v.Load(pdf); var w = new Dlg(title, v, 980, 860, 0, "file-text"); v.Host = w; await w.Open(); }
+    public static async Task Open(byte[] pdf, string title, string kind = "blank") => await PdfWin.Open("pdf:" + title, title, new PdfView { Kind = Norm(kind), Name_ = title }, () => Task.FromResult(pdf));
     static ScrollViewer Bgs(this ScrollViewer s, string k) => s.Res(ScrollViewer.BackgroundProperty, k);
     static readonly char[] BadCh = Path.GetInvalidFileNameChars().Concat("/\\:*?\"<>|").Distinct().ToArray();
     public static async Task SaveAs(byte[] b, string name) { name = string.Concat(name.Select(c => BadCh.Contains(c) ? '_' : c)); var top = Shell.Me ?? throw new JohaException("Oyna yo'q"); var f = await top.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions { SuggestedFileName = name, DefaultExtension = Path.GetExtension(name).TrimStart('.') }); if (f == null) return; await using var s = await f.OpenWriteAsync(); s.SetLength(0); await s.WriteAsync(b); Shell.Say(Tr.T("Saqlandi: ") + f.Name); }

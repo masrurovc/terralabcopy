@@ -27,6 +27,15 @@
   <Style Selector="Button.flat"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Padding" Value="8,0"/></Style>
   <Style Selector="Button.flat:pointerover /template/ ContentPresenter"><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Background" Value="{DynamicResource Hover}"/></Style>
   <Style Selector="Button.flat:disabled /template/ ContentPresenter"><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Background" Value="Transparent"/></Style>
+  <Style Selector="Button.rib"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="CornerRadius" Value="4"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Style>
+  <Style Selector="Button.rib:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Sel}"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/></Style>
+  <Style Selector="Button.rib:disabled /template/ ContentPresenter"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderBrush" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource Ink3}"/></Style>
+  <Style Selector="Button.rib:disabled"><Setter Property="Opacity" Value=".5"/></Style>
+  <Style Selector="Button.ribbig"><Setter Property="Foreground" Value="{DynamicResource AccentDeep}"/></Style>
+  <Style Selector="Button.ribgo"><Setter Property="Background" Value="{DynamicResource Go}"/><Setter Property="Foreground" Value="White"/></Style>
+  <Style Selector="Button.ribgo:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource AccentHover}"/><Setter Property="Foreground" Value="White"/></Style>
+  <Style Selector="Button.ribgo:disabled /template/ ContentPresenter"><Setter Property="Background" Value="{DynamicResource Tray}"/><Setter Property="Foreground" Value="{DynamicResource Ink3}"/></Style>
+  <Style Selector="Button.wx:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="#D3203F"/><Setter Property="BorderBrush" Value="#D3203F"/><Setter Property="Foreground" Value="White"/></Style>
   <Style Selector="Button.link"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Padding" Value="0"/><Setter Property="Height" Value="22"/><Setter Property="Foreground" Value="{DynamicResource AccentDeep}"/></Style>
   <Style Selector="Button.link:pointerover /template/ ContentPresenter"><Setter Property="Background" Value="Transparent"/><Setter Property="Foreground" Value="{DynamicResource Accent}"/></Style>
   <Style Selector="Button.chrome"><Setter Property="Background" Value="Transparent"/><Setter Property="BorderThickness" Value="0"/><Setter Property="Foreground" Value="{DynamicResource NavInk}"/><Setter Property="CornerRadius" Value="0"/><Setter Property="Height" Value="44"/><Setter Property="Padding" Value="12,0"/><Setter Property="Focusable" Value="False"/></Style>

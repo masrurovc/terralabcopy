@@ -27,8 +27,8 @@ public static class Registry
     {
         new("Qabul", "clipboard-list", new Item[] {
             new("neworder", "Yangi buyurtma", "clipboard-plus", "ord.new", "Bemorni toping yoki yozing, tahlillarni belgilang va saqlang. Chek o'zi chiqadi", () => new NewOrder()),
-            new("orders", "Buyurtmalar", "clipboard-list", "ord.view", "Yozilgan buyurtmalar: holati, cheki va yorlig'i", () => new Orders()),
-            new("patients", "Bemorlar", "users-round", "pat.view", "Bemorni toping: tarixi, natijalari, ma'lumotini tuzatish", () => new Patients()),
+            new("orders", "Bemorlar ro'yxati", "layout-list", "ord.view", "Ro'yxatga olinganlar: to'lovi, tahlillari va natijasi", () => new Orders()),
+            new("patients", "Bemor kartalari", "users-round", "pat.view", "Butun baza: kartani toping, tarixini ko'ring, ma'lumotini tuzating", () => new Patients()),
             new("appt", "Vaqtga yozish", "calendar-clock", "cl.appt", "Shifokor va xonalarga yozish", () => new ApptPage()),
             new("calls", "Qo'ng'iroqlar", "phone-call", "cl.appt|ord.new", "Kelgan va javobsiz qo'ng'iroqlar", () => new CallsPage()) }),
         new("Kassa", "wallet", new Item[] {

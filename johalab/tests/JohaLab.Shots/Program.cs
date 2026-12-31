@@ -9,7 +9,7 @@ Dispatcher.UIThread.Post(async () => { try { App.Theme(A(3, "Light")); if (Envir
 var lf = Path.Combine(Cfg.Dir, "xato.log"); if (File.Exists(lf)) { Console.WriteLine("---- xato.log ----\n" + string.Join("\n", File.ReadAllText(lf).Split("\n\n").Select(x => string.Join("\n", x.Split('\n').Take(6))).Distinct().Take(12))); } Console.WriteLine(bad == 0 ? "xatosiz" : bad + " ta xato"); return bad;
 
 async Task Settle(int ms = 350) { await Task.Delay(ms); AvaloniaHeadlessPlatform.ForceRenderTimerTick(3); await Task.Delay(20); }
-void Shot(Window w, string name) { AvaloniaHeadlessPlatform.ForceRenderTimerTick(2); var f = w.CaptureRenderedFrame(); f?.Save(Path.Combine(dir, name + ".png")); }
+void Shot(Visual v, string name) { AvaloniaHeadlessPlatform.ForceRenderTimerTick(2); var f = (v as Window ?? (Window)TopLevel.GetTopLevel(v)!).CaptureRenderedFrame(); f?.Save(Path.Combine(dir, name + ".png")); }
 async Task Script()
 {
     Net.Connect(args[0]); if (keys.Contains("login")) { var l = new Login(); l.Show(); await Settle(2600); Shot(l, "login-topildi"); void Do(string m, params object?[] p) => typeof(Login).GetMethod(m, System.Reflection.BindingFlags.NonPublic | System.Reflection.BindingFlags.Instance)!.Invoke(l, p); Do("Busy", "Simli va Wi-Fi tarmoqda qidirilmoqda"); await Settle(200); Shot(l, "login-qidiruv"); Do("Ask", true); await Settle(300); Shot(l, "login-qolda"); l.Close(); if (keys.Length == 1) return; }
