@@ -98,7 +98,12 @@ public static class OrderApi
     static bool Fits(Cx x, Cat cat, Rec s, Rec t) { var k = cat.Conts.GetValueOrDefault(s.L("container_id")); if (k == null) return true; var cur = x.Ids("SELECT test_id FROM order_items WHERE sample_id=? AND status<8", s.L("id")); int mx = k.I("max_tests"); if (mx > 0 && cur.Count >= mx) return false; double cap = k.D("volume") - k.D("dead"), used = cur.Sum(i => cat.Tests.GetValueOrDefault(i)?.D("min_vol") ?? 0); return cap <= 0 || used + t.D("min_vol") <= cap + 1e-9; }
     public static void Recalc(Ctx c, long id, Rec? a = null)
     {
-        var x = c.X; var o = x.Must("orders", id); long tot = x.L("SELECT COALESCE(SUM(price),0) FROM order_items WHERE order_id=? AND status NOT IN(8,9)", id); double pct = o.D("disc_pct"); long disc; if (a != null) { a["patient_id"] = o.L("patient_id"); (pct, _) = DiscPct(c, a, tot); disc = a.L("disc_sum") > 0 ? Math.Min(tot, a.L("disc_sum")) : (long)Math.Round(tot * pct / 100); if (a.L("disc_sum") > 0) c.Need("ord.discount"); } else disc = pct > 0 ? (long)Math.Round(tot * pct / 100) : Math.Min(tot, o.L("disc") - o.L("wo")); disc = Math.Min(tot, disc + o.L("wo"));
+        var x = c.X; var o = x.Must("orders", id); long tot = x.L("SELECT COALESCE(SUM(price),0) FROM order_items WHERE order_id=? AND status NOT IN(8,9)", id); double pct = o.D("disc_pct"); long disc; if (a != null)
+        {
+            // qo'lda berilgan chegirma buyurtma tahrirlanganda yo'qolmaydi: saqlangan foiz o'zi hisoblanadigandan katta bo'lsa, u qo'lda berilgan
+            double had = o.D("disc_pct"); long sum = a.L("disc_sum"), old = had <= 0 ? Math.Max(0, o.L("disc") - o.L("wo")) : 0; double was = 0; if (a.D("disc_pct") <= 0 && sum <= 0) { var b = new Rec(o); b.Remove("disc_pct"); (was, _) = DiscPct(c, b, tot); } a["patient_id"] = o.L("patient_id"); (pct, _) = DiscPct(c, a, tot); bool keep = a.D("disc_pct") <= 0 && sum <= 0; if (keep && had > was + .001) pct = Math.Max(pct, had);
+            disc = sum > 0 ? Math.Min(tot, sum) : Math.Max((long)Math.Round(tot * pct / 100), keep ? Math.Min(tot, old) : 0); if (sum > 0) c.Need("ord.discount");
+        } else disc = pct > 0 ? (long)Math.Round(tot * pct / 100) : Math.Min(tot, o.L("disc") - o.L("wo")); disc = Math.Min(tot, disc + o.L("wo"));
         long paid = x.L("SELECT COALESCE(SUM(amount),0) FROM payments WHERE order_id=? AND kind IN(0,1)", id); long due = x.L("SELECT COALESCE(MAX(due_at),0) FROM order_items WHERE order_id=? AND status<8", id); x.X("UPDATE orders SET total=?,disc=?,disc_pct=?,paid=?,due_at=? WHERE id=?", tot, disc, pct, paid, due, id); State(c, id);
     }
     /// <summary>Buyurtma holati tahlillari holatidan kelib chiqadi.</summary>
