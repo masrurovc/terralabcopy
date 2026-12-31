@@ -4205,3 +4205,184 @@ Qiymatga shtrix-kod raqami qo'shilib qolgan, natija yozilmadi. Qiymatni qaytadan
 Zaxira paroli noto'g'ri	Неверный пароль резервной копии	Wrong backup password
 Zaxira fayli buzuq yoki JohaLAB bazasi emas	Файл резервной копии повреждён или это не база JohaLAB	The backup file is damaged or is not a JohaLAB database
 Zaxira ochilmadi: parol noto'g'ri yoki fayl buzuq	Копия не открылась: неверный пароль или файл повреждён	The backup did not open: wrong password or damaged file
+To'lamagan	Не оплачено	Unpaid
+Oxirgi chek	Последний чек	Last receipt
+To'lovni olish	Принять оплату	Take payment
+Kassa: bemorlar	Касса: пациенты	Cash desk: patients
+Kassadan chiqqan pulni yozadi	Записывает расход из кассы	Records money taken out of the till
+Qachon, qancha va kim pul olgani	Когда, сколько и кто принял	When, how much and who took the money
+Bu smenada hali to'lov olinmagan	В этой смене оплат ещё не было	No payments in this shift yet
+Bemor to'lovidan tashqari kirgan pul	Поступление кроме оплат пациентов	Money received other than patient payments
+Pulni boshqa kassa yoki seyfga o'tkazadi	Переносит деньги в другую кассу или сейф	Moves money to another till or the safe
+Bemorning hamma kelishlaridagi tahlillari	Анализы пациента за все визиты	The patient's tests from every visit
+Tahlillar, namunalar, to'lovlar va tarixi	Анализы, образцы, оплаты и история	Tests, samples, payments and history
+Kassadagi naqdni sanab, smenani boshlaydi	Считаете наличные в кассе и начинаете смену	Count the cash in the till and start the shift
+Smena yopilmasdan hozirgacha bo'lgan hisob	Отчёт на текущий момент без закрытия смены	Report so far without closing the shift
+Pulni sanab, smenani yopadi va Z hisobot chiqaradi	Считаете деньги, закрываете смену и печатаете Z-отчёт	Count the money, close the shift and print the Z report
+Payme yoki Click hisobini bemor telefoniga yuboradi	Отправляет счёт Payme или Click на телефон пациента	Sends a Payme or Click bill to the patient's phone
+chekdagi QR kod hozircha faqat laboratoriya ichida ishlaydi	QR-код на чеке пока работает только внутри лаборатории	the QR code on the receipt works only inside the laboratory for now
+Shu smenada oxirgi pul olingan bemorning chekini qayta ochadi	Снова открывает чек последнего оплатившего в этой смене	Reopens the receipt of the last patient who paid in this shift
+Tanlangan bemor chekini ko'rsatadi, qaytadan chiqarish mumkin (F9)	Показывает чек выбранного пациента, можно напечатать снова (F9)	Shows the selected patient's receipt, can be printed again (F9)
+Bemor yo'q. Registratura yangi buyurtma yozsa, shu yerda darhol chiqadi.	Пациентов нет. Как только регистратура оформит заказ, он появится здесь.	No patients. New orders from reception appear here right away.
+Smena №{0} da olingan:   naqd {1}     karta {2}     o'tkazma va onlayn {3}	Принято в смене №{0}:   наличные {1}     карта {2}     перевод и онлайн {3}	Taken in shift №{0}:   cash {1}     card {2}     transfer and online {3}
+O'ngda tanlangan usul bilan to'liq summani qabul qiladi, To'landi cheki o'zi chiqadi (F10)	Принимает всю сумму выбранным справа способом, чек «Оплачено» печатается сам (F10)	Takes the full amount by the method chosen on the right, the Paid receipt prints by itself (F10)
+Bemor topshirgan tahlillar va narxlari kichik oynada: chiqqani yashil, chiqmagani qizil (Enter)	Анализы пациента и цены в отдельном окошке: готовые зелёные, неготовые красные (Enter)	The patient's tests and prices in a small window: ready is green, not ready is red (Enter)
+ismdan	по имени	from name
+Jins ism-familiyadan o'zi tanlandi. Noto'g'ri bo'lsa, o'zgartiring	Пол выбран по имени и фамилии. Если неверно, измените	Sex was chosen from the name. Change it if it is wrong
+(bo'sh)	(пусто)	(blank)
+Yashirish	Скрыть	Hide
+Chapga qotirish	Закрепить слева	Pin left
+O'ngga qotirish	Закрепить справа	Pin right
+O'sish tartibida	По возрастанию	Sort ascending
+Kamayish tartibida	По убыванию	Sort descending
+Chapdan bo'shatish	Открепить слева	Unpin left
+O'ngdan bo'shatish	Открепить справа	Unpin right
+Kengligini moslash	Подогнать ширину	Fit width
+Hamma filtrni tozalash	Снять все фильтры	Clear all filters
+Dastlabki holatga qaytarish	Вернуть исходный вид	Reset
+Ustunlarni dastlabki holatga qaytarish	Вернуть столбцы в исходный вид	Reset columns
+{0} ta qiymat, 300 tasi ko'rsatildi. Qidiring.	Значений: {0}, показано 300. Воспользуйтесь поиском.	{0} values, 300 shown. Use search.
+Ustun filtri bo'yicha hech narsa topilmadi. Sarlavhani o'ng tugma bilan bosib, filtrni tozalang.	По фильтру столбца ничего не найдено. Нажмите правой кнопкой на заголовок и снимите фильтр.	Nothing matches the column filter. Right-click the header and clear the filter.
+yangi buyurtma	новый заказ	new order
+bemor tahlillari	анализы пациента	patient's tests
+bemorni belgilash	отметить пациента	mark the patient
+probirka yorliqlari	этикетки пробирок	tube labels
+kichik oynani yopish	закрыть маленькое окно	close the small window
+bemorning barcha tahlillari	все анализы пациента	all of the patient's tests
+belgilash (birlashtirish uchun ikkita)	отметить (для объединения два)	mark (two to merge)
+bemor tahlillarini kichik oynada ochish	открыть анализы пациента в маленьком окне	open the patient's tests in a small window
+Ro'yxat	Список	List
+Tahlillari	Анализы	Tests
+To'lovlari	Оплаты	Payments
+To'lovlar:	Оплаты:	Payments:
+Yana yozish	Записать снова	New order again
+Excel faylga	В Excel	To Excel
+O'zgarishlari	Изменения	Changes
+Chek va yorliq	Чек и этикетка	Receipt and label
+O'zgarishlari:	Изменения:	Changes:
+Nusxalandi: {0}	Скопировано: {0}	Copied: {0}
+Telegramga ulash	Подключить Telegram	Connect Telegram
+Filtrni tozalash	Снять фильтр	Clear filter
+Telegramga ulash:	Подключение Telegram:	Connect Telegram:
+Buyurtmani tuzatish	Исправить заказ	Edit order
+Hammasini belgilash	Отметить всё	Mark all
+Telefonini nusxalash	Скопировать телефон	Copy phone
+Hali to'lov qilinmagan	Оплаты ещё не было	No payment yet
+Bemorning telefoni yozilmagan	Телефон пациента не указан	The patient has no phone number
+Bekor qilingan buyurtmani qaytaradi	Возвращает отменённый заказ	Restores a cancelled order
+Bu bemorda hali chiqqan natija yo'q	У этого пациента ещё нет готовых результатов	This patient has no ready results yet
+Tayyor natijasi bor bemorni tanlang	Выберите пациента с готовым результатом	Choose a patient with a ready result
+Buyurtmani sababi bilan bekor qiladi	Отменяет заказ с указанием причины	Cancels the order with a reason
+Ro'yxatni serverdan qayta o'qiydi (F5)	Заново загружает список с сервера (F5)	Reloads the list from the server (F5)
+Qidiruv va hamma filtrni olib tashlaydi	Убирает поиск и все фильтры	Clears the search and every filter
+To'langan pulni to'liq yoki qisman qaytaradi	Возвращает оплату полностью или частично	Refunds the payment in full or in part
+Ko'rinib turgan ro'yxatni qog'ozga chiqaradi	Печатает показанный список	Prints the list you see
+Tanlangan bemor natijasini PDF faylga saqlaydi	Сохраняет результат выбранного пациента в PDF	Saves the selected patient's result as PDF
+Naqd, karta, o'tkazma yoki aralash to'lov (F6)	Наличные, карта, перевод или смешанная оплата (F6)	Cash, card, transfer or split payment (F6)
+Shu buyurtmada kim, qachon nimani o'zgartirgani	Кто, когда и что изменил в этом заказе	Who changed what and when in this order
+Shu buyurtmaning natija kiritish oynasini ochadi	Открывает ввод результатов этого заказа	Opens result entry for this order
+Bemorning hamma ma'lumoti, buyurtmalari va tarixi	Все данные, заказы и история пациента	All of the patient's details, orders and history
+Buyurtmaga izoh: laborant va shifokor ham ko'radi	Примечание к заказу: видят и лаборант, и врач	Order note: the lab technician and the doctor see it too
+Yangi bemorni ro'yxatga olish oynasini ochadi (F2)	Открывает регистрацию нового пациента (F2)	Opens registration for a new patient (F2)
+Bu buyurtma uchun qachon, qancha va kim pul olgani	Когда, сколько и кто принял оплату по этому заказу	When, how much and who took payment for this order
+{0} ta bemor natijasi «{1}» printeriga yuboriladi.	Результаты пациентов ({0}) будут отправлены на принтер «{1}».	Results of {0} patients will be sent to printer “{1}”.
+Pul olinmaydi, natija beriladi, qarz yozilib turadi	Оплата не берётся, результат выдаётся, долг записан	No payment is taken, results are released and the debt stays recorded
+Buyurtmani shoshilinch qiladi yoki oddiyga qaytaradi	Делает заказ срочным или снова обычным	Makes the order urgent or normal again
+Qaysi probirkalarga yorliq chiqishini tanlaysiz (F8)	Выбираете, для каких пробирок печатать этикетки (F8)	Choose which tubes get a label (F8)
+Bemorning hamma kelishlaridagi tahlillari bitta ro'yxatda	Анализы пациента за все визиты одним списком	The patient's tests from every visit in one list
+Shifokor, tashkilot, shoshilinch belgisi, tashxis va izoh	Врач, организация, срочность, диагноз и примечание	Doctor, organisation, urgency, diagnosis and note
+To'liq bajarilmagan tahlillar bor: {0} tasi hali chiqmagan	Есть незавершённые анализы: ещё не готово {0}	Some tests are not finished: {0} not ready yet
+Namunalar, to'lovlar va o'zgarishlar tarixi bilan to'liq karta	Полная карточка с образцами, оплатами и историей изменений	Full card with samples, payments and change history
+Topshirgan tahlillari va qachon tayyor bo'lishi yozilgan qog'oz	Лист со сданными анализами и сроками готовности	A sheet with the tests taken and when they will be ready
+Shu buyurtmaga yana tahlil qo'shadi, summa o'zi qayta hisoblanadi	Добавляет анализы в этот заказ, сумма пересчитывается сама	Adds more tests to this order, the total is recalculated
+Ko'rinib turgan ro'yxatni «Jami» qatori bilan Excel faylga saqlaydi	Сохраняет показанный список со строкой «Итого» в Excel	Saves the list you see with the Total row to Excel
+Bemor telefonini xotiraga oladi, boshqa joyga Ctrl+V bilan qo'yiladi	Копирует телефон пациента, вставляется через Ctrl+V	Copies the patient's phone, paste it with Ctrl+V
+Ro'yxatdagi hammasini belgilaydi, yana bosilsa belgini oladi (Ctrl+A)	Отмечает всё в списке, повторное нажатие снимает отметки (Ctrl+A)	Marks everything in the list, press again to unmark (Ctrl+A)
+Bemor chekini va navbat talonini ko'rsatadi, qaytadan chiqarish mumkin (F9)	Показывает чек пациента и талон очереди, можно напечатать снова (F9)	Shows the patient's receipt and queue ticket, can be printed again (F9)
+Belgilangan bemorlar natijasini ketma-ket chop etadi, belgilanmasa tanlanganini	Печатает подряд результаты отмеченных пациентов, если отметок нет — выбранного	Prints results of the marked patients one after another, or the selected one if none are marked
+Shu bemorga yangi buyurtma ochadi: ma'lumoti tayyor turadi, faqat tahlil tanlanadi	Открывает новый заказ этому пациенту: данные уже заполнены, выбираете только анализы	Opens a new order for this patient: details are filled in, you only choose tests
+Ekranda QR kod chiqadi: bemor telefoni bilan skanerlasa, natijasi Telegramiga o'zi keladi	На экране появится QR-код: пациент сканирует его телефоном, и результат сам придёт в Telegram	Shows a QR code: the patient scans it with a phone and the result arrives in Telegram
+Bemor shu safar topshirgan tahlillar kichik oynada: chiqqani yashil, chiqmagani qizil (Enter)	Анализы этого визита в маленьком окне: готовые зелёные, неготовые красные (Enter)	Tests from this visit in a small window: ready is green, not ready is red (Enter)
+Qaysi ustunlar ko'rinishini tanlaydi. Sarlavhani sudrab joyini, chetidan tortib enini o'zgartirasiz	Выбор видимых столбцов. Перетащите заголовок, чтобы переставить, потяните за край, чтобы изменить ширину	Choose visible columns. Drag a header to move it, drag its edge to resize
+Chiqqan natijalarini JohaLAB ichidagi PDF oynasida ochadi. Bir qismini ko'rish uchun «Tahlillari»dan tanlang	Открывает готовые результаты в окне PDF внутри JohaLAB. Чтобы посмотреть часть, выберите их в «Анализы»	Opens ready results in a PDF window inside JohaLAB. To view only some, choose them under Tests
+Telegram bot hali ulanmagan. Administrator Sozlamalar oynasining «Natija yuborish» bo'limida bot kalitini yozsin	Telegram-бот ещё не подключён. Администратор должен указать ключ бота в Настройках, раздел «Отправка результатов»	The Telegram bot is not connected yet. The administrator must enter the bot key in Settings, Sending results
+Bemor telefon kamerasi bilan kodni skanerlaydi va Start tugmasini bosadi. Natija tayyor bo'lishi bilan o'zi boradi.	Пациент сканирует код камерой телефона и нажимает Start. Результат придёт сам, как только будет готов.	The patient scans the code with the phone camera and presses Start. The result arrives as soon as it is ready.
+To'lagan	Оплатил	Paid
+{0} tayyor	готово: {0}	{0} ready
+To'lov holati	Статус оплаты	Payment status
+To'lashi kerak	К оплате	Amount due
+Qisman to'langan	Оплачено частично	Partly paid
+{0} / {1} to'langan	оплачено {0} / {1}	{0} / {1} paid
+Ism, telefon, raqam yoki shtrix-kod	Имя, телефон, номер или штрихкод	Name, phone, number or barcode
+Bu davrda bemor yo'q. Yangi bemorni yozish uchun F2 bosing.	За этот период пациентов нет. Нажмите F2, чтобы записать нового.	No patients in this period. Press F2 to register a new one.
+Narxi	Цена	Price
+Chiqqan	Готово	Ready
+Natija:	Результат:	Result:
+Reja: {0}	План: {0}	Due: {0}
+Hammasini	Все	All
+Topshirgan	Сдано	Taken
+Tahlillari:	Анализы:	Tests:
+Natija tili	Язык результата	Result language
+{0} ta tahlil	анализов: {0}	{0} tests
+Chiqqanlarini	Готовые	Ready ones
+Natijani ko'rish	Просмотр результата	View result
+{0} / {1} chiqqan	готово {0} / {1}	{0} / {1} ready
+Barcha tahlillari:	Все анализы:	All tests:
+Hamma natija tayyor	Все результаты готовы	All results are ready
+To'lov tugallanmagan	Оплата не завершена	Payment is not complete
+Bu bemorda tahlil yo'q	У этого пациента нет анализов	This patient has no tests
+Ko'rsatiladigan natija yo'q	Нет результатов для показа	No result to show
+Hamma belgini olib tashlaydi	Снимает все отметки	Clears all marks
+Natijasi hali chiqmagan: {0}	Результат ещё не готов: {0}	Result not ready yet: {0}
+{0} ta tahlildan {1} tasi tayyor	Готово {1} из {0} анализов	{1} of {0} tests are ready
+To'liq bajarilmagan tahlillar bor	Есть незавершённые анализы	Some tests are not finished
+PDF qaysi tilda chiqishini tanlaydi	Выбор языка PDF	Choose the PDF language
+Qaysi ustunlar ko'rinishini tanlaydi	Выбор видимых столбцов	Choose visible columns
+Ma'lumotnoma: topshirilgan tahlillar	Справка: сданные анализы	Statement: tests taken
+Ro'yxatdagi hamma tahlilni belgilaydi	Отмечает все анализы в списке	Marks every test in the list
+Probirka yorliqlarini tanlab chiqaradi	Печатает выбранные этикетки пробирок	Prints the tube labels you choose
+Natijasi chiqqan hamma tahlilni belgilaydi	Отмечает все анализы с готовым результатом	Marks every test with a ready result
+{0} ta natija ochildi. Hali chiqmagan: {1}	Открыто результатов: {0}. Ещё не готовы: {1}	{0} results opened. Not ready yet: {1}
+Shu ko'rsatkichning oldingi natijalari grafikda	Прошлые результаты этого показателя на графике	Previous results of this item on a chart
+Belgilangan natijalarni bitta PDF faylga saqlaydi	Сохраняет отмеченные результаты в один PDF	Saves the marked results as one PDF
+Natijani bemorning Telegrami, SMS yoki pochtasiga yuboradi	Отправляет результат пациенту в Telegram, SMS или на почту	Sends the result to the patient's Telegram, SMS or e-mail
+Natija to'lovdan keyin beriladi. Bemorni kassaga yuboring.	Результат выдаётся после оплаты. Направьте пациента в кассу.	Results are released after payment. Send the patient to the cash desk.
+Bu xizmat uchun natija qog'ozi yo'q, bajarilgani belgilangan	Для этой услуги нет бланка результата, отмечено выполнение	This service has no result sheet, it is marked as done
+{0} ta natija chop etishga yuborildi, berildi deb belgilandi	На печать отправлено результатов: {0}, отмечены как выданные	{0} results sent to print and marked as issued
+Belgilangan natijalarni darhol natija printeriga yuboradi (F9)	Сразу отправляет отмеченные результаты на принтер результатов (F9)	Sends the marked results straight to the results printer (F9)
+Buyurtma tafsiloti: namunalar, to'lovlar va o'zgarishlar tarixi	Подробности заказа: образцы, оплаты и история изменений	Order details: samples, payments and change history
+{0} ta tahlildan hali birortasi tayyor emas. Eng kech tayyor bo'ladigan vaqt: {1}.	Из {0} анализов пока ни один не готов. Самый поздний срок: {1}.	None of {0} tests are ready yet. Latest due time: {1}.
+Topshirgan tahlillari, holati va qachon tayyor bo'lishi: bemorga berish uchun qog'oz	Сданные анализы, их статус и сроки: лист для пациента	Tests taken, their status and due times: a sheet for the patient
+Keraklisini belgilang va «Natijani ko'rish»ni bosing. Belgilanmasa, kursor turgan tahlil ochiladi.	Отметьте нужные и нажмите «Просмотр результата». Без отметок откроется анализ под курсором.	Mark the ones you need and press View result. With no marks, the test under the cursor opens.
+Belgilangan tahlillar natijasini PDF oynasida ochadi. Belgilanmasa, kursor turgani ochiladi (Enter)	Открывает отмеченные результаты в окне PDF. Без отметок — под курсором (Enter)	Opens the marked results in a PDF window. With no marks, the one under the cursor (Enter)
+{0} ta tahlildan {1} tasi tayyor. Yashil chiziqlilarini belgilab, hozir ko'rish va chop etish mumkin.	Готово {1} из {0} анализов. Отметьте строки с зелёной линией, их можно посмотреть и напечатать сейчас.	{1} of {0} tests are ready. Mark the rows with a green line to view and print them now.
+Baza	База	Database
+{0} bemor	пациентов: {0}	{0} patients
+{0} erkak	мужчин: {0}	{0} male
+Kelishlari	Визиты	Visits
+Xizmatlari	Услуги	Services
+Buyurtmalari	Заказы	Orders
+Oxirgi kelishi	Последний визит	Last visit
+Ro'yxatga olish	Регистрация	Register
+Barcha tahlillari	Все анализы	All tests
+Ma'lumotini tuzatish	Исправить данные	Edit details
+{0}: qo'ng'iroq qilinmoqda	{0}: идёт вызов	{0}: calling
+Buyurtmasiz yangi karta ochadi	Открывает новую карту без заказа	Opens a new card without an order
+Avval ro'yxatdan bemorni tanlang	Сначала выберите пациента в списке	Choose a patient in the list first
+Shu bemorga yangi buyurtma ochadi	Открывает новый заказ этому пациенту	Opens a new order for this patient
+Bemorning hamma buyurtmalari ro'yxati	Список всех заказов пациента	List of all of the patient's orders
+Bemorning hamma ma'lumoti va buyurtmalari	Все данные и заказы пациента	All of the patient's details and orders
+Ko'rsatkichlarning oldingi natijalari grafikda	Прошлые результаты показателей на графике	Previous results on a chart
+Ism, tug'ilgan sana, telefon va manzilni o'zgartirish	Изменить имя, дату рождения, телефон и адрес	Change name, date of birth, phone and address
+Boshqa dasturdagi bemorlar ro'yxatini bazaga qo'shadi	Добавляет в базу список пациентов из другой программы	Adds a patient list from another program to the database
+Natijalar bemorning ulangan Telegramiga boshqa bormaydi	Результаты больше не будут приходить в подключённый Telegram	Results will no longer go to the connected Telegram
+Bemorning raqamiga ichki telefoningizdan qo'ng'iroq qiladi	Звонит пациенту с вашего внутреннего телефона	Calls the patient from your extension
+Hamma kelishlarida topshirgan tahlillari: chiqqani yashil, chiqmagani qizil (Enter)	Анализы за все визиты: готовые зелёные, неготовые красные (Enter)	Tests from every visit: ready is green, not ready is red (Enter)
+Bir bemorga ikki karta ochilgan bo'lsa: ikkalasini belgilang, tarixi bitta kartaga yig'iladi	Если пациенту открыты две карты: отметьте обе, история соберётся в одной	If a patient has two cards: mark both, the history is merged into one
+Bemor kartalari	Карты пациентов	Patient cards
+Ro'yxatga olinganlar: to'lovi, tahlillari va natijasi	Зарегистрированные: оплата, анализы и результаты	Registered patients: payment, tests and results
+Butun baza: kartani toping, tarixini ko'ring, ma'lumotini tuzating	Вся база: найдите карту, посмотрите историю, исправьте данные	Whole database: find a card, see its history, edit details
+Tugmalarni nomi bilan ko'rsatish	Показывать кнопки с названиями	Show buttons with names
+Lentani yig'ish: faqat belgilar qoladi	Свернуть ленту: останутся только значки	Collapse the ribbon: icons only
+Ajratib olish	Отделить	Detach
+Ma'lumotnoma berish	Выдать справку	Give statement

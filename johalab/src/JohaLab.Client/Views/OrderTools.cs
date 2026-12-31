@@ -21,11 +21,13 @@ public sealed class OrderTools(View view, JGrid g, Func<Task> reload)
     public Ribbon Tests(Ribbon b) => b.Add("Tahlillar", "test-tubes",
         new Cmd("Tahlillari", "test-tubes", "Bemor shu safar topshirgan tahlillar kichik oynada: chiqqani yashil, chiqmagani qizil (Enter)", () => TestsWin.Open(Need().L("id"), 0, Fio(R!)), Has, true),
         new Cmd("Barcha tahlillari", "history", "Bemorning hamma kelishlaridagi tahlillari bitta ro'yxatda", () => TestsWin.Open(0, Need().L("patient_id"), Fio(R!)), Has),
+        Net.Can("ord.edit") ? new Cmd("Tahlil qo'shish", "list-plus", "Shu buyurtmaga yana tahlil qo'shadi, summa o'zi qayta hisoblanadi", () => Then(r => OrderCard.AddTests(r.L("id"))), Live) : null);
+
+    public Ribbon Order(Ribbon b) => b.Add("Buyurtma", "clipboard-list",
         new Cmd("Buyurtma kartasi", "clipboard-list", "Namunalar, to'lovlar va o'zgarishlar tarixi bilan to'liq karta", () => Then(r => OrderCard.Open(r.L("id"))), Has),
-        Net.Can("ord.edit") ? new Cmd("Tahlil qo'shish", "list-plus", "Shu buyurtmaga yana tahlil qo'shadi, summa o'zi qayta hisoblanadi", () => Then(r => OrderCard.AddTests(r.L("id"))), Live) : null,
         Net.Can("ord.edit") ? new Cmd("Buyurtmani tuzatish", "clipboard-pen", "Shifokor, tashkilot, shoshilinch belgisi, tashxis va izoh", () => Then(async r => await OrderCard.Edit(await Net.R("ord.get", "id", r.L("id")))), Live) : null,
-        Net.Can("ord.edit") ? new Cmd("Shoshilinch (CITO)", "zap", "Buyurtmani shoshilinch qiladi yoki oddiyga qaytaradi", () => Then(r => OrderCard.Patch(r.L("id"), "cito", !r.B("cito"))), Live) : null,
         Net.Can("ord.edit") ? new Cmd("Izoh yozish", "sticky-note", "Buyurtmaga izoh: laborant va shifokor ham ko'radi", () => Then(async r => { if (await Dlg.Text("Buyurtma izohi", Fio(r), r.S("note"), null, true, "Saqlash", false) is { } t) await OrderCard.Patch(r.L("id"), "note", t); }), Live) : null,
+        Net.Can("ord.edit") ? new Cmd("Shoshilinch (CITO)", "zap", "Buyurtmani shoshilinch qiladi yoki oddiyga qaytaradi", () => Then(r => OrderCard.Patch(r.L("id"), "cito", !r.B("cito"))), Live) : null,
         new Cmd("O'zgarishlari", "file-clock", "Shu buyurtmada kim, qachon nimani o'zgartirgani", () => Audit(Need()), Has),
         Net.Can("ord.cancel") ? new Cmd("Bekor qilish", "clipboard-x", "Buyurtmani sababi bilan bekor qiladi", () => Then(r => OrderCard.Cancel(r.L("id"))), Live, false, "bad") : null,
         Net.Can("ord.restore") ? new Cmd("Tiklash", "archive-restore", "Bekor qilingan buyurtmani qaytaradi", () => Then(r => Net.C("ord.restore", "id", r.L("id"))), () => R?.I("status") == 5) : null);
@@ -35,7 +37,7 @@ public sealed class OrderTools(View view, JGrid g, Func<Task> reload)
         Net.Can("res.print") ? new Cmd("Chop etish", "printer", "Belgilangan bemorlar natijasini ketma-ket chop etadi, belgilanmasa tanlanganini", Print, () => g.Marked.Count > 0 || Ready()) : null,
         can ? new Cmd("PDF saqlash", "file-down", "Tanlangan bemor natijasini PDF faylga saqlaydi", async () => { var r = Need(); await Printer.SaveAs(await Pdf(r, ""), $"{Tr.T("Natija")} {r.S("no")} {Fio(r)}.pdf"); }, Ready) : null,
         Net.Can("res.send") ? new Cmd("Yuborish", "send", "Natijani bemorning Telegrami, SMS yoki pochtasiga yuboradi", async () => Shell.Say(Tr.F($"{Val.L(await Net.C("send.order", "id", Need().L("id")))} ta manzilga navbatga qo'yildi")), Ready) : null,
-        new Cmd("Ma'lumotnoma", "file-text", "Topshirgan tahlillari va qachon tayyor bo'lishi yozilgan qog'oz", () => Info(Need()), Has),
+        new Cmd("Ma'lumotnoma berish", "file-text", "Topshirgan tahlillari va qachon tayyor bo'lishi yozilgan qog'oz", () => Info(Need()), Has),
         Net.Can("res.view") ? new Cmd("Dinamika", "trending-up", "Ko'rsatkichlarning oldingi natijalari grafikda", () => new Dlg("Natijalar dinamikasi", new Trend(Need().L("patient_id")) { Height = 520 }, 980).Open(), Has) : null,
         Net.Can("res.enter") ? new Cmd("Natija kiritish", "flask-conical", "Shu buyurtmaning natija kiritish oynasini ochadi", () => { long id = Need().L("id"); Shell.Go("results", v => ((Results)v).Focus(id)); }, Live) : null); }
 

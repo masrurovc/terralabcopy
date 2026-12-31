@@ -58,7 +58,7 @@ public sealed class JGrid : Grid
     int Next(int i, int d) { while (i >= 0 && i < view.Count && view[i] is string) i += d; return i < 0 || i >= view.Count ? -1 : i; }
     void SetSel(int i, bool scroll = true) { if (view.Count == 0) return; int d = i < sel ? -1 : 1; i = Next(Math.Clamp(i, 0, view.Count - 1), d); if (i < 0) i = Next(Math.Clamp(sel, 0, view.Count - 1), 1); if (i < 0) return; bool ch = i != sel; sel = i; if (scroll) Show(i); face.InvalidateVisual(); if (ch) Pick?.Invoke(Current); }
     double TotH => Total != null ? RowH : Foot ? FH : 0; double FH => Math.Min(FootH, RowH + 4); double BodyH => Math.Max(0, face.Bounds.Height - (ShowHead ? HeadH : 0) - TotH); void Show(int i) { double y = i * RowH; if (y < oy) vs.Value = y; else if (y + RowH > oy + BodyH) vs.Value = y + RowH - BodyH; }
-    double ChkW => Checks ? 34 : 0; double NumW => Nums ? 42 : 0; double Lead => ChkW + NumW; double tw, pl, pr;
+    double ChkW => Checks ? 34 : 0; double jw; double NumW => !Nums ? 0 : !Foot || Checks ? 42 : jw > 0 ? jw : jw = Math.Max(42, Math.Ceiling(Dw.Ft(Tr.T("Jami"), Dw.Tb, 13, Brushes.Black).Width) + 18); double Lead => ChkW + NumW; double tw, pl, pr;
     /// <summary>Ko'rinadigan ustunlar ekrandagi tartibda: chapga qotirilganlar, o'rtadagilar, o'ngga qotirilganlar.</summary>
     List<GCol> Vis() { var v = Cols.Where(c => !c.Hidden).ToList(); return v.Where(c => c.Eff == 'l').Concat(v.Where(c => c.Eff == '\0')).Concat(v.Where(c => c.Eff == 'r')).ToList(); }
     /// <summary>Oyna torayganda qotirilganlar joyni egallab olmaydi: oxirgilaridan boshlab vaqtincha bo'shatiladi, eng keraklilari ko'rinib qoladi.</summary>
