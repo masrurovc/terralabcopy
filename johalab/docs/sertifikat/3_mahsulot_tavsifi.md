@@ -1,10 +1,10 @@
-# JohaLAB 1.2.0: mahsulot tavsifi (ISO/IEC 25051 uchun)
+# JohaLAB 1.3.0: mahsulot tavsifi (ISO/IEC 25051 uchun)
 
 Bu matn sotib oluvchiga mahsulotni sinamasdan baholash imkonini beradi. Undagi har gap tekshiriladigan bo'lishi kerak, shuning uchun reklama iborasi yo'q.
 
 ## Belgilash
 
-Mahsulot: JohaLAB, versiya 1.2.0. Yetkazib beruvchi: Jahonbek Murodullayev. Kimga: klinik laboratoriya, poliklinika va kunduzgi statsionar. Tili: o'zbek (lotin va kirill), rus, ingliz. Blank: o'zbek, rus, ingliz.
+Mahsulot: JohaLAB, versiya 1.3.0. Yetkazib beruvchi: Jahonbek Murodullayev. Kimga: klinik laboratoriya, poliklinika va kunduzgi statsionar. Tili: o'zbek (lotin va kirill), rus, ingliz. Blank: o'zbek, rus, ingliz.
 
 ## Kerakli muhit
 

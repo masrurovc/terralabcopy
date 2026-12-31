@@ -1,8 +1,8 @@
-# JohaLAB 1.2.0: dastur tavsifi
+# JohaLAB 1.3.0: dastur tavsifi
 
 | | |
 |---|---|
-| Nomi, versiyasi | JohaLAB, 1.2.0 |
+| Nomi, versiyasi | JohaLAB, 1.3.0 |
 | Muallif va huquq egasi | Jahonbek Murodullayev |
 | Vazifasi | Laboratoriya va klinika ishini yuritish: buyurtma, namuna, natija, sifat nazorati, kassa, ombor, hisobot |
 | Turi | Mijoz-server, Windows ilovasi. Android uchun qo'shimcha ilova bor. Brauzerda ishlamaydi |

@@ -1,4 +1,4 @@
-# JohaLAB 1.2.0: axborot xavfsizligi tavsifi
+# JohaLAB 1.3.0: axborot xavfsizligi tavsifi
 
 Har chora yonida koddagi joyi va avtomatik sinovi ko'rsatilgan. Sinov nomi «—» bo'lsa, u ko'rib tekshirilgan, avtomatik sinovi yo'q.
 

@@ -36,7 +36,7 @@ Muallif: Jahonbek Murodullayev
   Analizator shu kompyuterga COM-port bilan ulangan bo'lsa, o'rnatishda tegishli katakni belgilang.
 
   Ko'p kompyuterga jim o'rnatish (administrator buyruq satrida):
-    JohaLAB-Setup-1.2.0.exe /S /TUR=mijoz /SERVER=192.168.1.10
+    JohaLAB-Setup-1.3.0.exe /S /TUR=mijoz /SERVER=192.168.1.10
 
 
 4. TAYYOR LOGIN VA PAROLLAR
@@ -108,23 +108,48 @@ Muallif: Jahonbek Murodullayev
   REGISTRATOR yozadi, pul olmaydi.
     Yangi buyurtma (F2): 1) bemor, 2) tahlillar, 3) tekshirish va saqlash (F10).
     Familiya, ism va sharif bosh harfi o'zi katta bo'ladi. Sanada faqat raqam teriladi (14031988),
-    nuqtalar o'zi qo'yiladi.
+    nuqtalar o'zi qo'yiladi. Telefon ham o'zi joylashadi: 901234567 yozilsa +998 90 123 45 67 bo'ladi.
+    Jins ism va familiyadan o'zi tanlanadi, yonida "ismdan" deb yoziladi. Noto'g'ri bo'lsa almashtiring,
+    shundan keyin dastur unga tegmaydi. Ism noaniq bo'lsa jins bo'sh qoladi, o'zingiz tanlaysiz.
     Tahlil qatorini bossangiz, faqat kursor qo'yiladi. Probel belgilaydi va pastga tushadi,
     belgilanganida yana Probel belgini oladi. Katakchani sichqoncha bilan bossa ham bo'ladi.
     Saqlangach to'lanadigan summa yozilgan chek o'zi chiqadi. Keyin probirka yorliqlari oynasi ochiladi:
     keraksizidan belgini olib, "Chop etish"ni bosing. Bemorni chek bilan kassaga yuboring.
+
+  BEMORLAR RO'YXATI (Qabul > Bemorlar ro'yxati). Bugun yozilgan hamma bemor shu yerda.
+    Uzun chiziq: yashil to'lagan, qizil to'lamagan, yarmi yashil bo'lsa bir qismini to'lagan.
+    Yonida to'lashi kerak bo'lgan summa, keyin to'lagani va qoldig'i.
+    Eng pastda "Jami" qatori doim turadi: nechta bemor, nechta tahlil, qancha to'langan va qancha qoldi.
+    Bemorni tanlab, "Tahlillari"ni bosing (yoki Enter). Kichik oynada topshirgan hamma tahlili chiqadi:
+    natijasi chiqqani yashil, chiqmagani qizil chiziq. Hammasi chiqmagan bo'lsa, tepada
+    "To'liq bajarilmagan tahlillar bor" deb yoziladi. Keraklilarini Probel bilan belgilang va
+    "Natijani ko'rish"ni bosing (printer ustida lupa): tanlanganlari PDF oynasida ochiladi.
+    "Chiqqanlarini" tugmasi tayyorlarini bir bosishda belgilaydi.
+    Bemor natija so'rab kelsa, lekin tayyor bo'lmasa: "Ma'lumotnoma berish" topshirgan tahlillari va
+    qachon tayyor bo'lishini qog'ozga chiqaradi.
+    Tepadagi tugma nima qilishini bilish uchun sichqonchani ustida ushlab turing, izohi chiqadi.
+    Xira tugma hozir ishlamaydi (masalan natija hali chiqmagan). Tor ekranda mayda tugmalar
+    yirigining yonidagi pastga belgisi ostida turadi.
+
+  JADVALLAR Excel'dagidek (hamma ro'yxatda bir xil).
+    Sarlavhani bossangiz saralaydi, sudrasangiz ustun joyi almashadi, chetidan tortsangiz eni o'zgaradi,
+    chetini ikki marta bossangiz matnga moslashadi. O'ng tugma: filtr, yashirish, chapga yoki o'ngga qotirish,
+    dastlabki holatga qaytarish. Qotirilgan ustun surilganda ham ekrandan ketmaydi.
+    Filtr qo'yilsa, "Jami" faqat ko'rinib turgan qatorlarni hisoblaydi.
+    Har xodimning ustunlari o'ziga saqlanadi.
 
   KASSIR pul oladi.
     Bemorni ro'yxatdan tanlang yoki chekidagi shtrix-kodni skanerlang. Naqd, karta yoki o'tkazma,
     "To'lovni qabul qilish" (F10). "To'landi" cheki QR kod bilan o'zi chiqadi.
     Bir qismi naqd, bir qismi karta bo'lsa "Aralash to'lov". Pul olinmay natija berilsin desangiz
     "Qarzga ruxsat" (kim ruxsat bergani yoziladi). Tahlil bekor qilinsa, qaytariladigan summa ham shu ro'yxatda chiqadi.
+    To'langach keyingi to'lamagan bemor o'zi tanlanadi. Ro'yxat tagida shu smenada olingan summa turadi.
     Ish boshida smenani oching, oxirida yoping.
 
   BEMOR chekdagi QR kodni telefonida skanerlaydi. Telegram bot ochiladi va o'zi ulanadi,
     telefon raqami so'ralmaydi. Natija tasdiqlanishi bilan botga o'zi keladi.
     To'lanmagan buyurtma natijasi yuborilmaydi va berilmaydi. Chek 30 kun va bitta Telegram hisobi uchun ishlaydi.
-    Chekni boshqa odam skanerlab qo'ygan bo'lsa: Bemorlar > bemor kartasi > "Telegramdan uzish".
+    Chekni boshqa odam skanerlab qo'ygan bo'lsa: Bemor kartalari > "Telegramdan uzish".
 
   LABORANT. Istalgan oynada probirkani pistolet bilan skanerlang: namuna o'zi qabul qilinadi,
     natijasi ochiladi va kursor birinchi bo'sh katakda turadi. Qiymatni yozing, Enter keyingisiga o'tadi.
@@ -145,8 +170,12 @@ Muallif: Jahonbek Murodullayev
   OYNALAR. Bo'limlar tepadagi menyuda, ochilgan oynalar uning tagidagi qatorda turadi.
     Har oyna Windows'dagidek: sarlavhasidan ushlab suriladi, chetidan tortib o'lchami o'zgaradi,
     tugmalari yig'ish, to'liq ochish va X. Chap yoki o'ng chetga olib borsangiz yarim ekranga joylashadi.
-    Qatordagi nomi bosilsa oldinga chiqadi, yana bosilsa yig'iladi. Pastga tortilsa alohida oyna bo'ladi
-    (ikkinchi monitor uchun). Qatorning o'ng chetidagi tugma: yonma-yon yoki ustma-ust joylash.
+    Qatordagi nomi bosilsa oldinga chiqadi, yana bosilsa yig'iladi. Pastga tortilsa ajraladi.
+    Ajratilgan oyna JohaLAB ichida qoladi, Windows'da alohida oyna ochilmaydi va dasturdan tashqariga chiqmaydi.
+    X bosilsa butunlay yopiladi. Yig'ilgan oyna pastda chap tomonda turadi: nomi va uch tugmasi
+    (qaytarish, to'liq ochish, yopish) bilan.
+    Qatorning o'ng chetidagi tugma: yonma-yon yoki ustma-ust joylash.
+    Faqat navbat tablosi alohida oynada ochiladi, chunki u kutish zalidagi televizorga chiqariladi.
 
   KLAVISHLAR. Istalgan oynada F1 bosing: shu oynaning klavishlari chiqadi.
     Hamma joyda    F2 yangi buyurtma, F3 qidiruv, F5 yangilash, F10 saqlash, Probel belgilash,
@@ -156,7 +185,8 @@ Muallif: Jahonbek Murodullayev
     Kassa          F10 to'lovni qabul qilish, F6 naqd, F2 karta, F9 chek
     Natija kiritish F4 jonli blank, F6 qidiruv, F7 leykoformula, F8 butun buyurtma, F9 tasdiqlash, F10 saqlash
     Natija berish  F9 chop etish, Ctrl+S PDF, Ctrl+F matn qidirish
-    Buyurtmalar    F8 yorliqlar, F9 chek
+    Bemorlar ro'yxati  Enter yoki F4 tahlillari, F6 to'lov olish (ruxsati borlarga), F8 yorliqlar, F9 chek
+    Bemor kartalari    Enter yoki F4 barcha tahlillari
     Shifokor       F4 keyingi bemor, F2 matnda keyingi bo'sh joy, F9 chop etish, F10 yakunlash
 
   Bemorga avtomatik xabar: Sozlash > Sozlamalar > Eslatmalar. Hammasi boshida o'chiq turadi.
@@ -241,7 +271,7 @@ Muallif: Jahonbek Murodullayev
 
 12. MOBIL ILOVA VA KABINET
 
-  Android ilovasi: JohaLAB-1.2.0.apk. Telefonga ko'chirib oching, "noma'lum manba"ga ruxsat bering.
+  Android ilovasi: JohaLAB-1.3.0.apk. Telefonga ko'chirib oching, "noma'lum manba"ga ruxsat bering.
   Uchta kirish turi bor:
     Bemor      telefon raqami va Telegram yoki SMS ga kelgan kod bilan: natija, PDF, dinamika, yozilish, narxlar.
     Shifokor   xuddi shunday: o'zi yo'llagan bemorlar va bonus hisobi.

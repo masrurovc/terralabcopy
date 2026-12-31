@@ -38,6 +38,10 @@
 - **Yangilanish.** `Upgrade.cs` bazani bir marta ko'taradi, oldin to'liq nusxa olinadi. Qo'lda o'zgartirilgan nom va narxlarga tegilmaydi.
 - **Zaxira server o'zgarishlar oqimidan yashaydi.** Har jadvalda trigger o'zgargan qatorni `repl_log` ga yozadi, zaxira 1–2 soniyada tortib oladi. Yozuv faqat bitta serverda bo'ladi: ikki tomonlama yozish natijalarda ziddiyat keltirgani uchun ataylab qilinmagan.
 - **Foydalanuvchi SQL si qutida ishlaydi.** Alohida faqat-o'qish ulanishi, SQLite ruxsat tekshiruvchisi parol va kalit ustunlarini yopadi, vaqt chegarasi bor.
+- **Hamma oyna bitta Windows oynasi ichida.** `Kit/Mdi.cs` (`Desk`, `Mdi`, `MiniBar`) oynalarni o'zi boshqaradi: chegaradan chiqarmaydi, yig'ilganini pastki chapga qo'yadi. Kichik oyna (`Shell.Sub`) ochgan oynasiga bog'langan, u yopilsa birga yopiladi. Muloqotlar ham (`Kit/Dlg.cs`) shu oyna ustida chiziladi. Alohida Windows oynasi faqat kirish ekrani, u yerdan ochilgan serversiz qabul va kutish zali tablosi uchun.
+- **Jadval bitta sinf.** Hamma ro'yxat `Kit/JGrid.cs`: qotirilgan ustun, qiymat filtri, «Jami» qatori va eksport bir joyda yozilgan. Ustun holati har xodimga alohida saqlanadi.
+- **Tugmalar bitta tavsifdan.** `Cmd` tugmaning nomi, belgisi, izohi, shartini saqlaydi; `Ribbon` ularni kenglikka moslab joylaydi. Bemorga oid amallar `Views/OrderTools.cs` da, ro'yxat, kassa va natija berish oynalari shundan oladi.
+- **Jins taxmini faqat yordam.** `Core/Jins.cs` sharif (qizi, o'g'li, -ovna, -ovich), ism va familiya oxiriga qaraydi, topolmasa shu bazadagi adashlaridan so'raydi. Belgilar bir-biriga zid bo'lsa, bo'sh qoldiradi: me'yor jinsga bog'liq.
 - **Til bitta faylda.** `Core/til.tsv`: o'zbekcha, ruscha, inglizcha. Kirill avtomatik o'giriladi. Bemor ismi va natija qiymati hech qachon tarjima qilinmaydi.
 - **Kabinet alohida huquqda.** Hamkor, shifokor va bemor seansi faqat `cab.*` amallarini chaqira oladi, qolgan hammasi serverda rad etiladi.
 - **Litsenziya imzolangan fayl.** Ochiq kalit dasturda, yopig'i muallifda. Muddat tugasa ham eski natijalar ochiq qoladi.

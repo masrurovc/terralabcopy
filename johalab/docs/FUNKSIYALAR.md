@@ -221,7 +221,7 @@ Oldingi versiyada (1.1.0) 144 bor, 16 qisman, 15 yo'q edi.
 | ADM-002 | Numeratorlar | bor |  |
 | ADM-003 | Standart qiymatlar, rang belgilari | bor |  |
 | ADM-004 | Bayram va ish kunlari | bor |  |
-| ADM-005 | Skin, shrift, MDI, til | bor | 5 rang to'plami, shrift, zichlik, 4 til. Ichki oynalar yig'iladi, suriladi, o'lchami o'zgaradi, yarim ekranga joylashadi, alohida oynaga chiqadi |
+| ADM-005 | Skin, shrift, MDI, til | bor | 5 rang to'plami, shrift, zichlik, 4 til. Ichki oynalar yig'iladi, suriladi, o'lchami o'zgaradi, yarim ekranga joylashadi. Ajratilgani ham JohaLAB ichida qoladi, yig'ilgani pastda chapda turadi |
 | ADM-006 | Ustunlarni sozlash | bor |  |
 | ADM-007 | Ko'p tilli interfeys va blank | bor | O'zbekcha (lotin, kirill), ruscha, inglizcha: 3800 matn. Ruscha va inglizchani tilshunos ko'rmagan |
 | ADM-008 | Qo'shimcha funksiyalar (SQL) | bor | Parametrli SQL so'rovlar, lavozim huquqi bilan, faqat o'qiydi |
@@ -240,8 +240,8 @@ Hammasi JohaLAB oynasi sifatida qaytadan yozilgan, web emas.
 | Klinikadagi bo'lim | JohaLAB'da | Qo'shilgani |
 |---|---|---|
 | Bosh sahifa, vazifalar | Bosh sahifa, Vazifalar | Bugungi oqim, e'tibor talab qiladigan ishlar |
-| Bemorlar | Bemorlar | Klinika tarixi: ko'rik, muolaja, operatsiya, yotish va eski arxiv bitta ro'yxatda; CSV dan yuklash |
-| Registratura | Yangi buyurtma, Buyurtmalar | Analizlar daraxti va turlari shu oynada qo'shiladi, tahrirlanadi, o'chiriladi; pasport skaneri |
+| Bemorlar | Bemor kartalari | Kelishlari, to'lagani va qarzi; klinika tarixi: ko'rik, muolaja, operatsiya, yotish va eski arxiv bitta ro'yxatda; CSV dan yuklash |
+| Registratura | Yangi buyurtma, Bemorlar ro'yxati | To'lov chizig'i, UZS summa, «Jami», 30 dan ortiq tugma; Analizlar daraxti va turlari shu oynada qo'shiladi, tahrirlanadi, o'chiriladi; pasport skaneri |
 | Vaqtga yozish | Vaqtga yozish | Xonalar ustuni, tanaffus, sudrab ko'chirish |
 | Shifokor qabuli, diagnostika | Shifokor qabuli, Diagnostika xonalari | Navbat, tablo, 238 ta bayon shabloni va tayyor ibora |
 | Namuna olish, jo'natma | Namuna olish va qabul qilish, Jo'natmalar | Olish usuli, shtativ arxivi |
@@ -272,6 +272,9 @@ TerraLab'da bular borligi ochiq manbalardan topilmagan. Bu TerraLab'da yo'q dega
 - Analizator xabarlari navbati va takrorni aniqlash
 - FHIR R5 ko'rinishida chiqarish, LOINC maydoni
 - CUSUM grafigi, Passing-Bablok va Bland-Altman solishtirish
+- Jadvallar Excel kabi: ustun suriladi, qotiriladi, qiymat bo'yicha filtrlanadi, «Jami» qatori doim ekranda
+- Bemor tahlillari kichik oynada: chiqqani yashil, chiqmagani qizil chiziq, tanlanganlari bitta PDF bo'lib ochiladi
+- Telefon raqami o'zi formatlanadi, jins ism-familiyadan tanlanadi (ziddiyat bo'lsa bo'sh qoladi)
 - Blank haqiqiyligini QR kod bilan tekshirish: bazadagi natija o'zgartirilsa kod mos kelmaydi
 - Printer yo'naltirish: har qog'oz turi hammaga, lavozimga, kompyuterga yoki xodimga alohida, boshqa kompyuterdagi printerga ham
 - Qog'ozlar muharriri: blank, chek, talon va yorliq elementi ekranda suriladi va kattalashtiriladi, reklama matni, rasm va QR qo'shiladi
@@ -284,7 +287,7 @@ TerraLab'da bular borligi ochiq manbalardan topilmagan. Bu TerraLab'da yo'q dega
 
 | Nima | Qanday | Natija |
 |---|---|---|
-| Hisob-kitob, qoidalar, ulanishlar | 1114 ta avtomatik sinov, 10 to'plam | hammasi o'tdi |
+| Hisob-kitob, qoidalar, ulanishlar | 1168 ta avtomatik sinov, 10 to'plam | hammasi o'tdi |
 | Bemorning yo'li | Registrator yozadi, kassir to'lov oladi, laborant probirkani skanerlaydi: uch alohida hisob bilan, sichqoncha va klaviatura orqali | o'tdi |
 | Lavozimlar | 24 lavozim hisobi bilan kirildi, har birining hamma oynasi ochildi | hech birida ortiqcha oyna yo'q, xatosiz |
 | Serverni topish | Ajratilgan tarmoqlarda: bitta tarmoq, VPN orqali, UDP yopilgan VPN, server manzili almashgan | to'rttasida ham topildi, 0,5–7,7 s |

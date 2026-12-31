@@ -1,4 +1,4 @@
-# JohaLAB 1.2.0: sinov hujjatlari (ISO/IEC 25051 uchun)
+# JohaLAB 1.3.0: sinov hujjatlari (ISO/IEC 25051 uchun)
 
 ## Sinov rejasi
 
@@ -25,11 +25,11 @@
 
 ## Sinov natijalari
 
-Sana: 31.12.2026. Nusxa: 1.2.0. Hamma to'plam xatosiz o'tdi.
+Sana: 31.12.2026. Nusxa: 1.3.0. Hamma to'plam xatosiz o'tdi.
 
 | To'plam | O'tdi | Xato |
 |---|--:|--:|
-| core | 126 | 0 |
+| core | 163 | 0 |
 | wire | 34 | 0 |
 | flow | 261 | 0 |
 | clinic | 159 | 0 |
@@ -38,8 +38,8 @@ Sana: 31.12.2026. Nusxa: 1.2.0. Hamma to'plam xatosiz o'tdi.
 | sys | 30 | 0 |
 | rep | 205 | 0 |
 | cab | 93 | 0 |
-| rol | 104 | 0 |
-| **Jami** | **1114** | **0** |
+| rol | 121 | 0 |
+| **Jami** | **1168** | **0** |
 
 Tezlik (220 000 buyurtma, 5,9 mln natija, Linux, 4 yadro, o'rta qiymat):
 
